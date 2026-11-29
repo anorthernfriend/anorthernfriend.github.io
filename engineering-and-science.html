@@ -1,0 +1,1088 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/png" href="assets/akaliko-mark-gold.png">
+  <title>Engineering &amp; Science Field Guide — Akaliko Designs</title>
+  <meta name="description" content="A plain-English, multi-layered reference to the software architecture, acoustics, clock physics, cryptography, state machines, visual geometry, and 46-language localization systems behind Akaliko.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+/* Akaliko Designs — Unified Stylesheet (Zion & Patagonia + Starlight OLED) */
+:root {
+  --phi: 1.618;
+  --s1: 8px;
+  --s2: 13px;
+  --s3: 21px;
+  --s4: 34px;
+  --s5: 55px;
+  --s6: 89px;
+  --bg: #E2DAD3;
+  --surface: #EADCD3;
+  --surface-alt: #EFE8E1;
+  --fg: #3D312A;
+  --ink: #3E4A69;
+  --muted: rgba(61, 49, 42, 0.76);
+  --line: rgba(62, 74, 105, 0.22);
+  --accent-warm: #DAA58D;
+  --accent-warm-deep: #B5735B;
+  --accent-cool: #4A6E67;
+  --accent-cool-soft: #8BC7BD;
+  --btn-bg: #3D312A;
+  --btn-fg: #F4EFEA;
+  --shadow: 0 10px 30px rgba(61, 49, 42, 0.06);
+  --code-bg: rgba(61, 49, 42, 0.075);
+  --layer-up-bg: rgba(74, 110, 103, 0.12);
+  --layer-up-fg: #2E524B;
+  --layer-ak-bg: rgba(181, 115, 91, 0.14);
+  --layer-ak-fg: #7D442F;
+  --layer-dn-bg: rgba(62, 74, 105, 0.12);
+  --layer-dn-fg: #2D3856;
+  --layer-adj-bg: rgba(61, 49, 42, 0.08);
+  --layer-adj-fg: #54443B;
+  --font-sans: "Outfit", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-serif: "EB Garamond", Georgia, serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+html[data-theme="starlight"] {
+  --bg: #000000;
+  --surface: #0A0A0A;
+  --surface-alt: #121212;
+  --fg: #D8D8D8;
+  --ink: #F2F2F2;
+  --muted: #9A9A9A;
+  --line: #262626;
+  --accent-warm: #DAA58D;
+  --accent-warm-deep: #E6B5A0;
+  --accent-cool: #8BC7BD;
+  --accent-cool-soft: #8BC7BD;
+  --btn-bg: #F2F2F2;
+  --btn-fg: #000000;
+  --shadow: 0 10px 30px rgba(0, 0, 0, 0.65);
+  --code-bg: rgba(255, 255, 255, 0.07);
+  --layer-up-bg: rgba(139, 199, 189, 0.14);
+  --layer-up-fg: #9DD6CC;
+  --layer-ak-bg: rgba(218, 165, 141, 0.15);
+  --layer-ak-fg: #E6B5A0;
+  --layer-dn-bg: rgba(155, 178, 224, 0.15);
+  --layer-dn-fg: #BCCDF0;
+  --layer-adj-bg: rgba(255, 255, 255, 0.08);
+  --layer-adj-fg: #BDBDBD;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-sans);
+  line-height: 1.65;
+  transition: background-color 0.35s ease, color 0.35s ease;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: inherit; text-decoration: none; }
+code {
+  font-family: var(--font-mono);
+  font-size: 0.84em;
+  background: var(--code-bg);
+  padding: 1px 6px;
+  border-radius: 5px;
+}
+.container { max-width: 1080px; margin: 0 auto; padding: 0 var(--s3); }
+
+/* Header */
+header.site-header {
+  position: sticky; top: 0; z-index: 50;
+  background: color-mix(in srgb, var(--bg) 90%, transparent);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--line);
+}
+.header-inner {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+  gap: var(--s2); padding: var(--s2) 0;
+}
+.brand-group { display: flex; flex-direction: column; gap: 2px; }
+.brand-title { font-size: 1.05rem; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink); }
+.brand-sub { font-size: 0.72rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); }
+nav.primary-nav { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s1); }
+nav.primary-nav a {
+  padding: 6px 12px; border-radius: 999px; font-size: 0.84rem; color: var(--muted);
+  border: 1px solid transparent; transition: all 0.2s ease;
+}
+nav.primary-nav a:hover, nav.primary-nav a.active { color: var(--ink); border-color: var(--line); background: var(--surface); }
+.theme-toggle {
+  padding: 6px 13px; border-radius: 999px; border: 1px solid var(--line);
+  background: var(--surface); color: var(--ink); font: inherit; font-size: 0.78rem;
+  letter-spacing: 0.05em; cursor: pointer; transition: border-color 0.2s;
+}
+.theme-toggle:hover { border-color: var(--accent-warm-deep); }
+
+/* Hero & Bands */
+.hero { padding: var(--s5) 0 var(--s4); border-bottom: 1px solid var(--line); }
+.eyebrow {
+  display: inline-block; font-size: 0.74rem; letter-spacing: 0.14em; text-transform: uppercase;
+  color: var(--accent-cool); margin-bottom: var(--s2); font-weight: 500;
+}
+h1 {
+  margin: 0 0 var(--s2); font-family: var(--font-serif); font-weight: 400;
+  font-size: clamp(2.05rem, 4.4vw, 3.15rem); line-height: 1.14; color: var(--ink);
+}
+.lead { max-width: 760px; font-size: 1.04rem; color: var(--muted); margin: 0 0 var(--s3); }
+.band { padding: var(--s5) 0; border-bottom: 1px solid var(--line); scroll-margin-top: 76px; }
+.section-header { margin-bottom: var(--s3); max-width: 780px; }
+.section-kicker {
+  display: inline-block; font-size: 0.72rem; letter-spacing: 0.14em; text-transform: uppercase;
+  color: var(--accent-warm-deep); margin-bottom: 6px; font-weight: 500;
+}
+h2 {
+  margin: 0 0 var(--s1); font-family: var(--font-serif); font-weight: 400;
+  font-size: clamp(1.6rem, 3vw, 2.25rem); line-height: 1.2; color: var(--ink);
+}
+h3 { margin: 0 0 8px; font-size: 1.02rem; font-weight: 500; color: var(--ink); }
+p { margin: 0 0 12px; }
+p:last-child { margin-bottom: 0; }
+
+/* Layer Reading Ladder & Controls */
+.ladder-card {
+  background: var(--surface); border: 1px solid var(--line); border-radius: 16px;
+  padding: var(--s3); box-shadow: var(--shadow); margin-top: var(--s3);
+}
+.ladder-top {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+  gap: var(--s2); margin-bottom: var(--s2);
+}
+.ladder-label { font-size: 0.74rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); font-weight: 500; }
+.depth-pills { display: flex; flex-wrap: wrap; gap: 6px; }
+.pill-btn {
+  font: inherit; font-size: 0.78rem; padding: 6px 13px; border-radius: 999px;
+  border: 1px solid var(--line); background: var(--surface-alt); color: var(--muted);
+  cursor: pointer; transition: all 0.18s ease;
+}
+.pill-btn:hover { color: var(--ink); border-color: var(--accent-warm-deep); }
+.pill-btn.active { background: var(--btn-bg); color: var(--btn-fg); border-color: var(--btn-bg); font-weight: 500; }
+.ladder-steps {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 8px;
+  font-size: 0.82rem; color: var(--muted);
+}
+.ladder-arrow { opacity: 0.45; }
+
+/* Chapter Jump TOC */
+.toc-bar {
+  display: flex; flex-wrap: wrap; gap: 8px; margin-top: var(--s3);
+}
+.toc-chip {
+  font-size: 0.8rem; padding: 6px 13px; border-radius: 999px;
+  background: var(--surface); border: 1px solid var(--line); color: var(--muted);
+  transition: all 0.18s ease;
+}
+.toc-chip:hover { color: var(--ink); border-color: var(--accent-warm-deep); background: var(--surface-alt); }
+.toc-chip strong { color: var(--accent-cool); font-weight: 600; margin-right: 4px; }
+
+/* Layer Blocks inside Chapters */
+.layer-stack { display: flex; flex-direction: column; gap: var(--s2); }
+.layer-card {
+  background: var(--surface); border: 1px solid var(--line); border-radius: 16px;
+  padding: var(--s3); box-shadow: var(--shadow);
+  transition: opacity 0.25s ease;
+}
+.layer-card.is-hidden { display: none; }
+.layer-badge {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 3px 11px; border-radius: 999px; font-size: 0.72rem; font-weight: 600;
+  letter-spacing: 0.06em; text-transform: uppercase; margin-bottom: 10px;
+}
+.badge-up { background: var(--layer-up-bg); color: var(--layer-up-fg); }
+.badge-ak { background: var(--layer-ak-bg); color: var(--layer-ak-fg); }
+.badge-dn { background: var(--layer-dn-bg); color: var(--layer-dn-fg); }
+.badge-adj { background: var(--layer-adj-bg); color: var(--layer-adj-fg); border: 1px solid var(--line); }
+
+.layer-card ul, .layer-card ol {
+  margin: 8px 0 0; padding-left: 20px; display: flex; flex-direction: column; gap: 7px;
+  font-size: 0.92rem; color: var(--fg);
+}
+.layer-card li strong { color: var(--ink); }
+.layer-card p { font-size: 0.93rem; color: var(--fg); }
+.layer-card .sub-note { font-size: 0.86rem; color: var(--muted); }
+
+/* Sub-cards inside a layer (2-col grid) */
+.sub-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: var(--s2); margin-top: var(--s2);
+}
+.sub-card {
+  background: var(--surface-alt); border: 1px solid var(--line); border-radius: 12px;
+  padding: var(--s2) var(--s3);
+}
+.sub-card h4 { margin: 0 0 6px; font-size: 0.92rem; font-weight: 500; color: var(--ink); }
+.sub-card p, .sub-card li { font-size: 0.86rem; color: var(--muted); }
+.sub-card ul, .sub-card ol { margin: 6px 0 0; padding-left: 18px; gap: 5px; }
+
+/* Math Equation Callout */
+.eq-box {
+  margin: 12px 0; padding: 13px 18px; border-radius: 12px;
+  background: var(--surface-alt); border: 1px solid var(--line);
+  border-left: 3px solid var(--accent-cool);
+  font-family: var(--font-serif); font-size: 1.12rem; line-height: 1.5;
+  color: var(--ink); overflow-x: auto;
+}
+.eq-box .eq-cap {
+  display: block; margin-top: 4px; font-family: var(--font-sans);
+  font-size: 0.78rem; color: var(--muted); font-style: normal;
+}
+.eq-frac { display: inline-flex; flex-direction: column; align-items: center; vertical-align: middle; margin: 0 4px; line-height: 1.1; font-size: 0.92em; }
+.eq-frac .num { border-bottom: 1px solid currentColor; padding: 0 4px 2px; }
+.eq-frac .den { padding: 2px 4px 0; }
+
+/* Diagrams */
+.diagram-wrap {
+  background: var(--surface); border: 1px solid var(--line); border-radius: 16px;
+  padding: var(--s3); box-shadow: var(--shadow); overflow-x: auto;
+}
+.diagram-wrap svg { width: 100%; height: auto; display: block; min-width: 560px; }
+.diagram-cap { font-size: 0.8rem; color: var(--muted); margin-top: 10px; text-align: center; }
+.svg-box { fill: var(--surface-alt); stroke: var(--line); stroke-width: 1.2; }
+.svg-box-hi { fill: var(--layer-ak-bg); stroke: var(--accent-warm-deep); stroke-width: 1.3; }
+.svg-box-cool { fill: var(--layer-up-bg); stroke: var(--accent-cool); stroke-width: 1.3; }
+.svg-group { fill: none; stroke: var(--line); stroke-dasharray: 5 4; stroke-width: 1.2; }
+.svg-title { fill: var(--ink); font-family: var(--font-sans); font-size: 12px; font-weight: 500; }
+.svg-sub { fill: var(--muted); font-family: var(--font-sans); font-size: 10.5px; }
+.svg-kicker { fill: var(--accent-warm-deep); font-family: var(--font-sans); font-size: 10px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; }
+.svg-arrow { stroke: var(--accent-cool); stroke-width: 1.5; fill: none; }
+.svg-arrow-warm { stroke: var(--accent-warm-deep); stroke-width: 1.5; fill: none; }
+
+/* Glossary Search & Table */
+.search-row {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+  gap: var(--s2); margin-bottom: var(--s3);
+}
+.search-input {
+  flex: 1 1 260px; max-width: 420px; padding: 9px 15px; border-radius: 999px;
+  border: 1px solid var(--line); background: var(--surface); color: var(--ink);
+  font: inherit; font-size: 0.88rem; outline: none; transition: border-color 0.2s;
+}
+.search-input:focus { border-color: var(--accent-cool); }
+.search-count { font-size: 0.8rem; color: var(--muted); }
+.glossary-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+  gap: var(--s2);
+}
+.gloss-card {
+  background: var(--surface); border: 1px solid var(--line); border-radius: 13px;
+  padding: 14px 16px;
+}
+.gloss-term { font-weight: 600; color: var(--ink); font-size: 0.92rem; margin-bottom: 4px; }
+.gloss-def { font-size: 0.85rem; color: var(--muted); margin: 0; }
+
+/* Docs Map */
+.docs-list {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+  gap: var(--s2); margin-top: var(--s3);
+}
+.doc-item {
+  background: var(--surface); border: 1px solid var(--line); border-radius: 13px;
+  padding: 14px 16px; display: flex; flex-direction: column; gap: 4px;
+}
+.doc-item code { align-self: flex-start; font-size: 0.78rem; }
+.doc-item span { font-size: 0.84rem; color: var(--muted); }
+
+/* CTA & Footer */
+.cta-row { display: flex; flex-wrap: wrap; gap: var(--s2); margin-top: var(--s3); }
+.btn {
+  display: inline-flex; align-items: center; gap: 6px; padding: 10px 20px; border-radius: 999px;
+  background: var(--btn-bg); color: var(--btn-fg); font-size: 0.86rem; font-weight: 500;
+  border: 1px solid var(--btn-bg); transition: opacity 0.2s;
+}
+.btn:hover { opacity: 0.88; }
+.btn.secondary { background: transparent; color: var(--ink); border-color: var(--line); }
+.btn.secondary:hover { border-color: var(--accent-warm-deep); opacity: 1; }
+footer.site-footer { padding: var(--s4) 0; color: var(--muted); font-size: 0.84rem; }
+.footer-inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--s3); }
+.footer-lockup { height: 26px; display: block; margin-bottom: 8px; opacity: 0.88; }
+.footer-links { display: flex; flex-wrap: wrap; gap: var(--s2); }
+.footer-links a:hover { color: var(--ink); }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand-group">
+        <span class="brand-title">Akaliko Designs</span>
+        <span class="brand-sub">Engineering for Timelessness</span>
+      </a>
+      <nav class="primary-nav" aria-label="Primary">
+        <a href="studio.html">Studio</a>
+        <a href="apps.html">Apps</a>
+        <a href="meditation-timer.html">Meditation Timer</a>
+        <a href="cognitive-design.html">Cognitive Design</a>
+        <a href="engineering-and-science.html" class="active">Field Guide</a>
+        <a href="contact.html">Contact</a>
+        <button type="button" class="theme-toggle" id="themeBtn">Starlight</button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container">
+        <span class="eyebrow">Akaliko Meditation Timer · Living Technical &amp; Scientific Reference</span>
+        <h1>Engineering &amp; Science Field Guide</h1>
+        <p class="lead">
+          A plain-English guide to the software architecture, acoustics, clock physics, zero-backend cryptography, state machines, visual geometry, and 46-language localization systems powering Akaliko. This unifying narrative connects our specialized specs into one clear map.
+        </p>
+
+        <div class="ladder-card">
+          <div class="ladder-top">
+            <span class="ladder-label">How Every Chapter Is Layered</span>
+            <div class="depth-pills" id="depthFilter" role="group" aria-label="Filter reading depth">
+              <button type="button" class="pill-btn active" data-depth="all">All Layers</button>
+              <button type="button" class="pill-btn" data-depth="high">Big Picture (+2 / +1 / In Akaliko)</button>
+              <button type="button" class="pill-btn" data-depth="deep">Deep Science (−1 / −2)</button>
+              <button type="button" class="pill-btn" data-depth="adj">Adjacent Landscape</button>
+            </div>
+          </div>
+          <div class="ladder-steps">
+            <span class="layer-badge badge-up" style="margin:0">+2 / +1 Layers Up</span>
+            <span>Human purpose &amp; system role</span>
+            <span class="ladder-arrow">→</span>
+            <span class="layer-badge badge-ak" style="margin:0">In Akaliko</span>
+            <span>What we actually built</span>
+            <span class="ladder-arrow">→</span>
+            <span class="layer-badge badge-dn" style="margin:0">−1 / −2 Layers Down</span>
+            <span>Browser, math &amp; physics</span>
+            <span class="ladder-arrow">→</span>
+            <span class="layer-badge badge-adj" style="margin:0">Adjacent</span>
+            <span>Broader alternatives</span>
+          </div>
+        </div>
+
+        <nav class="toc-bar" aria-label="Field Guide chapters">
+          <a href="#map" class="toc-chip"><strong>Map</strong>System Overview</a>
+          <a href="#ch1" class="toc-chip"><strong>01</strong>Architecture</a>
+          <a href="#ch2" class="toc-chip"><strong>02</strong>Acoustics &amp; Clipping</a>
+          <a href="#ch3" class="toc-chip"><strong>03</strong>Clock Physics</a>
+          <a href="#ch4" class="toc-chip"><strong>04</strong>Cryptography</a>
+          <a href="#ch5" class="toc-chip"><strong>05</strong>State Machines &amp; DAGs</a>
+          <a href="#ch6" class="toc-chip"><strong>06</strong>Geometry, Shades &amp; Vision</a>
+          <a href="#ch7" class="toc-chip"><strong>07</strong>46+ Languages</a>
+          <a href="#ch8" class="toc-chip"><strong>08</strong>Glossary &amp; Docs</a>
+        </nav>
+      </div>
+    </section>
+
+    <!-- System Overview Map -->
+    <section id="map" class="band">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">Architecture at a Glance</span>
+          <h2>System Overview Map</h2>
+          <p class="sub-note" style="color:var(--muted)">How the encrypted delivery shell boots into Akaliko’s v3.1 engine and projects cleanly onto every view and companion tool.</p>
+        </div>
+
+        <div class="diagram-wrap">
+          <svg viewBox="0 0 960 360" role="img" aria-label="Akaliko system overview diagram from encrypted delivery shell through core services to views">
+            <defs>
+              <marker id="arrCool" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--accent-cool)" />
+              </marker>
+              <marker id="arrWarm" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--accent-warm-deep)" />
+              </marker>
+            </defs>
+
+            <!-- Shell -->
+            <rect x="16" y="14" width="928" height="84" rx="14" class="svg-group" />
+            <text x="32" y="34" class="svg-kicker">Delivery &amp; Security Shell · website/timer.html</text>
+            <rect x="32" y="44" width="310" height="42" rx="10" class="svg-box-hi" />
+            <text x="187" y="63" text-anchor="middle" class="svg-title">Passphrase Gate</text>
+            <text x="187" y="78" text-anchor="middle" class="svg-sub">PBKDF2-SHA256 · AES-256-CBC · HMAC-SHA256</text>
+
+            <line x1="342" y1="65" x2="394" y2="65" class="svg-arrow-warm" marker-end="url(#arrWarm)" />
+
+            <rect x="398" y="44" width="225" height="42" rx="10" class="svg-box" />
+            <text x="510" y="63" text-anchor="middle" class="svg-title">DecompressionStream</text>
+            <text x="510" y="78" text-anchor="middle" class="svg-sub">Native Gzip Inflate</text>
+
+            <line x1="623" y1="65" x2="674" y2="65" class="svg-arrow-warm" marker-end="url(#arrWarm)" />
+
+            <rect x="678" y="44" width="250" height="42" rx="10" class="svg-box-cool" />
+            <text x="803" y="63" text-anchor="middle" class="svg-title">DOMParser Clean Mount</text>
+            <text x="803" y="78" text-anchor="middle" class="svg-sub">Zero document.write() audio hazards</text>
+
+            <line x1="480" y1="98" x2="480" y2="122" class="svg-arrow" marker-end="url(#arrCool)" />
+
+            <!-- Core Services -->
+            <rect x="16" y="126" width="928" height="104" rx="14" class="svg-group" />
+            <text x="32" y="146" class="svg-kicker">Core Services · v3.1 Single-File Engine</text>
+
+            <rect x="32" y="156" width="124" height="60" rx="10" class="svg-box" />
+            <text x="94" y="180" text-anchor="middle" class="svg-title">Event Bus</text>
+            <text x="94" y="196" text-anchor="middle" class="svg-sub">Pub / Sub</text>
+
+            <rect x="166" y="156" width="140" height="60" rx="10" class="svg-box" />
+            <text x="236" y="180" text-anchor="middle" class="svg-title">store + Journal</text>
+            <text x="236" y="196" text-anchor="middle" class="svg-sub">Crash Recovery</text>
+
+            <rect x="316" y="156" width="144" height="60" rx="10" class="svg-box" />
+            <text x="388" y="180" text-anchor="middle" class="svg-title">ClockGuard</text>
+            <text x="388" y="196" text-anchor="middle" class="svg-sub">Worker + Skew Guard</text>
+
+            <rect x="470" y="156" width="150" height="60" rx="10" class="svg-box-cool" />
+            <text x="545" y="180" text-anchor="middle" class="svg-title">SignalRouter</text>
+            <text x="545" y="196" text-anchor="middle" class="svg-sub">Web Audio + PCM</text>
+
+            <rect x="630" y="156" width="144" height="60" rx="10" class="svg-box" />
+            <text x="702" y="180" text-anchor="middle" class="svg-title">State &amp; DAGs</text>
+            <text x="702" y="196" text-anchor="middle" class="svg-sub">Sit &amp; Sequences</text>
+
+            <rect x="784" y="156" width="144" height="60" rx="10" class="svg-box-hi" />
+            <text x="856" y="176" text-anchor="middle" class="svg-title">BrushHost · ORG</text>
+            <text x="856" y="192" text-anchor="middle" class="svg-sub">FadeSwap · ±2 Shades</text>
+            <text x="856" y="206" text-anchor="middle" class="svg-sub">Ref-Count WakeLock</text>
+
+            <line x1="480" y1="230" x2="480" y2="254" class="svg-arrow" marker-end="url(#arrCool)" />
+
+            <!-- Views -->
+            <rect x="16" y="258" width="928" height="88" rx="14" class="svg-group" />
+            <text x="32" y="278" class="svg-kicker">Views &amp; Companion Tools</text>
+
+            <rect x="32" y="288" width="214" height="44" rx="10" class="svg-box" />
+            <text x="139" y="307" text-anchor="middle" class="svg-title">Meditation View</text>
+            <text x="139" y="322" text-anchor="middle" class="svg-sub">Dial · Ensō · Yantra · Oṃ · Knot</text>
+
+            <rect x="258" y="288" width="214" height="44" rx="10" class="svg-box" />
+            <text x="365" y="307" text-anchor="middle" class="svg-title">Alarm View</text>
+            <text x="365" y="322" text-anchor="middle" class="svg-sub">Sorted Active + Saved Rows</text>
+
+            <rect x="484" y="288" width="214" height="44" rx="10" class="svg-box" />
+            <text x="591" y="307" text-anchor="middle" class="svg-title">Activity View</text>
+            <text x="591" y="322" text-anchor="middle" class="svg-sub">Gantt Graph · Chained Cards</text>
+
+            <rect x="710" y="288" width="218" height="44" rx="10" class="svg-box-cool" />
+            <text x="819" y="307" text-anchor="middle" class="svg-title">Language Audit Studio</text>
+            <text x="819" y="322" text-anchor="middle" class="svg-sub">46+ Scripts · 575 Phrases</text>
+          </svg>
+          <div class="diagram-cap">Every view is a pure projection over shared state and core services—keeping the entire timer zero-dependency and offline-first.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Chapter 1 -->
+    <section id="ch1" class="band">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">Chapter 01</span>
+          <h2>Elegant Code Architecture</h2>
+        </div>
+        <div class="layer-stack">
+          <article class="layer-card" data-depth="high">
+            <span class="layer-badge badge-up">+2 &amp; +1 Layers Up · Purpose &amp; System Shape</span>
+            <h3>Monastery Kitchen vs. Junk Drawer</h3>
+            <p>
+              Imagine a monastery kitchen where every utensil has one home, versus a junk drawer where grabbing a spoon drags out three knives and a rubber band. In software, the junk drawer is called <strong>tight coupling</strong>—changing one feature accidentally breaks three unrelated ones. Following Dieter Rams’ principle of <em>less, but better</em>, every component should hold one clear responsibility, speak through narrow contracts, and prune dead code cleanly.
+            </p>
+            <p>
+              Even as a <strong>single-file, zero-dependency, offline-first</strong> web app, Akaliko (v2.4.1 → v3.1) is structured into three clean layers:
+            </p>
+            <ol>
+              <li><strong>State (Single Source of Truth):</strong> Plain data describing what is true right now (<code>S</code> for settings, <code>Sit.phase</code> for meditation, <code>items[]</code> for alarms &amp; activities).</li>
+              <li><strong>Core Services (Engines):</strong> Reusable infrastructure (<code>store</code>, <code>Bus</code>, <code>WakeLock</code>, <code>BrushHost</code>, <code>SessionJournal</code>, <code>ClockGuard</code>, <code>SignalRouter</code>, <code>ORG</code>, <code>FadeSwap</code>).</li>
+              <li><strong>Views (Projections):</strong> Pure drawing functions (<code>render()</code>, <code>refreshGraph()</code>, <code>refreshAlarmRows()</code>, <code>refreshStatus()</code>) that repaint the screen to mirror state.</li>
+            </ol>
+          </article>
+
+          <article class="layer-card" data-depth="high">
+            <span class="layer-badge badge-ak">In Akaliko · Seven Concrete Elegance Moves</span>
+            <ol>
+              <li><strong>Explicit Sit State Machine (<code>Sit</code>):</strong> Replaced 6 overlapping boolean flags (<code>running</code>, <code>startedAt</code>, <code>overStart</code>, <code>doneState</code>, <code>extending</code>, <code>cont</code>) with one explicit <code>Sit.phase</code> (<code>idle | running | paused | overtime | completed</code>).</li>
+              <li><strong>Pub/Sub Event <code>Bus</code>:</strong> Instead of <code>setView()</code> manually calling 14 update functions, it broadcasts <code>Bus.emit('view:change', v)</code> like a radio station; interested subsystems tune in via <code>Bus.on(...)</code>—eliminating 3 fragile <code>MutationObserver</code> watchers and 9 global hooks.</li>
+              <li><strong>Unified Plugin Host (<code>BrushHost</code>):</strong> Extracted duplicated math (<code>mulberry32</code> PRNG, <code>parseRgb</code>, Catmull-Rom <code>sampleSpline</code>, UI binders) out of four calligraphic themes (<code>zen</code>, <code>yantra</code>, <code>om</code>, <code>knot</code>) into one shared host.</li>
+              <li><strong>Reference-Counted <code>WakeLock</code> &amp; Centralized <code>store</code>:</strong> Tracks every owner requesting the screen stay awake (<code>'sit'</code>, <code>'ribbon'</code>) and releases the lock only when all owners release; every <code>localStorage</code> call passes through <code>store</code>.</li>
+              <li><strong>Non-Destructive State Views (<code>syncViewConstraints</code>):</strong> Views read from state instead of physically deleting/re-inserting DOM <code>&lt;option&gt;</code> tags or firing fake synthetic click events.</li>
+              <li><strong>Zero-Jump Grid &amp; Tabbed Controls (<code>#optionsArea</code>):</strong> Using <code>#optionsArea &gt; * { grid-area: 1/1; }</code> stacks <em>Duration wheels</em>, <em>Presets</em>, <em>End time</em>, and Activity’s <em>Start time</em> tab in the exact same grid cell—swapping cleanly in place with zero vertical shift.</li>
+              <li><strong>Sequential Exhale-Then-Inhale Transitions (<code>FadeSwap</code>):</strong> Shared Web Animations engine that fades the outgoing panel completely to <code>0</code> opacity, waits for <code>onfinish</code> plus a quiet <code>50 ms</code> beat, swaps the DOM, and fades the incoming panel up to its true resting opacity (preserving <code>#optionsArea</code>’s <code>0.75</code> visual hierarchy) with rapid-tap cancellation safety.</li>
+            </ol>
+          </article>
+
+          <article class="layer-card" data-depth="deep">
+            <span class="layer-badge badge-dn">−1 &amp; −2 Layers Down · Rendering Pipeline &amp; Event Loop</span>
+            <p>
+              The browser parses HTML into the <strong>DOM</strong> and CSS into the <strong>CSSOM</strong> (resolved by selector specificity—so <code>html[data-finish=charcoal] .ssel</code> overrides <code>.ssel</code>). Combining them creates the <strong>Render Tree</strong>, executed in three phases: <strong>Layout (Reflow)</strong> → <strong>Paint</strong> → <strong>Composite</strong> (GPU blending).
+            </p>
+            <p>
+              Browser JavaScript runs on a <strong>single main thread</strong> fed by an <strong>Event Loop</strong> (taps, timers, animation frames). Guarding DOM writes—such as <code>if (el.textContent !== next) el.textContent = next</code> in <code>refreshGraph()</code>—skips redundant reflow/paint work, keeping animations fluid at 60–120 Hz while saving battery.
+            </p>
+          </article>
+
+          <article class="layer-card" data-depth="adj">
+            <span class="layer-badge badge-adj">Adjacent Concepts &amp; Alternatives</span>
+            <ul>
+              <li><strong>Component Frameworks (React, Vue, Svelte):</strong> Automate state-to-DOM updates via Virtual DOM or compilers; ideal for large multi-team apps, unnecessary build weight for a zero-dependency single-file tool.</li>
+              <li><strong>Flutter (Dart):</strong> Akaliko’s planned native iOS phase—compiles to native ARM machine code and draws directly via GPU (Impeller), unlocking native OS alarms and Lock Screen Live Activities.</li>
+              <li><strong>MVC / MVVM:</strong> Formal architecture names for Akaliko’s State (Model) + Core Services + <code>render()</code> (ViewModel/View) pattern.</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Chapter 2 -->
+    <section id="ch2" class="band">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">Chapter 02</span>
+          <h2>Acoustics, Psychoacoustics &amp; Audio Clipping Science</h2>
+        </div>
+        <div class="layer-stack">
+          <article class="layer-card" data-depth="high">
+            <span class="layer-badge badge-up">+2 &amp; +1 Layers Up · Studio-Grade Care &amp; Two Kinds of Clipping</span>
+            <p>
+              In a quiet room, a single harsh buzz, distorted Bluetooth overtone, or sharp click at the end of a bell breaks stillness. Meanwhile, modern phones treat audio as a guarded resource: browsers block sound without a user gesture, and iPhones route Web Audio differently when the hardware mute switch is engaged.
+            </p>
+            <div class="sub-grid">
+              <div class="sub-card">
+                <h4>1. Amplitude Clipping (Vertical Distortion)</h4>
+                <p>Pushing a sound wave past the digital ceiling (<code>0 dBFS</code>), shearing its smooth peaks flat into harsh square-wave buzz.</p>
+              </div>
+              <div class="sub-card">
+                <h4>2. Boundary Clipping (Horizontal Trimming &amp; Clicks)</h4>
+                <p>Cutting a recording mid-vibration without a smooth zero-slope fade creates an abrupt voltage jump heard as a sharp <strong>click or pop</strong>.</p>
+              </div>
+            </div>
+          </article>
+
+          <article class="layer-card" data-depth="high">
+            <span class="layer-badge badge-ak">In Akaliko · Automated Mastering &amp; Bulletproof Playback</span>
+            <div class="sub-grid">
+              <div class="sub-card">
+                <h4>Custom Bell Auto-Prep (<code>_prepareBellAudio</code>)</h4>
+                <ol>
+                  <li><strong>Onset detection:</strong> Finds mallet attack (<code>≥ 1.5%</code> of peak) and preserves <code>10 ms</code> pre-attack.</li>
+                  <li><strong>Tail trim:</strong> Removes trailing silence below <code>−56 dBFS</code> (capped at <code>12 s</code>).</li>
+                  <li><strong>35 Hz Butterworth HPF:</strong> Strips sub-audible room rumble and DC offset via <code>OfflineAudioContext</code>.</li>
+                  <li><strong>Raised-Cosine Fades:</strong> <code>3 ms</code> fade-in and <code>350 ms</code> fade-out forcing the final sample to exact <code>0.0</code>.</li>
+                  <li><strong>Peak Normalization to <code>−2.5 dBFS</code>:</strong> Scales peak to <code>0.7499</code> and clamps to <code>[-0.999, +0.999]</code> for AirPods/Bluetooth headroom.</li>
+                  <li><strong>16-bit PCM WAV (<code>encodeWav16</code>):</strong> Uncompressed PCM for instant, zero-decode-lag strikes.</li>
+                </ol>
+              </div>
+              <div class="sub-card">
+                <h4>iPhone &amp; Desktop Routing (<code>SignalRouter</code>)</h4>
+                <ul>
+                  <li>Sets <code>navigator.audioSession.type = 'playback'</code> (iOS 17+ Safari) and plays a <code>50 ms</code> unmuted silent PCM WAV during the user’s <strong>Begin / Start</strong> tap so bells ring cleanly even if the hardware silent switch is on.</li>
+                  <li>Runs a <code>180 ms</code> watchdog: if Web Audio (<code>AudioContext</code>) ever stalls or stays suspended, Akaliko falls back immediately to a pure-JS synthesized PCM WAV played through native HTML <code>&lt;audio&gt;</code>.</li>
+                </ul>
+              </div>
+            </div>
+          </article>
+
+          <article class="layer-card" data-depth="deep">
+            <span class="layer-badge badge-dn">−1 &amp; −2 Layers Down · Fourier, Nyquist, Sinc Peaks &amp; Hann Windows</span>
+
+            <div class="diagram-wrap" style="margin: 12px 0 18px; box-shadow:none; background:var(--surface-alt);">
+              <svg viewBox="0 0 880 180" role="img" aria-label="Waveform comparison showing clean sine at minus 2.5 dBFS, hard clipped wave, and smooth raised-cosine fade out">
+                <!-- Panel 1: Clean -2.5 dBFS -->
+                <text x="20" y="22" class="svg-kicker">Clean Bell (−2.5 dBFS Headroom)</text>
+                <line x1="20" y1="42" x2="265" y2="42" stroke="var(--accent-warm-deep)" stroke-dasharray="4 3" stroke-width="1" />
+                <text x="268" y="45" class="svg-sub">0 dBFS</text>
+                <line x1="20" y1="98" x2="265" y2="98" stroke="var(--line)" stroke-width="1" />
+                <path d="M20,98 Q50,52 80,98 T140,98 T200,98 T260,98" fill="none" stroke="var(--accent-cool)" stroke-width="2.4" />
+                <text x="20" y="164" class="svg-sub">Smooth analog crest stays safely under ceiling</text>
+
+                <!-- Panel 2: Hard Clipping -->
+                <text x="325" y="22" class="svg-kicker">Hard Clipping (Odd Harmonics + Aliasing)</text>
+                <line x1="325" y1="42" x2="570" y2="42" stroke="var(--accent-warm-deep)" stroke-dasharray="4 3" stroke-width="1" />
+                <line x1="325" y1="98" x2="570" y2="98" stroke="var(--line)" stroke-width="1" />
+                <path d="M325,98 L342,42 L370,42 L387,98 L404,148 L432,148 L449,98 L466,42 L494,42 L511,98 L528,148 L556,148 L570,98" fill="none" stroke="var(--accent-warm-deep)" stroke-width="2.4" />
+                <text x="325" y="164" class="svg-sub">Flat-topped peaks inject 3f, 5f, 7f… buzz</text>
+
+                <!-- Panel 3: Raised Cosine Fade -->
+                <text x="615" y="22" class="svg-kicker">Raised-Cosine (Hann) Tail Fade</text>
+                <line x1="615" y1="98" x2="860" y2="98" stroke="var(--line)" stroke-width="1" />
+                <path d="M615,52 C675,52 730,98 855,98" fill="none" stroke="var(--muted)" stroke-dasharray="3 3" stroke-width="1.2" />
+                <path d="M615,98 Q627,54 639,98 Q651,140 663,98 Q675,62 687,98 Q699,128 711,98 Q723,74 735,98 Q747,116 759,98 Q771,86 783,98 Q795,105 807,98 Q819,95 831,98 L855,98" fill="none" stroke="var(--accent-cool)" stroke-width="2.2" />
+                <text x="615" y="164" class="svg-sub">Zero value &amp; zero slope → zero audible click</text>
+              </svg>
+            </div>
+
+            <ol>
+              <li>
+                <strong>Digital Sampling &amp; dBFS:</strong> Audio slices time at <code>48,000</code> samples/second (<code>48 kHz</code>) inside <code>[-1.0, +1.0]</code>. Decibels match human logarithmic loudness perception (every <code>−6 dB</code> halves amplitude):
+                <div class="eq-box">
+                  x(t) = A sin(2π f t) &nbsp;&nbsp;·&nbsp;&nbsp; dBFS = 20 log<sub>10</sub>(|x|)
+                  <span class="eq-cap">−2.5 dBFS ≈ 0.7499 linear amplitude &nbsp;·&nbsp; −56 dBFS ≈ 0.0016 (quiet silence floor)</span>
+                </div>
+              </li>
+              <li>
+                <strong>Fourier’s Theorem (Why Clipping Buzzes):</strong> Flattening a sine wave into a square wave injects an infinite ladder of odd harmonics (<code>3f, 5f, 7f, …</code>), which the inner ear’s cochlea hears as harsh grit alongside intermodulation clash frequencies (<code>f₁ ± f₂</code>):
+                <div class="eq-box">
+                  x<sub>square</sub>(t) = <span class="eq-frac"><span class="num">4</span><span class="den">π</span></span> ( sin(ωt) + <span class="eq-frac"><span class="num">1</span><span class="den">3</span></span> sin(3ωt) + <span class="eq-frac"><span class="num">1</span><span class="den">5</span></span> sin(5ωt) + <span class="eq-frac"><span class="num">1</span><span class="den">7</span></span> sin(7ωt) + ⋯ )
+                </div>
+              </li>
+              <li>
+                <strong>Nyquist–Shannon Aliasing:</strong> At <code>f<sub>s</sub> = 48 kHz</code>, the highest representable frequency is <code>24 kHz</code>. Clipping harmonics generated <em>above</em> <code>24 kHz</code> fold back downward into audible, non-harmonic artifacts.
+              </li>
+              <li>
+                <strong>Inter-Sample True Peaks (Why <code>−2.5 dBFS</code> Matters):</strong> Headphone DACs reconstruct the continuous voltage between discrete samples via Whittaker–Shannon <strong>sinc interpolation</strong>. Two adjacent samples at <code>+0.95</code> can bridge an analog crest near <code>+1.34</code> (<code>+2.5 dB</code> above <code>0 dBFS</code>), and lossy Bluetooth codecs (AAC/SBC) add another <code>1–2 dB</code> overshoot:
+                <div class="eq-box">
+                  x(t) = ∑<sub>n</sub> x[n] · sinc(<span class="eq-frac"><span class="num">t − nT</span><span class="den">T</span></span>), &nbsp;&nbsp; sinc(u) = <span class="eq-frac"><span class="num">sin(πu)</span><span class="den">πu</span></span>
+                </div>
+              </li>
+              <li>
+                <strong>Step Discontinuities &amp; Raised-Cosine (Hann) Windows:</strong> Cutting abruptly from <code>+0.20</code> to <code>0.00</code> creates a Heaviside step splashing energy across all frequencies (<code>∝ 1/f</code>), heard as a click. Akaliko’s Hann fade reaches <strong>zero value and zero slope</strong> at both ends:
+                <div class="eq-box">
+                  w(i) = <span class="eq-frac"><span class="num">1</span><span class="den">2</span></span> ( 1 − cos(<span class="eq-frac"><span class="num">π i</span><span class="den">N</span></span>) )
+                </div>
+              </li>
+              <li>
+                <strong>DC Offset &amp; 35 Hz Butterworth HPF:</strong> Inaudible <code>0–25 Hz</code> room rumble shifts the waveform asymmetrically toward early clipping. A 2nd-order Butterworth filter (<code>Q = 1/√2 ≈ 0.707</code>) has a maximally flat passband—removing rumble with zero artificial bass bump.
+              </li>
+            </ol>
+          </article>
+
+          <article class="layer-card" data-depth="adj">
+            <span class="layer-badge badge-adj">Adjacent Concepts &amp; Alternatives</span>
+            <ul>
+              <li><strong>Soft Clipping / Analog Saturation (<code>y = tanh(x)</code>):</strong> Gently rounds wave crests into warm low-order harmonics rather than chopping them flat.</li>
+              <li><strong>4× True-Peak Oversampling (192 kHz):</strong> Used by broadcast limiters (ITU-R BS.1770) to measure inter-sample crests directly.</li>
+              <li><strong>Fletcher–Munson Contours &amp; LUFS:</strong> Human ears peak in sensitivity around <code>2–5 kHz</code>; streaming platforms normalize perceived loudness in LUFS rather than raw peak amplitude.</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Chapter 3 -->
+    <section id="ch3" class="band">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">Chapter 03</span>
+          <h2>Resilient Code &amp; Clock Physics</h2>
+        </div>
+        <div class="layer-stack">
+          <article class="layer-card" data-depth="high">
+            <span class="layer-badge badge-up">+2 &amp; +1 Layers Up · Designing for Real-World Chaos</span>
+            <p>
+              Real phones freeze background tabs after ~30 seconds, suspend CPUs on screen lock, jump system clocks during NTP/timezone syncs, and evict tabs under memory pressure. Naive <code>setInterval</code> countdowns drift, freeze, or double-ring; resilient code expects interruption from line one.
+            </p>
+          </article>
+
+          <article class="layer-card" data-depth="high">
+            <span class="layer-badge badge-ak">In Akaliko · Five Resilience Safeguards</span>
+            <ul>
+              <li><strong>Wall-Clock Anchoring (<code>endTs</code>):</strong> Stamps an absolute epoch target (<code>Date.now() + total * 1000</code>) and computes remaining time by subtraction. Even after a 40-minute phone sleep, waking snaps straight to exact true time.</li>
+              <li><strong><code>ClockGuard</code> (Web Worker + Skew Guard):</strong> Runs a tiny inline Web Worker (throttled far less than the UI thread), reconciles instantly on <code>visibilitychange</code>, and checks <code>Date.now()</code> against <code>performance.now()</code> to detect sudden OS clock jumps.</li>
+              <li><strong><code>SessionJournal</code> (Crash Recovery &amp; Idempotency):</strong> Persists active sit state in <code>localStorage</code> and logs delivered cues (<code>wasDelivered(sitId, 'end')</code>) so reloading mid-sit resumes seamlessly without double-ringing.</li>
+              <li><strong>Multi-Step Sequence Catch-Up:</strong> If chained Activity timers run while asleep, each child anchors to <code>parent.endTs</code> rather than <code>now</code>, walking cleanly through multi-step chains in one <code>tick()</code> loop.</li>
+              <li><strong>Clean <code>DOMParser</code> Boot &amp; Build Guards:</strong> <code>build-private-timer.ps1</code> refuses to encrypt truncated files (<code>&lt; 10,000</code> chars or missing <code>id="mainScreen"</code>), and the unlocked page mounts via <code>DOMParser</code> rather than audio-breaking <code>document.write()</code>.</li>
+            </ul>
+          </article>
+
+          <article class="layer-card" data-depth="deep">
+            <span class="layer-badge badge-dn">−1 &amp; −2 Layers Down · Wall Clocks vs. Monotonic Crystal Clocks</span>
+            <p>
+              Hardware exposes two fundamentally different timekeepers: the <strong>Wall Clock</strong> (<code>Date.now()</code>, calendar ms since Jan 1, 1970 UTC—tracks time of day, can jump forward or backward) and the <strong>Monotonic Clock</strong> (<code>performance.now()</code>, driven by an internal quartz oscillator that strictly moves forward). Comparing their deltas (<code>Δ<sub>wall</sub> − Δ<sub>mono</sub></code>) mathematically proves when the OS clock jumped.
+            </p>
+          </article>
+
+          <article class="layer-card" data-depth="adj">
+            <span class="layer-badge badge-adj">Adjacent Concepts &amp; Alternatives</span>
+            <ul>
+              <li><strong>Idempotency:</strong> Distributed-systems guarantee that running an action twice yields the same result as once (<code>wasDelivered</code>).</li>
+              <li><strong>IndexedDB vs. <code>localStorage</code>:</strong> Synchronous text (~5 MB) vs. asynchronous binary blob storage (used for Akaliko’s custom bells).</li>
+              <li><strong>Native OS Alarms (<code>UNUserNotificationCenter</code> / <code>AlarmManager</code>):</strong> Kernel-level wakeups for the future Flutter native app so bells fire even when the app is fully closed.</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Chapter 4 -->
+    <section id="ch4" class="band">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">Chapter 04</span>
+          <h2>Secure Code &amp; Zero-Backend Cryptography</h2>
+        </div>
+        <div class="layer-stack">
+          <article class="layer-card" data-depth="high">
+            <span class="layer-badge badge-up">+2 &amp; +1 Layers Up · Privacy Without a Server</span>
+            <p>
+              GitHub Pages is a public static file host, yet Akaliko locks your private preview behind a passphrase with <strong>$0/month hosting, zero accounts, zero servers, and zero analytics</strong>—while also hardening the app against malformed local files.
+            </p>
+            <ul>
+              <li><strong>Content Security Policy (<code>CSP</code>):</strong> Browser sandbox (<code>connect-src 'none'</code>, <code>object-src 'none'</code>, <code>form-action 'none'</code>) making silent network exfiltration impossible.</li>
+              <li><strong>XSS Defense (<code>escHtml()</code> &amp; <code>.textContent</code>):</strong> Escapes HTML metacharacters so user-entered timer or talk names can never execute as scripts.</li>
+              <li><strong>Defensive Binary Parsing (<code>readId3()</code>):</strong> Protects MP3 tag reading with unsigned 32-bit shifts (<code>&gt;&gt;&gt; 0</code>), a 128-frame cap, a 25 MB bell limit, and an image MIME whitelist blocking scripted SVGs.</li>
+            </ul>
+          </article>
+
+          <article class="layer-card" data-depth="high">
+            <span class="layer-badge badge-ak">In Akaliko · Client-Side Encrypt-then-MAC Pipeline</span>
+            <div class="diagram-wrap" style="margin-top:8px; box-shadow:none; background:var(--surface-alt);">
+              <svg viewBox="0 0 920 155" role="img" aria-label="Encryption pipeline from v3_1.html through Gzip, PBKDF2-SHA256, AES-256-CBC, and HMAC-SHA256 to website/timer.html">
+                <rect x="12" y="16" width="136" height="46" rx="10" class="svg-box" />
+                <text x="80" y="36" text-anchor="middle" class="svg-title">v3_1.html</text>
+                <text x="80" y="51" text-anchor="middle" class="svg-sub">~786 KB Source</text>
+                <line x1="148" y1="39" x2="184" y2="39" class="svg-arrow" marker-end="url(#arrCool)" />
+
+                <rect x="188" y="16" width="110" height="46" rx="10" class="svg-box" />
+                <text x="243" y="36" text-anchor="middle" class="svg-title">Gzip</text>
+                <text x="243" y="51" text-anchor="middle" class="svg-sub">Compress</text>
+                <line x1="298" y1="39" x2="364" y2="39" class="svg-arrow" marker-end="url(#arrCool)" />
+
+                <rect x="12" y="92" width="184" height="46" rx="10" class="svg-box-hi" />
+                <text x="104" y="112" text-anchor="middle" class="svg-title">Passphrase + 16B Salt</text>
+                <text x="104" y="127" text-anchor="middle" class="svg-sub">Random per build</text>
+                <line x1="196" y1="115" x2="228" y2="115" class="svg-arrow-warm" marker-end="url(#arrWarm)" />
+
+                <rect x="232" y="92" width="176" height="46" rx="10" class="svg-box-hi" />
+                <text x="320" y="112" text-anchor="middle" class="svg-title">PBKDF2-SHA256</text>
+                <text x="320" y="127" text-anchor="middle" class="svg-sub">310,000 iters → K₁ + K₂</text>
+
+                <path d="M408,104 L438,104 L438,66" class="svg-arrow-warm" marker-end="url(#arrWarm)" />
+                <path d="M408,124 L616,124 L616,66" class="svg-arrow-warm" marker-end="url(#arrWarm)" />
+
+                <rect x="368" y="16" width="152" height="46" rx="10" class="svg-box-cool" />
+                <text x="444" y="36" text-anchor="middle" class="svg-title">AES-256-CBC</text>
+                <text x="444" y="51" text-anchor="middle" class="svg-sub">K₁ + 16B Random IV</text>
+                <line x1="520" y1="39" x2="554" y2="39" class="svg-arrow" marker-end="url(#arrCool)" />
+
+                <rect x="558" y="16" width="160" height="46" rx="10" class="svg-box-cool" />
+                <text x="638" y="36" text-anchor="middle" class="svg-title">HMAC-SHA256</text>
+                <text x="638" y="51" text-anchor="middle" class="svg-sub">K₂ over (salt ‖ iv ‖ ct)</text>
+                <line x1="718" y1="39" x2="752" y2="39" class="svg-arrow" marker-end="url(#arrCool)" />
+
+                <rect x="756" y="16" width="152" height="46" rx="10" class="svg-box" />
+                <text x="832" y="36" text-anchor="middle" class="svg-title">timer.html</text>
+                <text x="832" y="51" text-anchor="middle" class="svg-sub">~1.06 MB Static Gate</text>
+              </svg>
+            </div>
+          </article>
+
+          <article class="layer-card" data-depth="deep">
+            <span class="layer-badge badge-dn">−1 &amp; −2 Layers Down · Cryptographic Principles</span>
+            <ul>
+              <li><strong>Salt + Key Stretching (<code>PBKDF2-SHA256 × 310,000</code>):</strong> A random salt defeats rainbow tables, while 310,000 SHA-256 rounds burn ~100 ms per guess—imperceptible on unlock, devastating to brute-force attackers.</li>
+              <li><strong>AES-256-CBC + Random IV:</strong> Turns compressed HTML into statistically indistinguishable noise; a fresh IV guarantees encrypting the same file twice yields completely different ciphertext.</li>
+              <li><strong>Encrypt-then-MAC (<code>HMAC-SHA256</code>):</strong> Verifying the HMAC over <code>salt ‖ iv ‖ ciphertext</code> <em>before</em> decrypting detects wrong passphrases or tampering cleanly and prevents padding-oracle attacks.</li>
+              <li><strong>Web Crypto &amp; Secure Contexts:</strong> Browsers restrict hardware-accelerated <code>crypto.subtle</code> (CPU AES-NI/SHA) to <code>https://</code> and <code>localhost</code>.</li>
+            </ul>
+          </article>
+
+          <article class="layer-card" data-depth="adj">
+            <span class="layer-badge badge-adj">Adjacent Concepts &amp; Alternatives</span>
+            <ul>
+              <li><strong>AES-GCM (AEAD):</strong> Single-pass authenticated encryption (CBC + HMAC was chosen so Windows PowerShell 5.1 encrypts natively with zero external packages).</li>
+              <li><strong>Argon2id:</strong> Memory-hard KDF resisting GPU cracking (not yet universal in Web Crypto).</li>
+              <li><strong>Server-Side Auth (Cloudflare Access / Passkeys):</strong> Blocks downloads before sending bytes, at the cost of accounts and hosted infrastructure.</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Chapter 5 -->
+    <section id="ch5" class="band">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">Chapter 05</span>
+          <h2>State Machines, DAGs &amp; Sequenced Activity Timers</h2>
+        </div>
+        <div class="layer-stack">
+          <article class="layer-card" data-depth="high">
+            <span class="layer-badge badge-up">+2 &amp; +1 Layers Up · Taming Real-World Workflows</span>
+            <p>
+              Cooking a roast (<code>45m</code>), letting the oven reheat 5 minutes, and baking kale chips (<code>12m</code>)—while pausing, renaming, or starting early—becomes calm and predictable when modeled with a formal Finite State Machine (FSM) and Directed Acyclic Graph (DAG).
+            </p>
+            <div class="diagram-wrap" style="margin-top:12px; box-shadow:none; background:var(--surface-alt);">
+              <svg viewBox="0 0 880 185" role="img" aria-label="Activity timer finite state machine showing running, paused, queued, ready, and done states">
+                <rect x="24" y="24" width="128" height="44" rx="22" class="svg-box-cool" />
+                <text x="88" y="50" text-anchor="middle" class="svg-title">running</text>
+
+                <rect x="24" y="122" width="128" height="44" rx="22" class="svg-box" />
+                <text x="88" y="148" text-anchor="middle" class="svg-title">paused</text>
+
+                <rect x="330" y="24" width="144" height="44" rx="22" class="svg-box-hi" />
+                <text x="402" y="50" text-anchor="middle" class="svg-title">queued</text>
+
+                <rect x="330" y="122" width="144" height="44" rx="22" class="svg-box-hi" />
+                <text x="402" y="148" text-anchor="middle" class="svg-title">ready (Wait for tap)</text>
+
+                <rect x="690" y="72" width="144" height="44" rx="22" class="svg-box" />
+                <text x="762" y="98" text-anchor="middle" class="svg-title">done (00:00)</text>
+
+                <!-- running <-> paused -->
+                <path d="M70,68 L70,118" class="svg-arrow" marker-end="url(#arrCool)" />
+                <text x="60" y="96" text-anchor="end" class="svg-sub">Pause</text>
+                <path d="M106,122 L106,72" class="svg-arrow" marker-end="url(#arrCool)" />
+                <text x="114" y="96" class="svg-sub">Play</text>
+
+                <!-- queued -> running (auto / play early) -->
+                <path d="M330,46 L156,46" class="svg-arrow-warm" marker-end="url(#arrWarm)" />
+                <text x="243" y="38" text-anchor="middle" class="svg-sub">Auto-start or Play early</text>
+
+                <!-- queued -> ready -->
+                <path d="M402,68 L402,118" class="svg-arrow-warm" marker-end="url(#arrWarm)" />
+                <text x="410" y="96" class="svg-sub">Parent ends / Clock hits</text>
+
+                <!-- ready -> running -->
+                <path d="M330,144 L220,144 L145,68" class="svg-arrow" marker-end="url(#arrCool)" />
+                <text x="248" y="136" text-anchor="middle" class="svg-sub">Tap Play</text>
+
+                <!-- running -> done -->
+                <path d="M152,32 C380,-6 610,6 736,68" class="svg-arrow" marker-end="url(#arrCool)" />
+                <text x="602" y="34" text-anchor="middle" class="svg-sub">Reaches 00:00</text>
+
+                <!-- done -> running (repeat) & done -> paused (reset) -->
+                <path d="M762,116 C720,174 280,178 156,154" class="svg-arrow" marker-end="url(#arrCool)" />
+                <text x="560" y="172" text-anchor="middle" class="svg-sub">Reset → paused &nbsp;·&nbsp; Repeat ON → running</text>
+              </svg>
+            </div>
+          </article>
+
+          <article class="layer-card" data-depth="high">
+            <span class="layer-badge badge-ak">In Akaliko · Chaining, Clock Scheduling &amp; Gantt Timeline</span>
+            <ul>
+              <li><strong>Tabbed Set Duration (<code>Duration | Preset | Start time •</code>):</strong> Lets you start <code>Now</code>, chain <code>After #…</code> any active timer, or schedule <code>At clock time</code> (<code>startAt</code>), each with per-timer handoff (<code>Auto-start</code> vs. <code>Wait for tap</code>).</li>
+              <li><strong>Cycle-Safe Recursive Projection (<code>chainOffset()</code>):</strong> Walks up the parent DAG with a <code>visited</code> Set guard so circular links can never hang the browser:
+                <div class="eq-box">
+                  offset(child) = max(0, startAt − now) &nbsp;<em>if clock-scheduled</em> &nbsp;·&nbsp; offset(parent) + remaining(parent) &nbsp;<em>if chained</em> &nbsp;·&nbsp; 0 &nbsp;<em>otherwise</em>
+                </div>
+              </li>
+              <li><strong>Dynamic Gantt Timeline (<code>#timeGraph</code>):</strong> Positions each bar at <code>left = offset / max</code> and <code>width = dur / max</code>, aligning a top minutes axis and 90°-rotated bottom clock axis to clean 5-minute steps while showing <code>active + 1</code> open lanes (min 2).</li>
+              <li><strong>Graph Bridging on Delete:</strong> Removing <code>#2</code> from <code>1 → 2 → 3</code> automatically bridges <code>#3</code> directly onto <code>#1</code>; deleting <code>#1</code> safely pauses <code>#2</code> instead of discarding it.</li>
+            </ul>
+          </article>
+
+          <article class="layer-card" data-depth="adj">
+            <span class="layer-badge badge-adj">Adjacent Concepts &amp; Alternatives</span>
+            <ul>
+              <li><strong>Critical Path Method (CPM):</strong> The same DAG offset mathematics powers construction scheduling and project tools.</li>
+              <li><strong>Flat Interval Arrays (HIIT Timers):</strong> Simpler linear queues cannot combine parallel timers, branching (<code>B</code> and <code>C</code> both after <code>A</code>), and clock-scheduled gaps on one timeline.</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Chapter 6 -->
+    <section id="ch6" class="band">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">Chapter 06</span>
+          <h2>Visual Geometry, ±2 Theme Shades, Vision &amp; Cognitive Design</h2>
+        </div>
+        <div class="layer-stack">
+          <article class="layer-card" data-depth="high">
+            <span class="layer-badge badge-up">+2 Layers Up · Why Akaliko Looks &amp; Feels Quiet</span>
+            <p>
+              Contemplative tools shouldn’t shout at your nervous system. Akaliko combines classical geometry, organic variation, dark-adaptation physiology, and cognitive-load psychology so the interface steps back the moment practice begins.
+            </p>
+          </article>
+
+          <article class="layer-card" data-depth="high">
+            <span class="layer-badge badge-ak">In Akaliko · Six Visual &amp; Perceptual Foundations</span>
+            <ol>
+              <li><strong>Golden Ratio (<code>φ</code>) Icon &amp; Focal Geometry:</strong> The Golden Ratio <code>φ = (1 + √5) / 2 ≈ 1.618034</code> places Akaliko’s Dhamma Wheel rim at exact <code>1/φ = 61.8%</code> of the icon canvas and reserves the upper-middle focal zone (<code>38.2%</code> from top) for numerals.</li>
+              <li><strong>Fibonacci Acoustic Envelopes:</strong> Rising (<em>Gentle Wake</em>), Falling (<em>Settling</em>), and Swell envelopes step volume and strike gaps along a decimal Fibonacci progression (<code>0.8 s, 1.3 s, 2.1 s, 3.4 s, 5.5 s, 8.9 s, 14.4 s, 23.3 s, 37.7 s</code>).</li>
+              <li><strong>Organic Ink Physics (<code>BrushHost</code> &amp; <code>ORG</code>):</strong> Deterministic seeded PRNG (<code>mulberry32</code>) + Catmull-Rom splines (<code>sampleSpline</code>) render authentic sumi-e brushwork for Zen Ensō, Thai Kammaṭṭhāna Yantra, Tibetan Oṃ, and Endless Knot—reproducible across resizes yet subtly fresh each sit.</li>
+              <li><strong>WCAG-Guarded <code>±2</code> Theme Shades (<code>applyThemeShade()</code>):</strong> Across all 8 themes (including Starlight, Slate Charcoal, Zen Washi, Zen Inkstone, Zion, Patagonia, Daylight, and High contrast), each of the 39 color tokens—including brushwork <code>--hanko</code> dabs and <code>--area-rule</code> dividers—draws an independent offset in <code>[-2, -1, 0, +1, +2] × 0.02</code> HSL lightness (<code>±0.04</code> max). An alpha- and gradient-aware WCAG <code>4.5:1</code> contrast guard pulls back locally per theme only when needed, never flattening other themes.</li>
+              <li><strong>Dark Adaptation &amp; Scotopic Vision:</strong> Human rods need 20–30 minutes to reach full dim-room sensitivity and bleach instantly under cool-white glare. <em>Starlight</em> uses pure <code>#000000</code> (literally turning OLED pixels off), while <em>Zen Inkstone</em> (<code>#161716</code>) and <em>Warm Amber</em> signals protect dark adaptation.</li>
+              <li><strong>Six-Lens Cognitive Evaluation Framework:</strong> Every screen and Settings group is audited against <em>Hick–Hyman Law</em> (<code>T = a + b · log₂(n + 1)</code>), <em>Working Memory</em> (Cowan’s <code>4 ± 1</code>), <em>Recognition vs. Recall</em>, <em>Attentional Calm</em>, <em>Psychological Safety</em>, and <em>Intrinsic Motivation</em> (zero streaks/gamification). <a href="cognitive-design.html" style="color:var(--accent-warm-deep);text-decoration:underline">Explore the full interactive Cognitive Design Framework →</a></li>
+            </ol>
+          </article>
+
+          <article class="layer-card" data-depth="adj">
+            <span class="layer-badge badge-adj">Adjacent Concepts &amp; Alternatives</span>
+            <ul>
+              <li><strong>HSL vs. OKLCH Color Space:</strong> HSL lightness steps work universally with zero dependencies; perceptual OKLCH <code>L</code> in future native builds offers uniform apparent brightness across warm terracotta and cool slate hues alike.</li>
+              <li><strong>CSS View Transitions API vs. <code>FadeSwap</code>:</strong> View Transitions default to overlapping cross-fades; Akaliko’s Web Animations <code>FadeSwap</code> guarantees a strict zero-overlap breath beat between outgoing and incoming controls.</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Chapter 7 -->
+    <section id="ch7" class="band">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">Chapter 07</span>
+          <h2>Localization Engineering Across 46+ Languages &amp; Scripts</h2>
+        </div>
+        <div class="layer-stack">
+          <article class="layer-card" data-depth="high">
+            <span class="layer-badge badge-up">+2 Layers Up · Stewardship of Tone Across Cultures</span>
+            <p>
+              Supporting 46 languages—spanning Arabic, Urdu, and Persian (RTL) to Tibetan, Burmese, Khmer, Sinhala, Pāli, Sanskrit, and Baybayin—requires guarding against <strong>entropy</strong> (untranslated strings or drifting English keys) and <strong>divergence</strong> (reconciling differing native-speaker phrasing cleanly).
+            </p>
+          </article>
+
+          <article class="layer-card" data-depth="high">
+            <span class="layer-badge badge-ak">In Akaliko · The Offline Language Audit &amp; Reconciliation Studio</span>
+            <ul>
+              <li><strong>Auto-loads all 46 languages &amp; 575 active phrases</strong> via <code>lang-snapshot.js</code> with zero server required, and imports newer <code>v3_1.html</code> builds, native-speaker <code>review.json</code> files, or Excel <code>.csv</code> sheets—queuing every differing entry in <strong>Reconcile Entries</strong> instead of silently overwriting.</li>
+              <li><strong>Shareable 1-Language Review Packs:</strong> Exports a standalone single-file <code>akaliko-review-&lt;lang&gt;.html</code> page that any native speaker can open offline on phone or desktop and return as a tiny <code>.json</code> file.</li>
+            </ul>
+          </article>
+
+          <article class="layer-card" data-depth="deep">
+            <span class="layer-badge badge-dn">−1 &amp; −2 Layers Down · Algorithms &amp; Internationalization Standards</span>
+            <ul>
+              <li><strong>Why <code>lang-snapshot.js</code> instead of <code>fetch()</code>:</strong> Browser CORS security policies block <code>fetch()</code> from reading sibling local files on <code>file:///</code>, whereas a classic <code>&lt;script&gt;</code> tag loads cleanly offline.</li>
+              <li><strong>Fuzzy Duplicate Detection (Levenshtein + Jaccard):</strong> Combines single-character edit distance with shared-word Jaccard similarity (<code>|A ∩ B| / |A ∪ B|</code>)—while excluding pairs with differing digits (<code>12 seconds</code> vs. <code>30 seconds</code>) and short single words (<code>Reset</code> vs. <code>Preset</code>)—to isolate genuine duplicate clusters.</li>
+              <li><strong>Placeholder Token Linting (<code>{w}</code>):</strong> Verifies interpolation tokens survive translation untouched (catching script transliterators that accidentally alter <code>{w}</code>).</li>
+              <li><strong>Unicode BiDi &amp; HarfBuzz / CoreText Shaping:</strong> Setting <code>dir="rtl"</code> and <code>lang="&lt;bcp47&gt;"</code> enables authentic RTL punctuation mirroring, Arabic/Urdu ligatures, Devanagari conjuncts, and Tibetan stacked vowels.</li>
+              <li><strong>UTF-8 BOM (<code>\uFEFF</code>) for CSV:</strong> Prepending <code>EF BB BF</code> tells Microsoft Excel to decode UTF-8 instead of Windows-1252, preventing non-Latin scripts from turning into garbled <em>mojibake</em>.</li>
+            </ul>
+          </article>
+
+          <article class="layer-card" data-depth="adj">
+            <span class="layer-badge badge-adj">Adjacent Concepts &amp; Alternatives</span>
+            <ul>
+              <li><strong>Semantic Keys vs. English-as-Key:</strong> Stable IDs (<code>activity.start_time</code>) ensure fixing an English typo never invalidates 45 translations.</li>
+              <li><strong>Flutter <code>.arb</code> &amp; ICU MessageFormat:</strong> Supports rich multi-form pluralization (e.g., Arabic’s 6 plural categories); our Studio exports <code>.arb</code> directly for Akaliko’s native iOS build.</li>
+              <li><strong>Hosted TMS (Weblate, Crowdin, Lokalise):</strong> Community translation portals if Akaliko later opens translations to dozens of public contributors.</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Chapter 8: Glossary & Docs -->
+    <section id="ch8" class="band">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">Chapter 08</span>
+          <h2>Quick Glossary &amp; Project Documentation Map</h2>
+          <p class="sub-note" style="color:var(--muted)">Plain-English definitions for every technical term in this guide—filter instantaneously below.</p>
+        </div>
+
+        <div class="search-row">
+          <input type="search" id="glossSearch" class="search-input" placeholder="Filter glossary terms (e.g., Nyquist, DAG, HMAC, BiDi)…" aria-label="Filter glossary terms">
+          <span class="search-count" id="glossCount">16 terms</span>
+        </div>
+
+        <div class="glossary-grid" id="glossGrid"></div>
+
+        <div style="margin-top: var(--s5);">
+          <span class="section-kicker">Specialized Specifications</span>
+          <h3 style="font-family:var(--font-serif);font-size:1.45rem;font-weight:400;margin-bottom:8px;">Companion Documents in the Repository</h3>
+          <div class="docs-list">
+            <div class="doc-item"><code>docs/architecture-v3.md</code><span>v2.4.1 → v3.0 architecture refactoring reference</span></div>
+            <div class="doc-item"><code>docs/security-and-resilience.md</code><span>Web &amp; Flutter security and resilience engineering contract</span></div>
+            <div class="doc-item"><code>docs/organic-choreography.md</code><span>Seeded DAG motion, FadeSwap &amp; brushwork choreography</span></div>
+            <div class="doc-item"><code>docs/cognitive-ux-evaluation.md</code><span>Six-lens cognitive stress &amp; psychology audit (also live at <a href="cognitive-design.html" style="text-decoration:underline;color:var(--accent-warm-deep)">cognitive-design.html</a>)</span></div>
+            <div class="doc-item"><code>docs/future-features.md</code><span>Parked concepts including Ink Scroll &amp; Note to Self</span></div>
+            <div class="doc-item"><code>tools/lang-audit.html</code><span>Offline 46-language Audit &amp; Reconciliation Studio</span></div>
+          </div>
+        </div>
+
+        <div class="cta-row">
+          <a href="cognitive-design.html" class="btn">Explore Cognitive Design Framework →</a>
+          <a href="meditation-timer.html" class="btn secondary">← Back to Meditation Timer Overview</a>
+          <a href="apps.html" class="btn secondary">Akaliko App Development</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <img src="assets/akaliko-lockup.png" alt="Akaliko Designs — Engineering for Timelessness" class="footer-lockup">
+        <strong>Akaliko Designs</strong> — Engineering for Timelessness<br>
+        <span>Truthfulness · Reliability · Wellbeing · Integrity</span>
+      </div>
+      <div class="footer-links">
+        <a href="studio.html">Studio Overview</a>
+        <a href="hardware.html">Hardware</a>
+        <a href="apps.html">App Development</a>
+        <a href="meditation-timer.html">Meditation Timer</a>
+        <a href="cognitive-design.html">Cognitive Design</a>
+        <a href="contact.html">Contact</a>
+      </div>
+    </div>
+  </footer>
+
+<script>
+(function(){
+  // Theme toggle (Daylight Zion/Patagonia <-> Starlight OLED)
+  const root = document.documentElement;
+  const btn = document.getElementById('themeBtn');
+  function applyTheme(t){
+    if(t === 'starlight'){ root.dataset.theme = 'starlight'; btn.textContent = 'Daylight'; }
+    else { delete root.dataset.theme; btn.textContent = 'Starlight'; }
+  }
+  const saved = localStorage.getItem('akaliko-theme');
+  applyTheme(saved === 'starlight' ? 'starlight' : 'day');
+  btn.onclick = () => {
+    const next = root.dataset.theme === 'starlight' ? 'day' : 'starlight';
+    localStorage.setItem('akaliko-theme', next);
+    applyTheme(next);
+  };
+
+  // Interactive Layer Depth Filter
+  const depthBar = document.getElementById('depthFilter');
+  const layerCards = document.querySelectorAll('.layer-card[data-depth]');
+  depthBar.onclick = e => {
+    const b = e.target.closest('.pill-btn'); if(!b) return;
+    const mode = b.dataset.depth;
+    depthBar.querySelectorAll('.pill-btn').forEach(x => x.classList.toggle('active', x === b));
+    layerCards.forEach(card => {
+      card.classList.toggle('is-hidden', mode !== 'all' && card.dataset.depth !== mode);
+    });
+  };
+
+  // Searchable Glossary
+  const TERMS = [
+    ['DOM / CSSOM', 'The browser’s live trees of HTML elements and CSS rules.'],
+    ['Reflow / Paint', 'Recalculating pixel boxes (Layout) and rasterizing pixels onto the screen.'],
+    ['Pub/Sub (Bus)', 'Broadcast pattern where announcers emit named events without being hard-wired to listeners.'],
+    ['FadeSwap', 'Sequential exhale-then-inhale transition engine: outgoing fades to 0 before DOM swap, brief pause, and incoming fade-in.'],
+    ['PCM / WAV', 'Uncompressed digital audio stored as raw amplitude samples between −1.0 and +1.0.'],
+    ['dBFS', 'Digital volume measured downward from the hard ceiling (0 dBFS); every −6 dB halves amplitude.'],
+    ['Nyquist Limit & Aliasing', 'Half the sample rate (24 kHz at 48 kHz); clipping harmonics above it fold back into audible noise.'],
+    ['Inter-Sample True Peak', 'Analog voltage reconstructed between discrete digital samples overshooting 1.0 inside a headphone DAC.'],
+    ['Butterworth Filter', 'Maximally flat frequency filter—strips sub-35 Hz room rumble without adding artificial bass boom.'],
+    ['Wall vs. Monotonic Clock', 'Calendar time (Date.now(), can jump) vs. hardware crystal stopwatch (performance.now(), strictly forward).'],
+    ['Idempotency', 'Repeating an action safely produces the exact same outcome (prevents double-ringing bells on reload).'],
+    ['CSP / XSS', 'Browser lockdown policy (Content Security Policy) and script-injection vulnerability (Cross-Site Scripting).'],
+    ['PBKDF2 / AES-256 / HMAC', 'Key stretching + symmetric encryption + tamper-proof authentication (Encrypt-then-MAC).'],
+    ['FSM / DAG', 'Finite State Machine (explicit named states) and Directed Acyclic Graph (dependency chains with no loops).'],
+    ['±2 Theme Shades', 'Subtle per-session HSL lightness offsets in [-0.04, -0.02, 0, +0.02, +0.04] protected by a WCAG 4.5:1 contrast guard.'],
+    ['Levenshtein / BiDi / BOM', 'String edit distance / bidirectional RTL-LTR text layout / UTF-8 byte-order marker for Excel CSVs.']
+  ];
+
+  const grid = document.getElementById('glossGrid');
+  const countEl = document.getElementById('glossCount');
+  const searchEl = document.getElementById('glossSearch');
+
+  function renderGloss(){
+    const q = (searchEl.value || '').trim().toLowerCase();
+    const list = q ? TERMS.filter(([t, d]) => t.toLowerCase().includes(q) || d.toLowerCase().includes(q)) : TERMS;
+    grid.innerHTML = '';
+    if(!list.length){
+      grid.innerHTML = '<div style="grid-column:1/-1;padding:24px;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:13px">No glossary terms match “' + q.replace(/</g,'&lt;') + '”.</div>';
+    } else {
+      list.forEach(([t, d]) => {
+        const el = document.createElement('article');
+        el.className = 'gloss-card';
+        el.innerHTML = '<div class="gloss-term"></div><p class="gloss-def"></p>';
+        el.querySelector('.gloss-term').textContent = t;
+        el.querySelector('.gloss-def').textContent = d;
+        grid.appendChild(el);
+      });
+    }
+    countEl.textContent = list.length + ' ' + (list.length === 1 ? 'term' : 'terms');
+  }
+  searchEl.oninput = renderGloss;
+  renderGloss();
+})();
+</script>
+</body>
+</html>

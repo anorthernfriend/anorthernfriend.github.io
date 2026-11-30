@@ -424,8 +424,8 @@ footer.site-footer { padding: var(--s4) 0; color: var(--muted); font-size: 0.84r
             <text x="94" y="196" text-anchor="middle" class="svg-sub">Pub / Sub</text>
 
             <rect x="166" y="156" width="140" height="60" rx="10" class="svg-box" />
-            <text x="236" y="180" text-anchor="middle" class="svg-title">store + Journal</text>
-            <text x="236" y="196" text-anchor="middle" class="svg-sub">Crash Recovery</text>
+            <text x="236" y="180" text-anchor="middle" class="svg-title">Crash Recovery</text>
+            <text x="236" y="196" text-anchor="middle" class="svg-sub">store + Checkpoints</text>
 
             <rect x="316" y="156" width="144" height="60" rx="10" class="svg-box" />
             <text x="388" y="180" text-anchor="middle" class="svg-title">ClockGuard</text>
@@ -490,7 +490,7 @@ footer.site-footer { padding: var(--s4) 0; color: var(--muted); font-size: 0.84r
             </p>
             <ol>
               <li><strong>State (Single Source of Truth):</strong> Plain data describing what is true right now (<code>S</code> for settings, <code>Sit.phase</code> for meditation, <code>items[]</code> for alarms &amp; activities).</li>
-              <li><strong>Core Services (Engines):</strong> Reusable infrastructure (<code>store</code>, <code>Bus</code>, <code>WakeLock</code>, <code>BrushHost</code>, <code>SessionJournal</code>, <code>ClockGuard</code>, <code>SignalRouter</code>, <code>ORG</code>, <code>FadeSwap</code>).</li>
+              <li><strong>Core Services (Engines):</strong> Reusable infrastructure (<code>store</code>, <code>Bus</code>, <code>WakeLock</code>, <code>BrushHost</code>, Crash Recovery checkpoints, <code>ClockGuard</code>, <code>SignalRouter</code>, <code>ORG</code>, <code>FadeSwap</code>).</li>
               <li><strong>Views (Projections):</strong> Pure drawing functions (<code>render()</code>, <code>refreshGraph()</code>, <code>refreshAlarmRows()</code>, <code>refreshStatus()</code>) that repaint the screen to mirror state.</li>
             </ol>
           </article>
@@ -675,7 +675,7 @@ footer.site-footer { padding: var(--s4) 0; color: var(--muted); font-size: 0.84r
             <ul>
               <li><strong>Wall-Clock Anchoring (<code>endTs</code>):</strong> Stamps an absolute epoch target (<code>Date.now() + total * 1000</code>) and computes remaining time by subtraction. Even after a 40-minute phone sleep, waking snaps straight to exact true time.</li>
               <li><strong><code>ClockGuard</code> (Web Worker + Skew Guard):</strong> Runs a tiny inline Web Worker (throttled far less than the UI thread), reconciles instantly on <code>visibilitychange</code>, and checks <code>Date.now()</code> against <code>performance.now()</code> to detect sudden OS clock jumps.</li>
-              <li><strong><code>SessionJournal</code> (Crash Recovery &amp; Idempotency):</strong> Persists active sit state in <code>localStorage</code> and logs delivered cues (<code>wasDelivered(sitId, 'end')</code>) so reloading mid-sit resumes seamlessly without double-ringing.</li>
+              <li><strong>Crash Recovery Checkpoints (Idempotency):</strong> Persists active sit state in <code>localStorage</code> and records delivered cues (<code>wasDelivered(sitId, 'end')</code>) so reloading mid-sit resumes seamlessly without double-ringing.</li>
               <li><strong>Multi-Step Sequence Catch-Up:</strong> If chained Activity timers run while asleep, each child anchors to <code>parent.endTs</code> rather than <code>now</code>, walking cleanly through multi-step chains in one <code>tick()</code> loop.</li>
               <li><strong>Clean <code>DOMParser</code> Boot &amp; Build Guards:</strong> <code>build-private-timer.ps1</code> refuses to encrypt truncated files (<code>&lt; 10,000</code> chars or missing <code>id="mainScreen"</code>), and the unlocked page mounts via <code>DOMParser</code> rather than audio-breaking <code>document.write()</code>.</li>
             </ul>

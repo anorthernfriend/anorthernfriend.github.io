@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <link rel="icon" type="image/png" href="assets/akaliko-mark-gold.png">
   <title>Cognitive Design &amp; Psychology Framework — Akaliko Designs</title>
-  <meta name="description" content="Akaliko’s six-lens cognitive stress and contemplative psychology evaluation framework for quiet, offline-first software across Meditation, Alarm, Activity, and Settings.">
+  <meta name="description" content="Akaliko’s seven-lens cognitive stress and contemplative psychology evaluation framework for quiet, offline-first software across Meditation, Alarm, Activity, and Settings.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
@@ -234,10 +234,10 @@ footer.site-footer { padding: var(--s4) 0; color: var(--muted); font-size: 0.84r
         <span class="eyebrow">Akaliko Meditation Timer · Human Factors &amp; Contemplative UX</span>
         <h1>Cognitive Stress &amp; Psychology Evaluation Framework</h1>
         <p class="lead">
-          Contemplative software should quiet the nervous system, not compete for working memory. Every screen, control, and settings group in Akaliko is evaluated against six scientific lenses from cognitive psychology and human–computer interaction.
+          Contemplative software should quiet the nervous system, not compete for working memory. Every screen, control, and settings group in Akaliko is evaluated against seven scientific lenses from cognitive psychology and human–computer interaction.
         </p>
         <div class="cta-row">
-          <a href="#lenses" class="btn">Explore the 6 Lenses</a>
+          <a href="#lenses" class="btn">Explore the 7 Lenses</a>
           <a href="#audit" class="btn secondary">Interactive UI &amp; Settings Audit</a>
           <a href="#roadmap" class="btn secondary">v3.1 Calm Upgrades</a>
         </div>
@@ -248,8 +248,8 @@ footer.site-footer { padding: var(--s4) 0; color: var(--muted); font-size: 0.84r
       <div class="container">
         <div class="section-header">
           <span class="section-kicker">Design Standard</span>
-          <h2>Six Scientific Lenses</h2>
-          <p style="color:var(--muted);margin:0">Whenever a feature is added or refined, it is tested against these six principles to ensure utility never comes at the cost of equanimity.</p>
+          <h2>Seven Scientific Lenses</h2>
+          <p style="color:var(--muted);margin:0">Whenever a feature is added or refined, it is tested against these seven principles to ensure utility never comes at the cost of equanimity.</p>
         </div>
         <div class="lens-grid">
           <article class="lens-card">
@@ -294,6 +294,13 @@ footer.site-footer { padding: var(--s4) 0; color: var(--muted); font-size: 0.84r
             <p>Streaks, badges, and scoreboards convert genuine inward practice into external performance anxiety.</p>
             <div class="lens-ex"><strong>In Akaliko:</strong> Zero streaks, zero telemetry, zero ads, no scoreboards, and completely free access.</div>
           </article>
+          <article class="lens-card">
+            <span class="lens-num">Lens 07 · Closed-Loop Feedback</span>
+            <h3>Zero-Silent-Taps (Gulf of Evaluation)</h3>
+            <div class="lens-sci">Don Norman · Signifiers &amp; Feedback</div>
+            <p>Every button press must close the mental loop—either performing its action immediately or gently explaining why it didn’t and what to do next. Silent dead taps spike uncertainty and repeated frustrated tapping.</p>
+            <div class="lens-ex"><strong>In Akaliko:</strong> Accessible <code>aria-disabled</code> controls paired with a quiet ephemeral whisper pill (<code>whisper()</code>) replace dead taps across Meditation, Activity, Alarm, Light, Haptics, and Audio—with zero blocking alerts.</div>
+          </article>
         </div>
       </div>
     </section>
@@ -332,8 +339,8 @@ footer.site-footer { padding: var(--s4) 0; color: var(--muted); font-size: 0.84r
       <div class="container">
         <div class="section-header">
           <span class="section-kicker">Shipped in v3.1</span>
-          <h2>Calm Upgrade Roadmap (P1–P5)</h2>
-          <p style="color:var(--muted);margin:0">All five high-leverage stress-reduction improvements identified by this audit have been implemented and verified in Akaliko v3.1.</p>
+          <h2>Calm Upgrade Roadmap (P1–P6)</h2>
+          <p style="color:var(--muted);margin:0">All six high-leverage stress-reduction improvements identified by this audit have been implemented and verified in Akaliko v3.1.</p>
         </div>
         <div class="road-grid">
           <article class="road-card">
@@ -360,6 +367,11 @@ footer.site-footer { padding: var(--s4) 0; color: var(--muted); font-size: 0.84r
             <div class="road-top"><span class="road-id">P5 · MOBILE VIEWPORT CALM</span><span class="rating calm">Implemented</span></div>
             <h3>Dynamic Compact Activity Graph Lanes</h3>
             <p>Shows active timers plus one open next-slot (min 2 rows) instead of 5 empty dashed rows, bringing the Gantt chart, active card, Start, and Set duration onto one iPhone screen.</p>
+          </article>
+          <article class="road-card">
+            <div class="road-top"><span class="road-id">P6 · GULF OF EVALUATION</span><span class="rating calm">Implemented</span></div>
+            <h3>Zero-Silent-Taps Whisper Feedback</h3>
+            <p>Replaced silent disabled/no-op button states with <code>aria-disabled</code> + a quiet ephemeral whisper pill explaining what to do next (e.g., <em>Hold 1 second to end sit</em>, <em>Light signal is Off</em>, or browser haptics support).</p>
           </article>
         </div>
         <div class="cta-row" style="margin-top:var(--s4)">
@@ -408,6 +420,7 @@ footer.site-footer { padding: var(--s4) 0; color: var(--muted); font-size: 0.84r
   const ITEMS = [
     { scope:'global', scopeLbl:'Navigation', title:'Bottom Ribbon (Meditation | Alarm | Activity)', rating:'calm', rLbl:'Calm+', benefit:'3 clear mental modes stay well within Cowan’s 4 ± 1 limit; tapping any icon returns immediately to that view’s main screen.', risk:'Minimal—no trapped back-tracking through Settings.' },
     { scope:'global', scopeLbl:'Navigation', title:'Top-Right Quick Theme Toggle', rating:'calm', rLbl:'Calm+', benefit:'One-tap dim-room adaptation protects scotopic dark adaptation without opening Settings.', risk:'Unobtrusive corner affordance.' },
+    { scope:'global', scopeLbl:'Feedback', title:'Zero-Silent-Taps Whisper Pill (All Controls)', rating:'calm', rLbl:'Calm+', benefit:'Closes Don Norman’s Gulf of Evaluation—every tap either acts immediately or whispers why it didn’t and what to do next, eliminating "is it frozen?" anxiety.', risk:'Previously disabled/no-op controls (Light check, Haptic check, short-tapping Reset, locked Pause/Start) swallowed taps silently.', shipped:'v3.1 (P6): aria-disabled + quiet whisper() feedback across all controls.' },
     { scope:'med', scopeLbl:'Meditation', title:'Central Dial & Progressive Brushwork (Ensō, Yantra, Oṃ, Knot)', rating:'calm', rLbl:'Calm+', benefit:'Organic, non-numerical progress quiets prefrontal time-monitoring; Shoshin variation fosters freshness without gamification.', risk:'Very low.' },
     { scope:'med', scopeLbl:'Meditation', title:'Ambient & Austere Active-Sit Layouts', rating:'calm', rLbl:'Calm+', benefit:'Directly cures clock-watching anxiety by hiding digits and chrome during stillness while preserving tap-to-peek reassurance.', risk:'Low; discoverable under Basics → Layout.' },
     { scope:'med', scopeLbl:'Meditation', title:'Hold-to-End & Overtime Mode', rating:'calm', rLbl:'Calm+', benefit:'Deliberate 1-second motor friction prevents accidental resets with eyes half-closed; overtime honors unbroken stillness.', risk:'None.' },

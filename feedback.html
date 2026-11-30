@@ -1,0 +1,1141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/png" href="assets/akaliko-mark-gold.png">
+  <title>App Feedback &amp; Questions — Akaliko Meditation Timer</title>
+  <meta name="description" content="Send feedback, translation notes, bug reports, or questions about the Akaliko Meditation Timer directly to info@akalikodesigns.com.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+/* Akaliko Designs — Unified Stylesheet (Zion & Patagonia + Starlight OLED) */
+:root {
+  --phi: 1.618;
+  --s1: 8px;
+  --s2: 13px;
+  --s3: 21px;
+  --s4: 34px;
+  --s5: 55px;
+  --s6: 89px;
+  --bg: #E2DAD3;
+  --surface: #EADCD3;
+  --surface-alt: #EFE8E1;
+  --fg: #3D312A;
+  --ink: #3E4A69;
+  --muted: rgba(61, 49, 42, 0.76);
+  --line: rgba(62, 74, 105, 0.22);
+  --accent-warm: #DAA58D;
+  --accent-warm-deep: #B5735B;
+  --accent-cool: #4A6E67;
+  --accent-cool-soft: #8BC7BD;
+  --btn-bg: #3D312A;
+  --btn-fg: #F4EFEA;
+  --shadow: 0 10px 30px rgba(61, 49, 42, 0.06);
+  --font-sans: "Outfit", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-serif: "EB Garamond", Georgia, serif;
+}
+
+html[data-theme="starlight"] {
+  --bg: #000000;
+  --surface: #0A0A0A;
+  --surface-alt: #111111;
+  --fg: #D8D8D8;
+  --ink: #F2F2F2;
+  --muted: #9A9A9A;
+  --line: #262626;
+  --accent-warm: #DAA58D;
+  --accent-warm-deep: #E6B5A0;
+  --accent-cool: #8BC7BD;
+  --accent-cool-soft: #8BC7BD;
+  --btn-bg: #F2F2F2;
+  --btn-fg: #000000;
+  --shadow: 0 10px 30px rgba(0, 0, 0, 0.65);
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-sans);
+  line-height: 1.618;
+  transition: background-color 0.35s ease, color 0.35s ease;
+  -webkit-font-smoothing: antialiased;
+}
+
+a { color: inherit; text-decoration: none; }
+
+.container {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 0 var(--s3);
+}
+
+header.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: color-mix(in srgb, var(--bg) 90%, transparent);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--line);
+}
+
+.header-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s2);
+  padding: var(--s2) 0;
+}
+
+.brand-group {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.brand-title {
+  font-size: 1.05rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+
+.brand-sub {
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+nav.primary-nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s1);
+}
+
+nav.primary-nav a {
+  font-size: 0.85rem;
+  padding: 6px 12px;
+  border-radius: 999px;
+  color: var(--muted);
+  border: 1px solid transparent;
+  transition: all 0.2s ease;
+}
+
+nav.primary-nav a:hover {
+  color: var(--ink);
+  border-color: var(--line);
+}
+
+nav.primary-nav a.active {
+  color: var(--ink);
+  background: var(--surface);
+  border-color: var(--accent-warm);
+  font-weight: 500;
+}
+
+.nav-divider {
+  width: 1px;
+  height: 18px;
+  background: var(--line);
+  margin: 0 4px;
+}
+
+.theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--surface);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 6px 13px;
+  font-family: inherit;
+  font-size: 0.78rem;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.theme-toggle:hover {
+  border-color: var(--accent-warm);
+}
+
+.status-banner {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--s2);
+  padding: var(--s2) var(--s3);
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--accent-warm) 18%, var(--surface));
+  border: 1px solid var(--accent-warm);
+  color: var(--ink);
+  font-size: 0.92rem;
+  margin-bottom: var(--s3);
+}
+
+.status-banner.cool {
+  background: color-mix(in srgb, var(--accent-cool) 15%, var(--surface));
+  border-color: var(--accent-cool);
+}
+
+.status-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--accent-warm-deep);
+  margin-top: 7px;
+  flex: 0 0 auto;
+}
+
+.status-banner.cool .status-dot {
+  background: var(--accent-cool);
+}
+
+.hero {
+  padding: var(--s5) 0 var(--s4);
+  border-bottom: 1px solid var(--line);
+}
+
+.hero-centered {
+  padding: var(--s6) 0 var(--s5);
+  border-bottom: 1px solid var(--line);
+  text-align: center;
+}
+
+.hero-centered .eyebrow { justify-content: center; }
+.hero-centered h1 { margin-left: auto; margin-right: auto; max-width: 24ch; }
+.hero-centered .lead { margin-left: auto; margin-right: auto; }
+.hero-centered .cta-row { justify-content: center; }
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.75rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--accent-cool);
+  margin-bottom: var(--s2);
+  font-weight: 500;
+}
+
+.eyebrow::before {
+  content: "";
+  width: 21px;
+  height: 1px;
+  background: var(--accent-cool);
+}
+
+h1 {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-size: clamp(2.1rem, 4.4vw, 3.25rem);
+  line-height: 1.15;
+  color: var(--ink);
+  margin: 0 0 var(--s3);
+  max-width: 22ch;
+}
+
+.lead {
+  font-size: 1.08rem;
+  color: var(--muted);
+  max-width: 64ch;
+  margin: 0 0 var(--s4);
+}
+
+.cta-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s2);
+  align-items: center;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 22px;
+  border-radius: 999px;
+  font-size: 0.9rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  border: 1px solid var(--btn-bg);
+  background: var(--btn-bg);
+  color: var(--btn-fg);
+  cursor: pointer;
+  transition: transform 0.15s ease, opacity 0.2s ease;
+}
+
+.btn:hover { opacity: 0.9; transform: translateY(-1px); }
+
+.btn.secondary {
+  background: transparent;
+  color: var(--ink);
+  border-color: var(--line);
+}
+
+.btn.secondary:hover {
+  border-color: var(--accent-warm);
+  background: var(--surface);
+}
+
+.btn.small {
+  padding: 7px 14px;
+  font-size: 0.8rem;
+}
+
+section.band {
+  padding: var(--s5) 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.section-header {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s1);
+  margin-bottom: var(--s4);
+}
+
+.section-kicker {
+  font-size: 0.72rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--accent-warm-deep);
+  font-weight: 500;
+}
+
+h2 {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-size: clamp(1.65rem, 3vw, 2.25rem);
+  line-height: 1.2;
+  color: var(--ink);
+  margin: 0;
+}
+
+h3 {
+  font-size: 1.14rem;
+  font-weight: 500;
+  color: var(--ink);
+  margin: 0 0 var(--s1);
+}
+
+.grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: var(--s3); }
+.grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: var(--s3); }
+.grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: var(--s3); }
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: var(--s4);
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--s3);
+}
+
+.card.subtle {
+  background: var(--surface-alt);
+  box-shadow: none;
+}
+
+.card p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.94rem;
+}
+
+.card-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s2);
+  padding-top: var(--s2);
+  border-top: 1px solid var(--line);
+  font-size: 0.85rem;
+}
+
+.card-links a {
+  color: var(--ink);
+  font-weight: 500;
+}
+
+.card-links a:hover {
+  color: var(--accent-warm-deep);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s1);
+  margin-bottom: var(--s3);
+}
+
+.filter-btn {
+  background: var(--surface);
+  color: var(--muted);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 7px 15px;
+  font-family: inherit;
+  font-size: 0.82rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.filter-btn.active, .filter-btn:hover {
+  color: var(--ink);
+  border-color: var(--accent-warm);
+  background: var(--surface-alt);
+  font-weight: 500;
+}
+
+.research-card[hidden] { display: none; }
+
+.research-meta {
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent-cool);
+  font-weight: 500;
+  margin-bottom: 4px;
+}
+
+.caveat-box {
+  margin-top: var(--s2);
+  padding: var(--s2);
+  border-radius: 10px;
+  background: var(--bg);
+  border-left: 3px solid var(--accent-warm-deep);
+  font-size: 0.84rem;
+  color: var(--muted);
+}
+
+.lab-panel {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: var(--s4);
+  box-shadow: var(--shadow);
+}
+
+.lab-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s2);
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: var(--s3);
+}
+
+.strike-bars {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(36px, 1fr));
+  gap: 10px;
+  align-items: end;
+  min-height: 170px;
+  padding: var(--s3);
+  border-radius: 12px;
+  background: var(--bg);
+  border: 1px solid var(--line);
+}
+
+.strike-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  height: 100%;
+  justify-content: flex-end;
+}
+
+.strike-bar {
+  width: 100%;
+  max-width: 34px;
+  border-radius: 8px 8px 3px 3px;
+  background: linear-gradient(180deg, var(--accent-warm-deep), var(--accent-cool));
+  transition: height 0.3s ease;
+  min-height: 6px;
+}
+
+.strike-val { font-size: 0.72rem; font-variant-numeric: tabular-nums; color: var(--ink); }
+.strike-lbl { font-size: 0.68rem; color: var(--muted); }
+
+.gallery-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: var(--s3);
+  display: flex;
+  flex-direction: column;
+  gap: var(--s2);
+}
+
+.frame-box {
+  position: relative;
+  width: 100%;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  background: var(--bg);
+  cursor: pointer;
+}
+
+.frame-portrait { aspect-ratio: 9 / 14; max-height: 360px; }
+.frame-wide { aspect-ratio: 16 / 10; }
+.frame-box img, .frame-box svg { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+.lightbox {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.82);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: var(--s3);
+  z-index: 100;
+}
+
+.lightbox.open { display: flex; }
+
+.lightbox-inner {
+  background: var(--surface);
+  color: var(--fg);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  max-width: 780px;
+  width: 100%;
+  padding: var(--s3);
+  display: flex;
+  flex-direction: column;
+  gap: var(--s2);
+}
+
+.tier-badge {
+  display: inline-block;
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--accent-cool) 16%, transparent);
+  color: var(--accent-cool);
+  font-weight: 500;
+  width: fit-content;
+}
+
+.tier-metric { font-family: var(--font-serif); font-size: 1.75rem; color: var(--ink); line-height: 1.2; }
+.tier-timeline { font-size: 0.84rem; color: var(--accent-warm-deep); font-weight: 500; }
+
+ul.clean-list {
+  list-style: none;
+  padding: 0;
+  margin: var(--s1) 0 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+ul.clean-list li {
+  font-size: 0.9rem;
+  color: var(--muted);
+  padding-left: 16px;
+  position: relative;
+}
+
+ul.clean-list li::before {
+  content: "•";
+  position: absolute;
+  left: 0;
+  color: var(--accent-warm-deep);
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: var(--s2);
+}
+
+.field { display: flex; flex-direction: column; gap: 6px; }
+.field.full { grid-column: 1 / -1; }
+label { font-size: 0.82rem; font-weight: 500; color: var(--ink); }
+
+input, select, textarea {
+  width: 100%;
+  background: var(--bg);
+  color: var(--fg);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 11px 13px;
+  font-family: inherit;
+  font-size: 0.94rem;
+  transition: border-color 0.2s ease;
+}
+
+input:focus, select:focus, textarea:focus {
+  outline: none;
+  border-color: var(--accent-cool);
+}
+
+footer.site-footer {
+  padding: var(--s4) 0 var(--s5);
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.footer-inner {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--s3);
+}
+
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s2);
+}
+
+.footer-links a:hover { color: var(--ink); }
+
+@media (max-width: 720px) {
+  .header-inner { flex-direction: column; align-items: flex-start; }
+  .nav-divider { display: none; }
+}
+
+
+/* Founder / Principal Bio Strip */
+.founder-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) auto;
+  gap: var(--s4);
+  align-items: center;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: var(--s4);
+  box-shadow: var(--shadow);
+}
+.founder-role {
+  font-size: 0.92rem;
+  font-weight: 500;
+  color: var(--accent-cool);
+  margin-bottom: 4px;
+}
+.founder-affil {
+  font-size: 0.84rem;
+  color: var(--accent-warm-deep);
+  margin-bottom: var(--s2);
+  font-weight: 500;
+}
+.founder-portrait-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--s2);
+}
+.founder-portrait {
+  width: 148px;
+  height: 148px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid var(--accent-warm);
+  background: var(--surface-alt);
+}
+.portrait-placeholder {
+  width: 148px;
+  height: 148px;
+  border-radius: 50%;
+  border: 2px dashed var(--line);
+  background: var(--surface-alt);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 12px;
+  font-size: 0.76rem;
+  color: var(--muted);
+}
+@media (max-width: 720px) {
+  .founder-card { grid-template-columns: 1fr; text-align: center; }
+  .founder-portrait-wrap { justify-self: center; }
+}
+
+
+/* Principal / Founder Bio & External Profile Links */
+.bio-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s2);
+  margin-top: var(--s3);
+}
+.bio-link-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 15px;
+  border-radius: 999px;
+  font-size: 0.84rem;
+  font-weight: 500;
+  background: var(--bg);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  transition: border-color 0.2s ease, transform 0.15s ease;
+}
+.bio-link-btn:hover {
+  border-color: var(--accent-warm-deep);
+  transform: translateY(-1px);
+}
+.studio-bio-panel {
+  display: grid;
+  grid-template-columns: minmax(0, 1.618fr) auto;
+  gap: var(--s4);
+  align-items: center;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: var(--s4);
+  box-shadow: var(--shadow);
+}
+@media (max-width: 720px) {
+  .studio-bio-panel { grid-template-columns: 1fr; text-align: center; }
+  .bio-links { justify-content: center; }
+}
+
+
+/* Akaliko brand mark in header & wordmark lockup */
+.brand-group { display: inline-flex; flex-direction: row; align-items: center; gap: 11px; text-decoration: none; }
+.brand-mark { width: 30px; height: 30px; object-fit: contain; flex: 0 0 auto; display: block; }
+.brand-text { display: flex; flex-direction: column; }
+.footer-lockup { display: block; width: 148px; height: auto; margin-bottom: 10px; opacity: 0.88; filter: brightness(0.28); }
+html[data-theme="starlight"] .footer-lockup { filter: brightness(1.55); opacity: 0.92; }
+.founder-portrait-circle {
+  width: 176px; height: 202px; object-fit: contain; display: block;
+  background: transparent; border: none; border-radius: 0;
+  filter: drop-shadow(0 10px 22px rgba(24, 28, 36, 0.18));
+}
+.client-card {
+  display: grid; grid-template-columns: auto 1fr; gap: var(--s4); align-items: center;
+  background: var(--surface); border: 1px solid var(--line); border-radius: 16px;
+  padding: var(--s4); box-shadow: var(--shadow);
+}
+.client-logo-box {
+  width: 116px; height: 116px; border-radius: 14px; background: #ffffff;
+  border: 1px solid rgba(62, 74, 105, 0.14); padding: 10px;
+  display: flex; align-items: center; justify-content: center; flex: 0 0 auto;
+}
+.client-logo-box img { width: 100%; height: 100%; object-fit: contain; display: block; }
+@media (max-width: 640px) {
+  .client-card { grid-template-columns: 1fr; text-align: center; justify-items: center; }
+}
+  
+/* Feedback & attachment additions */
+.fb-field[hidden] { display: none !important; }
+.fb-attach-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.fb-file-btn {
+  display: inline-flex; align-items: center; gap: 7px; padding: 8px 15px; min-height: 40px;
+  border-radius: 99px; border: 1px solid var(--line); background: var(--surface-alt);
+  color: var(--ink); font-size: 0.85rem; cursor: pointer; transition: border-color .2s, background .2s;
+}
+.fb-file-btn:hover { border-color: var(--accent-warm-deep); }
+.fb-hint { font-size: 0.78rem; color: var(--muted); line-height: 1.45; }
+.fb-files { display: flex; flex-direction: column; gap: 8px; margin-top: 8px; }
+.fb-files:empty { display: none; }
+.fb-file-item {
+  display: flex; align-items: center; gap: 10px; padding: 8px 11px; border-radius: 10px;
+  border: 1px solid var(--line); background: var(--surface-alt);
+}
+.fb-thumb { width: 42px; height: 42px; border-radius: 6px; object-fit: cover; flex: 0 0 42px; border: 1px solid var(--line); }
+.fb-file-meta { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.fb-file-name { font-size: 0.84rem; color: var(--ink); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.fb-file-size { font-size: 0.72rem; color: var(--muted); }
+.fb-file-rm {
+  background: none; border: 0; color: var(--muted); font-size: 0.95rem;
+  min-width: 32px; min-height: 32px; cursor: pointer; border-radius: 8px;
+}
+.fb-file-rm:hover { color: var(--ink); background: var(--surface); }
+.fb-status {
+  margin-top: var(--s2); font-size: 0.84rem; line-height: 1.55; color: var(--fg);
+  padding: 11px 14px; border-radius: 10px; border: 1px solid var(--line); background: var(--surface-alt);
+}
+.fb-status[hidden] { display: none !important; }
+</style>
+  <link rel="stylesheet" href="assets/akaliko-harmony.css">
+  <script>
+(function () {
+  const root = document.documentElement;
+  const saved = localStorage.getItem('akaliko_site_theme');
+  if (saved === 'starlight') root.setAttribute('data-theme', 'starlight');
+  window.addEventListener('DOMContentLoaded', () => {
+    const btn = document.getElementById('themeToggle');
+    if (!btn) return;
+    const syncLabel = () => {
+      const dark = root.getAttribute('data-theme') === 'starlight';
+      btn.textContent = dark ? '☀ Zion & Patagonia' : '✦ Starlight OLED';
+      btn.setAttribute('aria-pressed', dark ? 'true' : 'false');
+    };
+    syncLabel();
+    btn.addEventListener('click', () => {
+      const next = root.getAttribute('data-theme') === 'starlight' ? 'zion' : 'starlight';
+      if (next === 'starlight') root.setAttribute('data-theme', 'starlight');
+      else root.removeAttribute('data-theme');
+      localStorage.setItem('akaliko_site_theme', next);
+      syncLabel();
+    });
+  });
+})();
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand-group">
+        <img src="assets/akaliko-mark-gold.png" alt="" class="brand-mark" width="30" height="30">
+        <span class="brand-text">
+          <span class="brand-title">Akaliko Designs</span>
+          <span class="brand-sub">Engineering for Timelessness</span>
+        </span>
+      </a>
+      <nav class="primary-nav" aria-label="Main site navigation">
+        <a href="hardware.html">Hardware</a>
+        <a href="apps.html" class="active">App Development</a>
+        <span class="nav-divider" aria-hidden="true"></span>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+        <button type="button" id="themeToggle" class="theme-toggle">✦ Starlight OLED</button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <div class="eyebrow">Akaliko Meditation Timer · Support &amp; Feedback</div>
+        <h1>Send Feedback &amp; Questions.</h1>
+        <p class="lead">
+          Share a question, translation note, bug report, or feature suggestion directly to <strong>info@akalikodesigns.com</strong>. Nothing is tracked or sent in the background.
+        </p>
+      </div>
+    </section>
+
+    <section class="band" style="border-bottom:none">
+      <div class="container">
+        <div class="golden-split" style="align-items:start">
+          <article class="card">
+            <form id="feedbackForm">
+              <div class="form-grid">
+                <div class="field full">
+                  <label for="fbTopic">Topic</label>
+                  <select id="fbTopic" name="topic">
+                    <option value="General feedback or question">General feedback or question</option>
+                    <option value="Language &amp; translations">Language &amp; translations</option>
+                    <option value="Meditation timer &amp; session length">Meditation timer &amp; session length</option>
+                    <option value="Uposatha &amp; monastic watches">Uposatha &amp; monastic watches</option>
+                    <option value="Bells, audio &amp; clipping">Bells, audio &amp; clipping</option>
+                    <option value="Light signal &amp; haptics">Light signal &amp; haptics</option>
+                    <option value="Alarms">Alarms</option>
+                    <option value="Activity timer &amp; sequences">Activity timer &amp; sequences</option>
+                    <option value="Themes, brushwork &amp; appearance">Themes, brushwork &amp; appearance</option>
+                    <option value="Dhamma talk / audio player">Dhamma talk / audio player</option>
+                    <option value="Accessibility &amp; ease of use">Accessibility &amp; ease of use</option>
+                    <option value="Bug report or reliability issue">Bug report or reliability issue</option>
+                    <option value="Feature suggestion">Feature suggestion</option>
+                  </select>
+                </div>
+
+                <div class="field full fb-field" id="fbLangRow" hidden>
+                  <label for="fbLangNote">App Language</label>
+                  <select id="fbLangNote" name="language" aria-label="App Language">
+                    <option value="English (United States / UK)">English (United States / UK)</option>
+                    <option value="العربية · Arabic (Arab World)">العربية · Arabic (Arab World)</option>
+                    <option value="Tagalog (Philippines)">Tagalog (Philippines)</option>
+                    <option value="ᜆᜄᜎᜓᜄ᜔ · Baybayin (Philippines)">ᜆᜄᜎᜓᜄ᜔ · Baybayin (Philippines)</option>
+                    <option value="日本語 · Japanese (Japan)">日本語 · Japanese (Japan)</option>
+                    <option value="中文（简体） · Chinese, Simplified (China)">中文（简体） · Chinese, Simplified (China)</option>
+                    <option value="한국어 · Korean (South Korea)">한국어 · Korean (South Korea)</option>
+                    <option value="ไทย · Thai (Thailand)">ไทย · Thai (Thailand)</option>
+                    <option value="Español · Spanish (Spain / Latin America)">Español · Spanish (Spain / Latin America)</option>
+                    <option value="Français · French (France)">Français · French (France)</option>
+                    <option value="Deutsch · German (Germany)">Deutsch · German (Germany)</option>
+                    <option value="हिन्दी · Hindi (India)">हिन्दी · Hindi (India)</option>
+                    <option value="বাংলা · Bengali (Bangladesh / India)">বাংলা · Bengali (Bangladesh / India)</option>
+                    <option value="Português · Portuguese (Portugal / Brazil)">Português · Portuguese (Portugal / Brazil)</option>
+                    <option value="Русский · Russian (Russia)">Русский · Russian (Russia)</option>
+                    <option value="Қазақша · Kazakh (Kazakhstan)">Қазақша · Kazakh (Kazakhstan)</option>
+                    <option value="اردو · Urdu (Pakistan / India)">اردو · Urdu (Pakistan / India)</option>
+                    <option value="Bahasa Indonesia · Indonesian (Indonesia)">Bahasa Indonesia · Indonesian (Indonesia)</option>
+                    <option value="Bahasa Melayu · Malay (Malaysia / Singapore)">Bahasa Melayu · Malay (Malaysia / Singapore)</option>
+                    <option value="Kiswahili · Swahili (East Africa)">Kiswahili · Swahili (East Africa)</option>
+                    <option value="मराठी · Marathi (India)">मराठी · Marathi (India)</option>
+                    <option value="తెలుగు · Telugu (India)">తెలుగు · Telugu (India)</option>
+                    <option value="தமிழ் · Tamil (India / Sri Lanka)">தமிழ் · Tamil (India / Sri Lanka)</option>
+                    <option value="Türkçe · Turkish (Turkey)">Türkçe · Turkish (Turkey)</option>
+                    <option value="Tiếng Việt · Vietnamese (Vietnam)">Tiếng Việt · Vietnamese (Vietnam)</option>
+                    <option value="Italiano · Italian (Italy)">Italiano · Italian (Italy)</option>
+                    <option value="فارسی · Persian (Iran)">فارسی · Persian (Iran)</option>
+                    <option value="ਪੰਜਾਬੀ · Punjabi (India / Pakistan)">ਪੰਜਾਬੀ · Punjabi (India / Pakistan)</option>
+                    <option value="Basa Jawa · Javanese (Indonesia)">Basa Jawa · Javanese (Indonesia)</option>
+                    <option value="Hausa (Nigeria)">Hausa (Nigeria)</option>
+                    <option value="Polski · Polish (Poland)">Polski · Polish (Poland)</option>
+                    <option value="Українська · Ukrainian (Ukraine)">Українська · Ukrainian (Ukraine)</option>
+                    <option value="Nederlands · Dutch (Netherlands)">Nederlands · Dutch (Netherlands)</option>
+                    <option value="Suomi · Finnish (Finland)">Suomi · Finnish (Finland)</option>
+                    <option value="Latina · Latin (Vatican / Classical)">Latina · Latin (Vatican / Classical)</option>
+                    <option value="繁體中文 · Chinese, Traditional (Taiwan / Hong Kong)">繁體中文 · Chinese, Traditional (Taiwan / Hong Kong)</option>
+                    <option value="Pāli (Classical / Theravāda)">Pāli (Classical / Theravāda)</option>
+                    <option value="संस्कृतम् · Sanskrit (Classical / Ancient India)">संस्कृतम् · Sanskrit (Classical / Ancient India)</option>
+                    <option value="မြန်မာ · Burmese (Myanmar)">မြန်မာ · Burmese (Myanmar)</option>
+                    <option value="සිංහල · Sinhala (Sri Lanka)">සිංහල · Sinhala (Sri Lanka)</option>
+                    <option value="ខ្មែរ · Khmer (Cambodia)">ខ្មែរ · Khmer (Cambodia)</option>
+                    <option value="ລາວ · Lao (Laos)">ລາວ · Lao (Laos)</option>
+                    <option value="བོད་སྐད་ · Tibetan (Tibet)">བོད་སྐད་ · Tibetan (Tibet)</option>
+                    <option value="རྫོང་ཁ · Dzongkha (Bhutan)">རྫོང་ཁ · Dzongkha (Bhutan)</option>
+                    <option value="Монгол · Mongolian (Mongolia)">Монгол · Mongolian (Mongolia)</option>
+                    <option value="नेपाली · Nepali (Nepal)">नेपाली · Nepali (Nepal)</option>
+                    <option value="__other__">Other language (not listed)</option>
+                  </select>
+                  <input type="text" id="fbLangOther" maxlength="60" placeholder="Enter language name" aria-label="Other language name" style="margin-top:8px" hidden>
+                </div>
+
+                <div class="field">
+                  <label for="fbName">Name (optional)</label>
+                  <input type="text" id="fbName" name="name" maxlength="60" placeholder="Your name">
+                </div>
+                <div class="field">
+                  <label for="fbEmail">Reply email (optional)</label>
+                  <input type="email" id="fbEmail" name="email" maxlength="100" placeholder="you@example.com">
+                </div>
+
+                <div class="field full">
+                  <label for="fbDevice">Device / Browser (optional)</label>
+                  <input type="text" id="fbDevice" name="device" maxlength="90" placeholder="e.g. iPhone Safari, Android Chrome, Desktop">
+                </div>
+
+                <div class="field full">
+                  <label for="fbMsg">Message</label>
+                  <textarea id="fbMsg" name="message" rows="6" required placeholder="Write your feedback, translation note, bug report, or question…"></textarea>
+                </div>
+
+                <div class="field full">
+                  <label>Screenshot or files (optional)</label>
+                  <div class="fb-attach-bar">
+                    <label class="fb-file-btn" for="fbFiles">
+                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"/></svg>
+                      Add screenshot or file
+                    </label>
+                    <input type="file" id="fbFiles" multiple accept="image/*,.pdf,.txt,.json,.csv,.mp3,.wav,.m4a,.log" hidden>
+                    <span class="fb-hint">You can also paste a screenshot anywhere on this page (Ctrl+V / ⌘V).</span>
+                  </div>
+                  <div class="fb-files" id="fbFileList"></div>
+                </div>
+              </div>
+
+              <div class="cta-row" style="margin-top:var(--s3)">
+                <button type="submit" class="btn">Compose Email →</button>
+                <button type="button" id="fbShare" class="btn secondary" hidden>Share with Files</button>
+                <button type="button" id="fbCopy" class="btn secondary">Copy Message</button>
+              </div>
+              <div id="fbStatus" class="fb-status" role="status" hidden></div>
+            </form>
+          </article>
+
+          <article class="card subtle">
+            <h3>Direct Email &amp; Privacy</h3>
+            <p>
+              Messages open in your own email app addressed to <a href="mailto:info@akalikodesigns.com"><strong>info@akalikodesigns.com</strong></a>. This website uses zero analytics, zero tracking cookies, and stores nothing on a server.
+            </p>
+            <p style="margin-top:var(--s2)">
+              <strong>Tip for screenshots:</strong> Standard browser <code>mailto:</code> links cannot attach files automatically—if you select screenshots here on desktop, attach them in your email draft once it opens (or use <em>Share with Files</em> on mobile).
+            </p>
+            <div class="card-links">
+              <a href="meditation-timer.html">About Akaliko Meditation Timer</a>
+              <a href="cognitive-design.html">Cognitive Design Framework</a>
+              <a href="contact.html">General Studio Contact</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>Akaliko Designs</strong> — Engineering for Timelessness<br>
+        <span>Truthfulness · Reliability · Wellbeing · Integrity</span>
+      </div>
+      <div class="footer-links">
+        <a href="studio.html">Studio Overview</a>
+        <a href="hardware.html">Hardware</a>
+        <a href="apps.html">App Development</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+  (function () {
+    const RECIPIENT = 'info@akalikodesigns.com';
+    const form = document.getElementById('feedbackForm');
+    const topicSel = document.getElementById('fbTopic');
+    const langRow = document.getElementById('fbLangRow');
+    const langNote = document.getElementById('fbLangNote');
+    const langOther = document.getElementById('fbLangOther');
+    const nameIn = document.getElementById('fbName');
+    const emailIn = document.getElementById('fbEmail');
+    const deviceIn = document.getElementById('fbDevice');
+    const msgIn = document.getElementById('fbMsg');
+    const fileIn = document.getElementById('fbFiles');
+    const fileList = document.getElementById('fbFileList');
+    const shareBtn = document.getElementById('fbShare');
+    const copyBtn = document.getElementById('fbCopy');
+    const statusEl = document.getElementById('fbStatus');
+
+    const attached = [];
+    const fmtBytes = b => b < 1024 ? b + ' B' : b < 1048576 ? (b / 1024).toFixed(1) + ' KB' : (b / 1048576).toFixed(1) + ' MB';
+
+    function showStatus(msg) {
+      statusEl.hidden = false;
+      statusEl.textContent = msg;
+    }
+
+    function syncLangRow() {
+      const isLang = topicSel.value === 'Language & translations';
+      langRow.hidden = !isLang;
+      if (langOther) langOther.hidden = !isLang || langNote.value !== '__other__';
+    }
+    topicSel.addEventListener('change', syncLangRow);
+    langNote.addEventListener('change', () => {
+      langOther.hidden = langNote.value !== '__other__';
+      if (!langOther.hidden) langOther.focus();
+    });
+    syncLangRow();
+
+    function syncShareBtn() {
+      const files = attached.map(x => x.file);
+      let can = false;
+      try { can = files.length > 0 && typeof navigator.canShare === 'function' && navigator.canShare({ files }); } catch (_) { can = false; }
+      shareBtn.hidden = !can;
+    }
+
+    function renderFiles() {
+      fileList.innerHTML = '';
+      attached.forEach((item, idx) => {
+        const row = document.createElement('div'); row.className = 'fb-file-item';
+        if (item.thumbUrl) {
+          const img = document.createElement('img'); img.className = 'fb-thumb'; img.src = item.thumbUrl; img.alt = '';
+          row.appendChild(img);
+        }
+        const meta = document.createElement('div'); meta.className = 'fb-file-meta';
+        const nm = document.createElement('div'); nm.className = 'fb-file-name'; nm.textContent = item.file.name || 'screenshot.png';
+        const sz = document.createElement('div'); sz.className = 'fb-file-size'; sz.textContent = fmtBytes(item.file.size || 0);
+        meta.append(nm, sz);
+        const rm = document.createElement('button'); rm.type = 'button'; rm.className = 'fb-file-rm'; rm.textContent = '✕';
+        rm.setAttribute('aria-label', 'Remove ' + (item.file.name || 'file'));
+        rm.onclick = () => {
+          if (item.thumbUrl) URL.revokeObjectURL(item.thumbUrl);
+          attached.splice(idx, 1);
+          renderFiles();
+        };
+        row.append(meta, rm);
+        fileList.appendChild(row);
+      });
+      syncShareBtn();
+    }
+
+    function addFiles(files) {
+      let added = 0;
+      Array.from(files || []).forEach(f => {
+        if (!f) return;
+        if (attached.length >= 6) { showStatus('Up to 6 files can be attached at once.'); return; }
+        const thumbUrl = (f.type && f.type.startsWith('image/')) ? URL.createObjectURL(f) : '';
+        attached.push({ file: f, thumbUrl });
+        added++;
+      });
+      if (added) { renderFiles(); showStatus(added + (added === 1 ? ' file selected.' : ' files selected.')); }
+    }
+
+    fileIn.addEventListener('change', () => { addFiles(fileIn.files); fileIn.value = ''; });
+    document.addEventListener('paste', ev => {
+      const items = ev.clipboardData && ev.clipboardData.items;
+      if (!items) return;
+      const imgs = [];
+      for (let i = 0; i < items.length; i++) {
+        if (items[i].kind === 'file') { const f = items[i].getAsFile(); if (f) imgs.push(f); }
+      }
+      if (imgs.length) addFiles(imgs);
+    });
+
+    function selectedLang() {
+      if (langNote.value === '__other__') return langOther.value.trim() || 'Other language';
+      return langNote.value;
+    }
+
+    function composePayload() {
+      const topic = topicSel.value || 'General feedback or question';
+      const name = nameIn.value.trim();
+      const email = emailIn.value.trim();
+      const device = deviceIn.value.trim();
+      const msg = msgIn.value.trim();
+      const subject = 'Akaliko Meditation Timer — ' + topic + (name ? ' (' + name + ')' : '');
+      const lines = ['Topic: ' + topic];
+      if (topic === 'Language & translations') lines.push('Language: ' + selectedLang());
+      if (name) lines.push('Name: ' + name);
+      if (email) lines.push('Reply email: ' + email);
+      if (device) lines.push('Device / Browser: ' + device);
+      lines.push('', msg);
+      if (attached.length) {
+        lines.push('', 'Attachments selected (' + attached.length + '): ' + attached.map(x => x.file.name + ' (' + fmtBytes(x.file.size) + ')').join(', '));
+      }
+      return { subject, body: lines.join('\n') };
+    }
+
+    form.addEventListener('submit', e => {
+      e.preventDefault();
+      if (!msgIn.value.trim()) { showStatus('Please write your message first.'); msgIn.focus(); return; }
+      const { subject, body } = composePayload();
+      showStatus(attached.length
+        ? 'Opening email draft to ' + RECIPIENT + '. Please attach your ' + attached.length + (attached.length === 1 ? ' selected file' : ' selected files') + ' in your email app (or tap Share with Files on mobile).'
+        : 'Opening email draft addressed to ' + RECIPIENT + '.');
+      window.location.href = 'mailto:' + RECIPIENT + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+    });
+
+    shareBtn.addEventListener('click', async () => {
+      if (!msgIn.value.trim()) { showStatus('Please write your message first.'); msgIn.focus(); return; }
+      const { subject, body } = composePayload();
+      try {
+        await navigator.share({ title: subject, text: 'To: ' + RECIPIENT + '\n' + subject + '\n\n' + body, files: attached.map(x => x.file) });
+        showStatus('Shared with your selected attachments. Send to ' + RECIPIENT + '.');
+      } catch (err) {
+        if (err && err.name !== 'AbortError') showStatus('Could not open native share — use Compose Email instead.');
+      }
+    });
+
+    copyBtn.addEventListener('click', async () => {
+      if (!msgIn.value.trim()) { showStatus('Please write your message first.'); msgIn.focus(); return; }
+      const { subject, body } = composePayload();
+      const full = 'To: ' + RECIPIENT + '\nSubject: ' + subject + '\n\n' + body;
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) await navigator.clipboard.writeText(full);
+        showStatus('Message copied to clipboard for ' + RECIPIENT + '.');
+      } catch (_) {
+        showStatus('Ready to paste and send to ' + RECIPIENT + '.');
+      }
+    });
+  })();
+  </script>
+</body>
+</html>

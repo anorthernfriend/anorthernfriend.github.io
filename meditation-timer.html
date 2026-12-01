@@ -834,10 +834,11 @@ html[data-theme="starlight"] .footer-lockup { filter: brightness(1.55); opacity:
         <div class="eyebrow">Akaliko App Development · Project 01</div>
         <h1>Akaliko Meditation Timer</h1>
         <p class="lead">
-          <em>A Tool for Timeless Practice.</em> Designed for serious lay practitioners and monastics alike—a quiet, private, 100% offline-first instrument that steps out of the way so practice remains primary.
+          <em>A Tool for Timeless Practice.</em> Designed for serious lay practitioners and monastics alike—a free, quiet, private, 100% offline-first instrument that steps out of the way so practice remains primary.
         </p>
         <div class="cta-row">
           <a href="#ethos" class="btn">Design Ethos &amp; Principles</a>
+          <a href="custom-files.html" class="btn secondary">Custom Files &amp; Bell Prep Guide</a>
           <a href="#details" class="btn secondary">Release &amp; Specifications Status</a>
         </div>
       </div>
@@ -853,7 +854,7 @@ html[data-theme="starlight"] .footer-lockup { filter: brightness(1.55); opacity:
           <article class="card">
             <div>
               <h3>Zero Friction &amp; Restraint</h3>
-              <p>No ads, social feeds, gamification, streaks, or push-notification prompts. The app opens directly onto the functional timer without onboarding clutter.</p>
+              <p>Free—with no ads, social feeds, gamification, streaks, or push-notification prompts. The app opens directly onto the functional timer without onboarding clutter.</p>
             </div>
           </article>
           <article class="card">
@@ -890,6 +891,122 @@ html[data-theme="starlight"] .footer-lockup { filter: brightness(1.55); opacity:
       </div>
     </section>
 
+    <section id="craft" class="band">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">Software Craft · Still Bones, Living Breath</span>
+          <h2>Exact Time, Living Transitions</h2>
+        </div>
+        <div class="grid-2" style="margin-bottom:var(--s4)">
+          <article class="card">
+            <div>
+              <h3>Why Not Mechanical?</h3>
+              <p>Most timers behave like factory clocks—every fade, bell, light, and tactile cue snaps on the exact same millisecond, identically every time. Even when gentle, that lockstep repetition feels unmistakably mechanical.</p>
+            </div>
+          </article>
+          <article class="card">
+            <div>
+              <h3>Still Bones, Living Breath</h3>
+              <p>Akaliko separates hard precision from sensory arrival. The underlying timekeeping and single-source-of-truth core stay exact and uncluttered—every line earning its place, with zero background churn—while the order and micro-pacing of independent transitions shift subtly from sit to sit like a real meditation hall.</p>
+            </div>
+          </article>
+        </div>
+
+        <article class="card subtle" style="gap:var(--s3)">
+          <div>
+            <span class="tier-badge">Choreography Comparison</span>
+            <h3 style="margin-top:var(--s2)">Mechanical Lockstep vs. Organic Sequence</h3>
+            <p style="color:var(--muted);max-width:66ch">
+              Across sound, form, light, and sequence, no two sits repeat identically—yet every technical guarantee (exact end time, zero audio clipping, accessibility, and reduced-motion stillness) remains rock-solid underneath.
+            </p>
+          </div>
+          <div style="width:100%;overflow-x:auto">
+            <svg viewBox="0 0 860 284" width="100%" role="img" aria-labelledby="craftSvgTitle craftSvgDesc" style="display:block;min-width:560px;height:auto">
+              <title id="craftSvgTitle">Comparison of a typical mechanical timer versus Akaliko living transitions</title>
+              <desc id="craftSvgDesc">Left panel shows a typical timer firing fade, bell, light, and haptic all stacked on the exact same millisecond. Right panel shows three Akaliko sits weaving the same cues in three different gentle Fibonacci-spaced orders while the end-of-sit clock stays exact.</desc>
+
+              <!-- Left: Typical Mechanical Timer -->
+              <rect x="4" y="4" width="276" height="276" rx="14" fill="var(--bg)" stroke="var(--line)" stroke-width="1"/>
+              <text x="24" y="34" fill="var(--muted)" font-family="Outfit, sans-serif" font-size="11" letter-spacing="1.6" font-weight="500">TYPICAL TIMER</text>
+              <text x="24" y="56" fill="var(--ink)" font-family="EB Garamond, Georgia, serif" font-size="19">Fixed Lockstep (Every Sit)</text>
+
+              <!-- Axis -->
+              <line x1="68" y1="84" x2="68" y2="232" stroke="var(--accent-warm-deep)" stroke-width="1.5" stroke-dasharray="3 3" opacity="0.85"/>
+              <text x="68" y="252" text-anchor="middle" fill="var(--muted)" font-family="Outfit, sans-serif" font-size="11">0 ms (all at once)</text>
+
+              <!-- Stacked identical bars -->
+              <rect x="68" y="96" width="174" height="24" rx="6" fill="var(--surface)" stroke="var(--line)"/>
+              <circle cx="82" cy="108" r="4" fill="var(--ink)" opacity="0.7"/>
+              <text x="94" y="112" fill="var(--ink)" font-family="Outfit, sans-serif" font-size="12">Screen undim</text>
+
+              <rect x="68" y="130" width="174" height="24" rx="6" fill="var(--surface)" stroke="var(--line)"/>
+              <circle cx="82" cy="142" r="4" fill="var(--accent-warm-deep)"/>
+              <text x="94" y="146" fill="var(--ink)" font-family="Outfit, sans-serif" font-size="12">Closing bell</text>
+
+              <rect x="68" y="164" width="174" height="24" rx="6" fill="var(--surface)" stroke="var(--line)"/>
+              <circle cx="82" cy="176" r="4" fill="var(--accent-cool)"/>
+              <text x="94" y="180" fill="var(--ink)" font-family="Outfit, sans-serif" font-size="12">Light signal</text>
+
+              <rect x="68" y="198" width="174" height="24" rx="6" fill="var(--surface)" stroke="var(--line)"/>
+              <circle cx="82" cy="210" r="4" fill="var(--muted)"/>
+              <text x="94" y="214" fill="var(--ink)" font-family="Outfit, sans-serif" font-size="12">Haptic pulse</text>
+
+              <!-- Right: Akaliko Living Sequence -->
+              <rect x="300" y="4" width="556" height="276" rx="14" fill="var(--bg)" stroke="var(--accent-warm)" stroke-width="1" stroke-opacity="0.7"/>
+              <text x="322" y="34" fill="var(--accent-cool)" font-family="Outfit, sans-serif" font-size="11" letter-spacing="1.6" font-weight="500">AKALIKO · STILL BONES, LIVING BREATH</text>
+              <text x="322" y="56" fill="var(--ink)" font-family="EB Garamond, Georgia, serif" font-size="19">Exact Clock, Fresh Unhurried Weave Each Sit</text>
+
+              <!-- Time rail -->
+              <line x1="398" y1="80" x2="398" y2="232" stroke="var(--accent-cool)" stroke-width="1.5" opacity="0.8"/>
+              <line x1="518" y1="84" x2="518" y2="232" stroke="var(--line)" stroke-width="1" stroke-dasharray="2 4"/>
+              <line x1="638" y1="84" x2="638" y2="232" stroke="var(--line)" stroke-width="1" stroke-dasharray="2 4"/>
+              <line x1="758" y1="84" x2="758" y2="232" stroke="var(--line)" stroke-width="1" stroke-dasharray="2 4"/>
+              <text x="398" y="252" text-anchor="middle" fill="var(--accent-cool)" font-family="Outfit, sans-serif" font-size="11" font-weight="500">Exact end (0 ms)</text>
+              <text x="518" y="252" text-anchor="middle" fill="var(--muted)" font-family="Outfit, sans-serif" font-size="10">+0.3 s</text>
+              <text x="638" y="252" text-anchor="middle" fill="var(--muted)" font-family="Outfit, sans-serif" font-size="10">+0.6 s</text>
+              <text x="758" y="252" text-anchor="middle" fill="var(--muted)" font-family="Outfit, sans-serif" font-size="10">+1.1 s</text>
+
+              <!-- Sit 1 -->
+              <text x="322" y="114" fill="var(--muted)" font-family="Outfit, sans-serif" font-size="11" font-weight="500">SIT 01</text>
+              <line x1="398" y1="110" x2="826" y2="110" stroke="var(--line)" stroke-width="1"/>
+              <rect x="398" y="97" width="96" height="25" rx="12" fill="var(--surface)" stroke="var(--accent-cool)"/>
+              <text x="446" y="113" text-anchor="middle" fill="var(--ink)" font-family="Outfit, sans-serif" font-size="11">Light swells</text>
+              <rect x="506" y="97" width="94" height="25" rx="12" fill="var(--surface)" stroke="var(--accent-warm-deep)"/>
+              <text x="553" y="113" text-anchor="middle" fill="var(--ink)" font-family="Outfit, sans-serif" font-size="11">Bell enters</text>
+              <rect x="614" y="97" width="90" height="25" rx="12" fill="var(--surface)" stroke="var(--line)"/>
+              <text x="659" y="113" text-anchor="middle" fill="var(--ink)" font-family="Outfit, sans-serif" font-size="11">Undim</text>
+              <rect x="720" y="97" width="96" height="25" rx="12" fill="var(--surface)" stroke="var(--line)"/>
+              <text x="768" y="113" text-anchor="middle" fill="var(--ink)" font-family="Outfit, sans-serif" font-size="11">Soft haptic</text>
+
+              <!-- Sit 2 -->
+              <text x="322" y="164" fill="var(--muted)" font-family="Outfit, sans-serif" font-size="11" font-weight="500">SIT 02</text>
+              <line x1="398" y1="160" x2="826" y2="160" stroke="var(--line)" stroke-width="1"/>
+              <rect x="398" y="147" width="94" height="25" rx="12" fill="var(--surface)" stroke="var(--accent-warm-deep)"/>
+              <text x="445" y="163" text-anchor="middle" fill="var(--ink)" font-family="Outfit, sans-serif" font-size="11">Bell leads</text>
+              <rect x="508" y="147" width="96" height="25" rx="12" fill="var(--surface)" stroke="var(--line)"/>
+              <text x="556" y="163" text-anchor="middle" fill="var(--ink)" font-family="Outfit, sans-serif" font-size="11">Soft haptic</text>
+              <rect x="626" y="147" width="98" height="25" rx="12" fill="var(--surface)" stroke="var(--accent-cool)"/>
+              <text x="675" y="163" text-anchor="middle" fill="var(--ink)" font-family="Outfit, sans-serif" font-size="11">Light blooms</text>
+              <rect x="738" y="147" width="84" height="25" rx="12" fill="var(--surface)" stroke="var(--line)"/>
+              <text x="780" y="163" text-anchor="middle" fill="var(--ink)" font-family="Outfit, sans-serif" font-size="11">Undim</text>
+
+              <!-- Sit 3 -->
+              <text x="322" y="214" fill="var(--muted)" font-family="Outfit, sans-serif" font-size="11" font-weight="500">SIT 03</text>
+              <line x1="398" y1="210" x2="826" y2="210" stroke="var(--line)" stroke-width="1"/>
+              <rect x="398" y="197" width="84" height="25" rx="12" fill="var(--surface)" stroke="var(--line)"/>
+              <text x="440" y="213" text-anchor="middle" fill="var(--ink)" font-family="Outfit, sans-serif" font-size="11">Undim</text>
+              <rect x="498" y="197" width="94" height="25" rx="12" fill="var(--surface)" stroke="var(--accent-warm-deep)"/>
+              <text x="545" y="213" text-anchor="middle" fill="var(--ink)" font-family="Outfit, sans-serif" font-size="11">Bell enters</text>
+              <rect x="606" y="197" width="98" height="25" rx="12" fill="var(--surface)" stroke="var(--accent-cool)"/>
+              <text x="655" y="213" text-anchor="middle" fill="var(--ink)" font-family="Outfit, sans-serif" font-size="11">Light swells</text>
+              <rect x="720" y="197" width="96" height="25" rx="12" fill="var(--surface)" stroke="var(--line)"/>
+              <text x="768" y="213" text-anchor="middle" fill="var(--ink)" font-family="Outfit, sans-serif" font-size="11">Soft haptic</text>
+            </svg>
+          </div>
+        </article>
+      </div>
+    </section>
+
     <section id="details" class="band" style="border-bottom:none">
       <div class="container">
         <div class="section-header">
@@ -904,8 +1021,9 @@ html[data-theme="starlight"] .footer-lockup { filter: brightness(1.55); opacity:
               Detailed feature documentation, acoustic and visual design notes, screenshots, and platform availability for Akaliko Meditation Timer are currently under development and will be shared once the app is ready for public release.
             </p>
             <div class="cta-row" style="margin-top:var(--s3)">
+              <a href="custom-files.html" class="btn">Custom Files &amp; Bell Prep Guide →</a>
               <a href="apps.html" class="btn secondary">← Back to Akaliko App Development</a>
-              <a href="contact.html" class="btn">Contact Akaliko Designs →</a>
+              <a href="contact.html" class="btn secondary">Contact Akaliko Designs →</a>
             </div>
           </div>
         </article>

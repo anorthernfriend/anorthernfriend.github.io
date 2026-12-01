@@ -1,0 +1,1378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/png" href="assets/akaliko-mark-gold.png">
+  <title>Custom Files &amp; Bell Prep Guide — Akaliko Meditation Timer</title>
+  <meta name="description" content="Prepare custom meditation bells locally in your browser with zero uploads, build tailored AI prompts, and view optimal file parameters for Akaliko Meditation Timer.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+/* Akaliko Designs — Unified Stylesheet (Zion & Patagonia + Starlight OLED) */
+:root {
+  --phi: 1.618;
+  --s1: 8px;
+  --s2: 13px;
+  --s3: 21px;
+  --s4: 34px;
+  --s5: 55px;
+  --s6: 89px;
+  --bg: #E2DAD3;
+  --surface: #EADCD3;
+  --surface-alt: #EFE8E1;
+  --fg: #3D312A;
+  --ink: #3E4A69;
+  --muted: rgba(61, 49, 42, 0.76);
+  --line: rgba(62, 74, 105, 0.22);
+  --accent-warm: #DAA58D;
+  --accent-warm-deep: #B5735B;
+  --accent-cool: #4A6E67;
+  --accent-cool-soft: #8BC7BD;
+  --btn-bg: #3D312A;
+  --btn-fg: #F4EFEA;
+  --shadow: 0 10px 30px rgba(61, 49, 42, 0.06);
+  --font-sans: "Outfit", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-serif: "EB Garamond", Georgia, serif;
+}
+
+html[data-theme="starlight"] {
+  --bg: #000000;
+  --surface: #0A0A0A;
+  --surface-alt: #111111;
+  --fg: #D8D8D8;
+  --ink: #F2F2F2;
+  --muted: #9A9A9A;
+  --line: #262626;
+  --accent-warm: #DAA58D;
+  --accent-warm-deep: #E6B5A0;
+  --accent-cool: #8BC7BD;
+  --accent-cool-soft: #8BC7BD;
+  --btn-bg: #F2F2F2;
+  --btn-fg: #000000;
+  --shadow: 0 10px 30px rgba(0, 0, 0, 0.65);
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-sans);
+  line-height: 1.618;
+  transition: background-color 0.35s ease, color 0.35s ease;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: inherit; text-decoration: none; }
+.container { max-width: 1080px; margin: 0 auto; padding: 0 var(--s3); }
+
+header.site-header {
+  position: sticky; top: 0; z-index: 50;
+  background: color-mix(in srgb, var(--bg) 90%, transparent);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--line);
+}
+.header-inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--s2); padding: var(--s2) 0; }
+.brand-group { display: inline-flex; flex-direction: row; align-items: center; gap: 11px; text-decoration: none; }
+.brand-mark { width: 30px; height: 30px; object-fit: contain; flex: 0 0 auto; display: block; }
+.brand-text { display: flex; flex-direction: column; gap: 2px; }
+.brand-title { font-size: 1.05rem; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink); }
+.brand-sub { font-size: 0.72rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); }
+
+nav.primary-nav { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s1); }
+nav.primary-nav a { font-size: 0.85rem; padding: 6px 12px; border-radius: 999px; color: var(--muted); border: 1px solid transparent; transition: all 0.2s ease; }
+nav.primary-nav a:hover { color: var(--ink); border-color: var(--line); }
+nav.primary-nav a.active { color: var(--ink); background: var(--surface); border-color: var(--accent-warm); font-weight: 500; }
+.nav-divider { width: 1px; height: 18px; background: var(--line); margin: 0 4px; }
+
+.theme-toggle {
+  display: inline-flex; align-items: center; gap: 6px;
+  background: var(--surface); color: var(--ink); border: 1px solid var(--line);
+  border-radius: 999px; padding: 6px 13px; font-family: inherit; font-size: 0.78rem;
+  letter-spacing: 0.04em; cursor: pointer; transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+.theme-toggle:hover { border-color: var(--accent-warm); }
+
+.status-banner {
+  display: flex; align-items: flex-start; gap: var(--s2);
+  padding: var(--s2) var(--s3); border-radius: 12px;
+  background: color-mix(in srgb, var(--accent-cool) 15%, var(--surface));
+  border: 1px solid var(--accent-cool); color: var(--ink); font-size: 0.92rem; margin-bottom: var(--s3);
+}
+.status-dot { width: 9px; height: 9px; border-radius: 50%; background: var(--accent-cool); margin-top: 7px; flex: 0 0 auto; }
+
+.hero { padding: var(--s5) 0 var(--s4); border-bottom: 1px solid var(--line); }
+.eyebrow { display: inline-flex; align-items: center; gap: 8px; font-size: 0.75rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--accent-cool); margin-bottom: var(--s2); font-weight: 500; }
+.eyebrow::before { content: ""; width: 21px; height: 1px; background: var(--accent-cool); }
+h1 { font-family: var(--font-serif); font-weight: 400; font-size: clamp(2.1rem, 4.4vw, 3.25rem); line-height: 1.15; color: var(--ink); margin: 0 0 var(--s3); max-width: 24ch; }
+.lead { font-size: 1.06rem; color: var(--muted); max-width: 64ch; margin: 0 0 var(--s4); }
+.cta-row { display: flex; flex-wrap: wrap; gap: var(--s2); align-items: center; }
+
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  padding: 11px 21px; border-radius: 999px; font-family: inherit; font-size: 0.9rem;
+  font-weight: 500; letter-spacing: 0.02em; border: 1px solid var(--btn-bg);
+  background: var(--btn-bg); color: var(--btn-fg); cursor: pointer;
+  transition: transform 0.15s ease, opacity 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
+}
+.btn:hover:not(:disabled) { opacity: 0.92; transform: translateY(-1px); }
+.btn:disabled { opacity: 0.42; cursor: not-allowed; }
+.btn.secondary { background: transparent; color: var(--ink); border-color: var(--line); }
+.btn.secondary:hover:not(:disabled) { border-color: var(--accent-warm); background: var(--surface); }
+.btn.small { padding: 7px 14px; font-size: 0.82rem; min-height: 36px; }
+
+section.band { padding: var(--s5) 0; border-bottom: 1px solid var(--line); }
+.section-header { display: flex; flex-direction: column; gap: var(--s1); margin-bottom: var(--s4); }
+.section-kicker { font-size: 0.72rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--accent-warm-deep); font-weight: 500; }
+h2 { font-family: var(--font-serif); font-weight: 400; font-size: clamp(1.65rem, 3vw, 2.25rem); line-height: 1.2; color: var(--ink); margin: 0; }
+h3 { font-size: 1.14rem; font-weight: 500; color: var(--ink); margin: 0 0 var(--s1); }
+
+.grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: var(--s3); }
+.grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: var(--s3); }
+
+.card {
+  background: var(--surface); border: 1px solid var(--line); border-radius: 16px;
+  padding: var(--s4); box-shadow: var(--shadow);
+  display: flex; flex-direction: column; justify-content: space-between; gap: var(--s3);
+}
+.card.subtle { background: var(--surface-alt); box-shadow: none; }
+.card p { margin: 0; color: var(--muted); font-size: 0.94rem; }
+
+.lab-panel {
+  background: var(--surface); border: 1px solid var(--line); border-radius: 21px;
+  padding: var(--s4); box-shadow: var(--shadow);
+  display: flex; flex-direction: column; gap: var(--s3);
+}
+
+.tier-badge {
+  display: inline-block; font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase;
+  padding: 4px 10px; border-radius: 999px;
+  background: color-mix(in srgb, var(--accent-cool) 16%, transparent);
+  color: var(--accent-cool); font-weight: 500; width: fit-content;
+}
+
+.filter-bar { display: flex; flex-wrap: wrap; gap: var(--s1); align-items: center; }
+.filter-btn {
+  background: var(--bg); color: var(--muted); border: 1px solid var(--line);
+  border-radius: 999px; padding: 8px 16px; font-family: inherit; font-size: 0.84rem;
+  cursor: pointer; transition: all 0.2s ease;
+}
+.filter-btn:hover { color: var(--ink); border-color: var(--accent-warm); }
+.filter-btn.active { color: var(--ink); border-color: var(--accent-warm-deep); background: var(--surface-alt); font-weight: 500; }
+
+.form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: var(--s2); }
+.field { display: flex; flex-direction: column; gap: 6px; }
+.field label, .field .field-label { font-size: 0.8rem; font-weight: 500; color: var(--ink); display: flex; justify-content: space-between; gap: 8px; }
+.field .val { font-variant-numeric: tabular-nums; color: var(--accent-cool); font-weight: 500; }
+
+input[type="text"], input[type="number"], select, textarea {
+  width: 100%; background: var(--bg); color: var(--fg); border: 1px solid var(--line);
+  border-radius: 10px; padding: 10px 13px; font-family: inherit; font-size: 0.92rem;
+  transition: border-color 0.2s ease;
+}
+input:focus, select:focus, textarea:focus { outline: none; border-color: var(--accent-cool); }
+input[type="range"] { width: 100%; accent-color: var(--accent-cool); cursor: pointer; }
+
+/* ---- Local Bell Prep Studio ---- */
+.dropzone {
+  position: relative;
+  border: 1.5px dashed color-mix(in srgb, var(--accent-warm-deep) 62%, var(--line));
+  border-radius: 16px;
+  background: var(--bg);
+  padding: var(--s4) var(--s3);
+  text-align: center;
+  cursor: pointer;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+.dropzone:hover, .dropzone.dragover {
+  border-color: var(--accent-cool);
+  background: color-mix(in srgb, var(--accent-cool) 8%, var(--bg));
+}
+.dropzone input[type="file"] {
+  position: absolute; inset: 0; opacity: 0; cursor: pointer; width: 100%; height: 100%;
+}
+.dropzone-title { font-family: var(--font-serif); font-size: 1.32rem; color: var(--ink); margin: 0 0 6px; }
+.dropzone-sub { font-size: 0.86rem; color: var(--muted); margin: 0; }
+
+.wave-wrap {
+  position: relative;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 13px;
+  padding: var(--s2);
+  display: flex; flex-direction: column; gap: 8px;
+}
+canvas#waveCanvas {
+  width: 100%;
+  height: 152px;
+  display: block;
+  border-radius: 8px;
+}
+.wave-legend {
+  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+  gap: 8px; font-size: 0.78rem; color: var(--muted); font-variant-numeric: tabular-nums;
+}
+.legend-dots { display: inline-flex; flex-wrap: wrap; gap: 14px; align-items: center; }
+.legend-item { display: inline-flex; align-items: center; gap: 6px; }
+.swatch { width: 10px; height: 10px; border-radius: 3px; display: inline-block; }
+
+.metrics-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: var(--s2);
+}
+.metric-box {
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 12px 14px;
+  display: flex; flex-direction: column; gap: 3px;
+}
+.metric-k { font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+.metric-v { font-size: 0.98rem; font-weight: 500; color: var(--ink); font-variant-numeric: tabular-nums; }
+.metric-sub { font-size: 0.76rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+
+.check-row {
+  display: flex; flex-wrap: wrap; gap: var(--s2) var(--s3); align-items: center;
+  padding: 10px 14px; border-radius: 12px; background: var(--bg); border: 1px solid var(--line);
+}
+.check-opt {
+  display: inline-flex; align-items: center; gap: 8px; font-size: 0.86rem; color: var(--ink); cursor: pointer;
+}
+.check-opt input[type="checkbox"] { width: 16px; height: 16px; accent-color: var(--accent-cool); cursor: pointer; }
+
+.status-line {
+  font-size: 0.86rem; color: var(--accent-cool); min-height: 1.4em;
+  display: flex; align-items: center; gap: 8px;
+}
+.status-line.err { color: var(--accent-warm-deep); }
+
+/* ---- Prompt Studio ---- */
+.prompt-output {
+  width: 100%;
+  min-height: 196px;
+  background: var(--bg);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: 13px;
+  padding: var(--s3);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.85rem;
+  line-height: 1.62;
+  resize: vertical;
+}
+.filename-pill {
+  display: inline-flex; flex-wrap: wrap; align-items: center; gap: 8px;
+  padding: 8px 14px; border-radius: 10px;
+  background: color-mix(in srgb, var(--accent-cool) 12%, var(--bg));
+  border: 1px solid color-mix(in srgb, var(--accent-cool) 38%, var(--line));
+  font-size: 0.84rem; color: var(--ink);
+}
+.filename-pill code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; color: var(--accent-cool); font-weight: 500; }
+
+ul.clean-list { list-style: none; padding: 0; margin: var(--s1) 0 0; display: flex; flex-direction: column; gap: 9px; }
+ul.clean-list li { font-size: 0.9rem; color: var(--muted); padding-left: 16px; position: relative; }
+ul.clean-list li::before { content: "•"; position: absolute; left: 0; color: var(--accent-warm-deep); }
+ul.clean-list strong { color: var(--ink); font-weight: 500; }
+
+.caveat-box {
+  padding: var(--s2) var(--s3); border-radius: 10px; background: var(--bg);
+  border-left: 3px solid var(--accent-warm-deep); font-size: 0.84rem; color: var(--muted);
+}
+
+footer.site-footer { padding: var(--s4) 0 var(--s5); color: var(--muted); font-size: 0.85rem; }
+.footer-inner { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--s3); }
+.footer-lockup { display: block; width: 148px; height: auto; margin-bottom: 10px; opacity: 0.88; filter: brightness(0.28); }
+html[data-theme="starlight"] .footer-lockup { filter: brightness(1.55); opacity: 0.92; }
+.footer-links { display: flex; flex-wrap: wrap; gap: var(--s2); }
+.footer-links a:hover { color: var(--ink); }
+
+[hidden] { display: none !important; }
+@media (max-width: 720px) {
+  .header-inner { flex-direction: column; align-items: flex-start; }
+  .nav-divider { display: none; }
+  .lab-panel { padding: var(--s3); }
+}
+  </style>
+  <link rel="stylesheet" href="assets/akaliko-harmony.css">
+  <script>
+(function () {
+  const root = document.documentElement;
+  const saved = localStorage.getItem('akaliko_site_theme');
+  if (saved === 'starlight') root.setAttribute('data-theme', 'starlight');
+  window.addEventListener('DOMContentLoaded', () => {
+    const btn = document.getElementById('themeToggle');
+    if (!btn) return;
+    const syncLabel = () => {
+      const dark = root.getAttribute('data-theme') === 'starlight';
+      btn.textContent = dark ? '☀ Zion & Patagonia' : '✦ Starlight OLED';
+      btn.setAttribute('aria-pressed', dark ? 'true' : 'false');
+    };
+    syncLabel();
+    btn.addEventListener('click', () => {
+      const next = root.getAttribute('data-theme') === 'starlight' ? 'zion' : 'starlight';
+      if (next === 'starlight') root.setAttribute('data-theme', 'starlight');
+      else root.removeAttribute('data-theme');
+      localStorage.setItem('akaliko_site_theme', next);
+      syncLabel();
+      if (window._redrawWave) window._redrawWave();
+    });
+  });
+})();
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand-group">
+        <img src="assets/akaliko-mark-gold.png" alt="" class="brand-mark" width="30" height="30">
+        <span class="brand-text">
+          <span class="brand-title">Akaliko Designs</span>
+          <span class="brand-sub">Engineering for Timelessness</span>
+        </span>
+      </a>
+      <nav class="primary-nav" aria-label="Main site navigation">
+        <a href="hardware.html">Hardware</a>
+        <a href="apps.html" class="active">App Development</a>
+        <span class="nav-divider" aria-hidden="true"></span>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+        <button type="button" id="themeToggle" class="theme-toggle">✦ Starlight OLED</button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <p style="margin:0 0 var(--s2);font-size:0.86rem"><a href="meditation-timer.html" style="color:var(--accent-cool);text-decoration:none;font-weight:500">← Akaliko Meditation Timer</a></p>
+        <div class="status-banner" role="status">
+          <span class="status-dot" aria-hidden="true"></span>
+          <div><strong>100% Local &amp; Private:</strong> Every tool on this page runs directly inside your browser. Your bells, recordings, and files are never uploaded to any server.</div>
+        </div>
+        <div class="eyebrow">Akaliko Meditation Timer · Companion Tools</div>
+        <h1>Custom Files &amp; Bell Prep Guide</h1>
+        <p class="lead">
+          Prepare a recording of your own singing bowl or temple bell with zero AI required, copy ready-made AI prompts tailored to Akaliko's audio and visual engines, or check the ideal file parameters before uploading into the app.
+        </p>
+        <div class="cta-row">
+          <a href="#bell-prep" class="btn">Local Bell Prep Tool</a>
+          <a href="#ai-prompts" class="btn secondary">Standard AI Prompts</a>
+          <a href="#parameters" class="btn secondary">Best-Fit Parameters</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- BAND 1: ZERO-AI LOCAL BELL PREP HELPER -->
+    <section id="bell-prep" class="band">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">Zero-AI · Runs Offline in Your Browser</span>
+          <h2>Local Bell Prep Helper</h2>
+        </div>
+        <div class="lab-panel">
+          <p style="margin:0;color:var(--muted);max-width:72ch">
+            Drop any raw phone recording of a singing bowl, monastery bell, chime, or wooden clapper. This helper automatically detects the strike, trims leading silence so start bells and tight Fibonacci Rising sequences never feel delayed, removes subsonic mic rumble (35 Hz high-pass), fades the tail cleanly to silence, and normalizes peak headroom to <strong>−2.5 dBFS</strong> for clean Bluetooth / AirPods playback.
+          </p>
+
+          <div class="dropzone" id="bellDrop">
+            <input type="file" id="bellFileInput" accept="audio/*,.wav,.mp3,.m4a,.aac,.ogg,.flac,.webm,.opus" aria-label="Choose a bell audio file to prepare">
+            <p class="dropzone-title">Drop an audio file here, or click to choose</p>
+            <p class="dropzone-sub">Supports .wav, .mp3, .m4a, .aac, .ogg, .flac, .webm, .opus — processed strictly on your device</p>
+          </div>
+
+          <div class="cta-row" style="justify-content:space-between">
+            <div class="status-line" id="prepStatus" role="status">No audio loaded yet.</div>
+            <button type="button" class="btn secondary small" id="loadDemoBell">Try with sample phone-style bell</button>
+          </div>
+
+          <div id="prepWorkspace" hidden style="display:flex;flex-direction:column;gap:var(--s3)">
+            <div class="wave-wrap">
+              <canvas id="waveCanvas" width="960" height="152" aria-label="Audio waveform showing detected bell start and end trim points"></canvas>
+              <div class="wave-legend">
+                <div class="legend-dots">
+                  <span class="legend-item"><span class="swatch" style="background:var(--accent-cool)"></span>Kept bell strike</span>
+                  <span class="legend-item"><span class="swatch" style="background:var(--muted);opacity:0.4"></span>Trimmed silence</span>
+                  <span class="legend-item"><span class="swatch" style="background:var(--accent-warm-deep)"></span>Start / end markers</span>
+                </div>
+                <span id="waveTimeLabel">0.00 s → 0.00 s</span>
+              </div>
+            </div>
+
+            <div class="metrics-grid">
+              <div class="metric-box">
+                <span class="metric-k">Duration</span>
+                <span class="metric-v" id="mDur">—</span>
+                <span class="metric-sub" id="mDurSub">Original → Prepared</span>
+              </div>
+              <div class="metric-box">
+                <span class="metric-k">Leading Silence Cut</span>
+                <span class="metric-v" id="mLead">—</span>
+                <span class="metric-sub">Kept 10 ms pre-attack</span>
+              </div>
+              <div class="metric-box">
+                <span class="metric-k">Peak Headroom</span>
+                <span class="metric-v" id="mPeak">—</span>
+                <span class="metric-sub">Bluetooth AAC safe</span>
+              </div>
+              <div class="metric-box">
+                <span class="metric-k">Output WAV</span>
+                <span class="metric-v" id="mFormat">—</span>
+                <span class="metric-sub" id="mSize">—</span>
+              </div>
+            </div>
+
+            <div class="form-grid">
+              <div class="field">
+                <label for="trimStart"><span>Start trim</span><span class="val" id="trimStartOut">0.000 s</span></label>
+                <input type="range" id="trimStart" min="0" max="1" step="0.001" value="0">
+              </div>
+              <div class="field">
+                <label for="trimEnd"><span>End trim</span><span class="val" id="trimEndOut">0.00 s</span></label>
+                <input type="range" id="trimEnd" min="0.1" max="10" step="0.01" value="5">
+              </div>
+              <div class="field">
+                <label for="maxTail">Max tail cap</label>
+                <select id="maxTail">
+                  <option value="12" selected>Auto (up to 12 s)</option>
+                  <option value="5">Compact (5 s max)</option>
+                  <option value="8">Balanced (8 s max)</option>
+                  <option value="10">Long (10 s max)</option>
+                  <option value="21">Full resonance (21 s max)</option>
+                  <option value="0">No cap (full clip)</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="fadeMs">Tail fade-out</label>
+                <select id="fadeMs">
+                  <option value="200">200 ms (crisp)</option>
+                  <option value="400" selected>400 ms (smooth)</option>
+                  <option value="800">800 ms (gentle)</option>
+                  <option value="1500">1.5 s (long dissolve)</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="bitDepth">Export WAV bit depth</label>
+                <select id="bitDepth">
+                  <option value="16" selected>16-bit PCM (compact, universal)</option>
+                  <option value="24">24-bit PCM (studio archival)</option>
+                </select>
+              </div>
+              <div class="field" style="justify-content:flex-end">
+                <button type="button" class="btn secondary small" id="autoDetectBtn" style="width:100%">Re-run Auto-Detect</button>
+              </div>
+            </div>
+
+            <div class="check-row">
+              <label class="check-opt"><input type="checkbox" id="optHpf" checked> 35 Hz high-pass filter (removes mic rumble &amp; DC offset)</label>
+              <label class="check-opt"><input type="checkbox" id="optNorm" checked> Normalize peak to −2.5 dBFS</label>
+              <label class="check-opt"><input type="checkbox" id="optHallPreview"> Preview with Meditation Hall reverb</label>
+            </div>
+
+            <div class="cta-row">
+              <button type="button" class="btn secondary" id="btnPrevOrig">▶ Preview Original</button>
+              <button type="button" class="btn secondary" id="btnPrevPrep">▶ Preview Prepared</button>
+              <button type="button" class="btn secondary small" id="btnStopAudio">■ Stop</button>
+              <button type="button" class="btn" id="btnDownloadWav" style="margin-left:auto">↓ Download Ready Bell (.wav)</button>
+            </div>
+          </div>
+
+          <div class="caveat-box">
+            <strong>Tip for in-app use:</strong> The Akaliko Meditation Timer also includes an automatic version of this exact bell prepper right inside <em>Settings → Session bells → Custom sound</em>. Use this web tool whenever you want visual fine-tuning or a clean archival WAV to share with a sangha.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BAND 2: INTERACTIVE STANDARD AI PROMPT BUILDER -->
+    <section id="ai-prompts" class="band">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">Copy &amp; Paste Into Any AI Assistant or Generator</span>
+          <h2>Standard AI Prompt Builder</h2>
+        </div>
+
+        <div class="lab-panel">
+          <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:var(--s2);align-items:center">
+            <div class="filter-bar" role="tablist" aria-label="Custom file type">
+              <button type="button" class="filter-btn active" role="tab" aria-selected="true" data-kind="bell">Custom Bell / Interval</button>
+              <button type="button" class="filter-btn" role="tab" aria-selected="false" data-kind="wallpaper">Wallpaper</button>
+              <button type="button" class="filter-btn" role="tab" aria-selected="false" data-kind="talk">Dhamma Talk</button>
+              <button type="button" class="filter-btn" role="tab" aria-selected="false" data-kind="font">Custom Font</button>
+            </div>
+            <div class="filter-bar" role="group" aria-label="Prompt mode">
+              <button type="button" class="filter-btn active" data-mode="prep" id="modePrepBtn">Prepare my own file</button>
+              <button type="button" class="filter-btn" data-mode="gen" id="modeGenBtn">Generate new with AI</button>
+            </div>
+          </div>
+
+          <!-- Dynamic tailoring options per kind -->
+          <div id="opts-bell" class="form-grid">
+            <div class="field">
+              <label for="pBellType">Instrument character</label>
+              <select id="pBellType">
+                <option value="bronze singing bowl">Bronze singing bowl</option>
+                <option value="Japanese temple rin bell" selected>Temple bell / rin</option>
+                <option value="warm deep temple gong">Deep temple gong</option>
+                <option value="wooden fish (mokugyo) clapper">Wooden fish / percussion</option>
+                <option value="small clear hand bell">Hand bell</option>
+                <option value="soft metal meditation chime">Meditation chime</option>
+                <option value="crystal glass singing bowl">Glass bowl</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="pBellDur">Target decay length</label>
+              <select id="pBellDur">
+                <option value="4–6 seconds">4–6 s (crisp / interval bell)</option>
+                <option value="6–10 seconds" selected>6–10 s (balanced session bell)</option>
+                <option value="10–12 seconds">10–12 s (long resonant bell)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="pBellTool">AI tool you're using</label>
+              <select id="pBellTool">
+                <option value="assistant" selected>ChatGPT / Claude / Gemini (editing &amp; FFmpeg/Audacity)</option>
+                <option value="audiogen">Sound Generator (ElevenLabs SFX / Stable Audio / Suno)</option>
+              </select>
+            </div>
+          </div>
+
+          <div id="opts-wallpaper" class="form-grid" hidden>
+            <div class="field">
+              <label for="pWallTheme">App theme to match</label>
+              <select id="pWallTheme">
+                <option value="Zen Inkstone (#161716 deep charcoal stone, warm silver-ivory text)" selected>Zen Inkstone (dark default)</option>
+                <option value="Starlight OLED (pure #000000 black, soft gray-white text)">Starlight (pure OLED black)</option>
+                <option value="Zen Washi (#F2ECE1 warm handmade mulberry paper, sumi ink text)">Zen Washi (warm light paper)</option>
+                <option value="Slate Charcoal (#363E47 cool slate stone, pale stone text)">Slate Charcoal</option>
+                <option value="Sunset at Zion (#F4EFEA warm desert terracotta, espresso text)">Sunset at Zion</option>
+                <option value="Sunrise at Patagonia (#E8EEF5 misty alpine blue-gray, slate text)">Sunrise at Patagonia</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="pWallAspect">Screen aspect ratio</label>
+              <select id="pWallAspect">
+                <option value="9:19.5 vertical mobile portrait (1080x2340)" selected>Modern phone (9:19.5)</option>
+                <option value="9:16 vertical portrait (1080x1920)">Standard portrait (9:16)</option>
+                <option value="16:10 quiet horizontal tablet/desktop (1600x1000)">Tablet / Desktop (16:10)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="pWallSubject">Contemplative subject (optional)</label>
+              <input type="text" id="pWallSubject" placeholder="e.g. distant coastal pines in evening fog">
+            </div>
+          </div>
+
+          <div id="opts-talk" class="form-grid" hidden>
+            <div class="field">
+              <label for="pTalkSpeaker">Speaker (for smart filename)</label>
+              <input type="text" id="pTalkSpeaker" placeholder="e.g. Thanissaro Bhikkhu">
+            </div>
+            <div class="field">
+              <label for="pTalkDate">Date YYMMDD (optional)</label>
+              <input type="text" id="pTalkDate" maxlength="6" placeholder="e.g. 261031">
+            </div>
+            <div class="field">
+              <label for="pTalkTitle">Talk title</label>
+              <input type="text" id="pTalkTitle" placeholder="e.g. Settling Into the Breath">
+            </div>
+          </div>
+
+          <div id="talkFilenamePreview" class="filename-pill" hidden>
+            <span>Recommended filename for automatic <strong>By / Title / Date</strong> display:</span>
+            <code id="talkFilenameCode">Speaker - 261031 Settling Into the Breath.m4a</code>
+            <button type="button" class="btn secondary small" id="copyFilenameBtn" style="padding:4px 11px;min-height:28px;font-size:0.76rem">Copy name</button>
+          </div>
+
+          <div id="opts-font" class="form-grid" hidden>
+            <div class="field">
+              <label for="pFontStyle">Desired typographic mood</label>
+              <select id="pFontStyle">
+                <option value="quiet humanist sans-serif" selected>Quiet humanist sans-serif</option>
+                <option value="classic literary serif">Classic literary serif</option>
+                <option value="calligraphic brushed serif">Calligraphic / contemplative serif</option>
+                <option value="geometric minimal sans-serif">Geometric minimal sans-serif</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="pFontScript">Scripts needed</label>
+              <input type="text" id="pFontScript" placeholder="e.g. English + Pali diacritics (ā ī ū ṭ ḍ ṇ)">
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="promptOutput"><span>Ready-to-paste AI prompt</span><span class="val" id="promptTag">Bell · Prepare my file</span></label>
+            <textarea id="promptOutput" class="prompt-output" readonly></textarea>
+          </div>
+
+          <div class="cta-row">
+            <button type="button" class="btn" id="copyPromptBtn">Copy Prompt to Clipboard</button>
+            <span class="status-line" id="copyPromptStatus" role="status"></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BAND 3: BEST-FIT PARAMETER REFERENCE -->
+    <section id="parameters" class="band" style="border-bottom:none">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">Matched to the App's Audio &amp; Visual Engine</span>
+          <h2>Best-Fit Parameters at a Glance</h2>
+        </div>
+
+        <div class="grid-2">
+          <article class="card">
+            <div>
+              <span class="tier-badge">Session · Interval · Alarm · Activity</span>
+              <h3 style="margin-top:var(--s2)">Custom Bell Audio</h3>
+              <ul class="clean-list">
+                <li><strong>Single strike, dry or lightly resonant:</strong> Akaliko triggers multiple overlapping strikes (1–5 end strikes or Fibonacci Rising/Swell envelopes down to 0.8 s apart) and applies its own shared room reverb.</li>
+                <li><strong>Zero leading silence (&lt; 15 ms):</strong> Playback begins at <code>0.00 s</code>; any dead air delays start bells and tight wake sequences.</li>
+                <li><strong>3–12 s clean decay:</strong> Fade smoothly to silence (&lt; −60 dBFS) so overlapping strikes never stack room hiss or click at the end.</li>
+                <li><strong>−2.5 to −3 dBFS peak &amp; 35 Hz HPF:</strong> Preserves true-peak headroom for Bluetooth / AirPods AAC playback and matches the app's master limiter.</li>
+                <li><strong>Formats:</strong> <code>.wav</code> / <code>.flac</code> (48 kHz, 16- or 24-bit ideal); <code>.m4a</code>, <code>.mp3</code>, <code>.ogg</code>, <code>.opus</code> also supported.</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="card">
+            <div>
+              <span class="tier-badge">Appearance · Background</span>
+              <h3 style="margin-top:var(--s2)">Custom Wallpaper</h3>
+              <ul class="clean-list">
+                <li><strong>Automatic theme scrim:</strong> Akaliko renders wallpapers <code>center / cover</code> beneath a 73%–85% theme veil so timer digits always stay quiet and legible.</li>
+                <li><strong>Calm upper-center zone:</strong> Keep the area around <strong>38% from the top</strong> uncluttered—that is the golden-section focal point where the dial and digits rest.</li>
+                <li><strong>Low contrast, broad shapes:</strong> Fine busy textures disappear behind the veil; soft horizons, stone, paper grain, and muted silhouettes work best.</li>
+                <li><strong>Resolution &amp; aspect:</strong> Portrait <strong>9:16 or 9:19.5</strong> (e.g. <code>1080 × 1920</code>). The web app automatically scales to 900 px JPEG locally on save.</li>
+                <li><strong>Formats:</strong> <code>.jpg</code>, <code>.png</code>, <code>.webp</code>.</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="card">
+            <div>
+              <span class="tier-badge">Dhammatalk / Audio Queue</span>
+              <h3 style="margin-top:var(--s2)">Dhamma Talks &amp; Guided Audio</h3>
+              <ul class="clean-list">
+                <li><strong>Smart filename parsing:</strong> Name files <code>Speaker - YYMMDD Title.m4a</code> (for example <code>Thanissaro Bhikkhu - 261031 Breath.mp3</code>) to auto-fill <strong>By</strong>, <strong>Title</strong>, and formatted date.</li>
+                <li><strong>Embedded ID3 tags:</strong> Title, artist, album, and cover art are read locally on your device.</li>
+                <li><strong>Spoken-word loudness:</strong> Normalize to <strong>−16 to −18 LUFS</strong> so queued talks play at an even, gentle volume without sudden jumps.</li>
+                <li><strong>Compact offline storage:</strong> Mono <strong>64–128 kbps</strong> <code>.m4a</code> (AAC) or <code>.mp3</code> keeps a large offline queue lightweight.</li>
+                <li><strong>Formats:</strong> <code>.mp3</code>, <code>.m4a</code>, <code>.wav</code>, <code>.ogg</code>, <code>.flac</code>, <code>.mp4</code>.</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="card">
+            <div>
+              <span class="tier-badge">Appearance · Typography</span>
+              <h3 style="margin-top:var(--s2)">Custom Font</h3>
+              <ul class="clean-list">
+                <li><strong>Hard size limit:</strong> Must be <strong>under 5 MB</strong>.</li>
+                <li><strong>Tabular numerals (<code>tnum</code>):</strong> Choose a font with monospaced / tabular figures (<code>0–9</code>) so countdown digits do not wobble horizontally each second.</li>
+                <li><strong>Scale range:</strong> Must read cleanly both at <code>12 px</code> settings labels and <code>55–144 px</code> Fibonacci timer digits on dark OLED backgrounds.</li>
+                <li><strong>Diacritics &amp; fallback:</strong> Include Pāli/Sanskrit diacritics if you use them; non-Latin scripts continue to fall back gracefully.</li>
+                <li><strong>Formats:</strong> <code>.woff2</code> (preferred, smallest), <code>.woff</code>, <code>.ttf</code>, <code>.otf</code>.</li>
+              </ul>
+            </div>
+          </article>
+        </div>
+
+        <div class="cta-row" style="margin-top:var(--s4)">
+          <a href="meditation-timer.html" class="btn secondary">← Back to Akaliko Meditation Timer</a>
+          <a href="contact.html" class="btn secondary">Questions or Feedback →</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <img src="assets/akaliko-lockup.png" alt="Akaliko Designs — Engineering for Timelessness" class="footer-lockup">
+        <strong>Akaliko Designs</strong> — Engineering for Timelessness<br>
+        <span>Truthfulness · Reliability · Wellbeing · Integrity</span>
+      </div>
+      <div class="footer-links">
+        <a href="studio.html">Studio Overview</a>
+        <a href="hardware.html">Hardware</a>
+        <a href="apps.html">App Development</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+      </div>
+    </div>
+  </footer>
+
+<script>
+(function () {
+  'use strict';
+  const $ = id => document.getElementById(id);
+
+  /* =========================================================================
+     PART 1: ZERO-AI LOCAL BELL PREP STUDIO (100% Client-Side Web Audio API)
+     ========================================================================= */
+  let audioCtx = null;
+  let origBuf = null;
+  let origName = 'custom_bell';
+  let prepBuf = null;
+  let prepWavBlob = null;
+  let activeNodes = [];
+  let hallIR = null;
+
+  function getCtx() {
+    if (!audioCtx) {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      audioCtx = new AC({ latencyHint: 'playback' });
+    }
+    if (audioCtx.state === 'suspended') audioCtx.resume().catch(() => {});
+    return audioCtx;
+  }
+
+  function stopPlayback() {
+    activeNodes.forEach(n => { try { n.stop && n.stop(); } catch (e) {} try { n.disconnect && n.disconnect(); } catch (e) {} });
+    activeNodes = [];
+  }
+
+  function setStatus(msg, isErr) {
+    const el = $('prepStatus');
+    el.textContent = msg;
+    el.classList.toggle('err', !!isErr);
+  }
+
+  function bufferPeak(buf) {
+    let pk = 0;
+    for (let ch = 0; ch < buf.numberOfChannels; ch++) {
+      const d = buf.getChannelData(ch);
+      for (let i = 0; i < d.length; i++) {
+        const a = Math.abs(d[i]);
+        if (a > pk) pk = a;
+      }
+    }
+    return pk;
+  }
+
+  function toDb(lin) {
+    if (lin <= 1e-6) return '-∞ dB';
+    return (20 * Math.log10(lin)).toFixed(1) + ' dBFS';
+  }
+
+  function detectBounds(buf, maxTailSec) {
+    const sr = buf.sampleRate, len = buf.length, nCh = buf.numberOfChannels;
+    const peak = bufferPeak(buf);
+    if (peak < 1e-5) return { startSec: 0, endSec: Math.min(buf.duration, maxTailSec || buf.duration) };
+
+    // Onset detection: first sample exceeding max(peak * 0.015, -42 dBFS)
+    const startThresh = Math.max(peak * 0.015, 0.008);
+    let startIdx = 0;
+    outerStart:
+    for (let i = 0; i < len; i++) {
+      for (let ch = 0; ch < nCh; ch++) {
+        if (Math.abs(buf.getChannelData(ch)[i]) >= startThresh) {
+          startIdx = i;
+          break outerStart;
+        }
+      }
+    }
+    // Back up 10 ms before transient so attack stays completely intact
+    startIdx = Math.max(0, startIdx - Math.round(sr * 0.010));
+
+    // Tail detection: scan backwards in 20 ms RMS windows to find last frame > max(peak * 0.0018, -56 dBFS)
+    const win = Math.max(1, Math.round(sr * 0.02));
+    const endThresh = Math.max(peak * 0.0018, 0.0016);
+    let endIdx = len;
+    for (let w = len; w > startIdx + win; w -= win) {
+      let maxAbs = 0;
+      const wStart = Math.max(startIdx, w - win);
+      for (let ch = 0; ch < nCh; ch++) {
+        const d = buf.getChannelData(ch);
+        for (let i = wStart; i < w; i++) {
+          const a = Math.abs(d[i]);
+          if (a > maxAbs) maxAbs = a;
+        }
+      }
+      if (maxAbs >= endThresh) {
+        endIdx = Math.min(len, w + Math.round(sr * 0.18)); // 180 ms breathing room for fade
+        break;
+      }
+    }
+
+    let startSec = startIdx / sr;
+    let endSec = Math.max(startSec + 0.15, endIdx / sr);
+    if (maxTailSec > 0 && (endSec - startSec) > maxTailSec) {
+      endSec = startSec + maxTailSec;
+    }
+    endSec = Math.min(buf.duration, endSec);
+    return { startSec, endSec };
+  }
+
+  async function processBell() {
+    if (!origBuf) return;
+    const sr = origBuf.sampleRate;
+    const nCh = origBuf.numberOfChannels;
+    const startSec = Math.max(0, Math.min(origBuf.duration - 0.1, parseFloat($('trimStart').value) || 0));
+    const endSec = Math.max(startSec + 0.1, Math.min(origBuf.duration, parseFloat($('trimEnd').value) || origBuf.duration));
+    const durSec = endSec - startSec;
+    const outLen = Math.max(1, Math.round(durSec * sr));
+
+    // 1. Slice + optional 35 Hz Butterworth high-pass filter using OfflineAudioContext
+    const useHpf = $('optHpf').checked;
+    const useNorm = $('optNorm').checked;
+    const fadeMs = parseInt($('fadeMs').value, 10) || 400;
+    const bitDepth = parseInt($('bitDepth').value, 10) || 16;
+
+    const OAC = window.OfflineAudioContext || window.webkitOfflineAudioContext;
+    const off = new OAC(nCh, outLen, sr);
+    const src = off.createBufferSource();
+    src.buffer = origBuf;
+    if (useHpf) {
+      const hpf = off.createBiquadFilter();
+      hpf.type = 'highpass';
+      hpf.frequency.value = 35;
+      hpf.Q.value = 0.707;
+      src.connect(hpf);
+      hpf.connect(off.destination);
+    } else {
+      src.connect(off.destination);
+    }
+    src.start(0, startSec, durSec);
+    const rendered = await off.startRendering();
+
+    // 2. Micro fade-in (3 ms) + smooth cosine (half-Hann) fade-out
+    const fadeInSamples = Math.min(Math.round(sr * 0.003), Math.floor(outLen * 0.1));
+    const fadeOutSamples = Math.min(Math.round(sr * (fadeMs / 1000)), Math.floor(outLen * 0.65));
+
+    // Measure peak before normalization
+    let pk = 0;
+    for (let ch = 0; ch < nCh; ch++) {
+      const d = rendered.getChannelData(ch);
+      for (let i = 0; i < fadeInSamples; i++) {
+        d[i] *= 0.5 * (1 - Math.cos(Math.PI * i / fadeInSamples));
+      }
+      for (let i = 0; i < fadeOutSamples; i++) {
+        const idx = outLen - fadeOutSamples + i;
+        d[idx] *= 0.5 * (1 + Math.cos(Math.PI * i / fadeOutSamples));
+      }
+      d[outLen - 1] = 0;
+      for (let i = 0; i < outLen; i++) {
+        const a = Math.abs(d[i]);
+        if (a > pk) pk = a;
+      }
+    }
+
+    // 3. Peak normalize to -2.5 dBFS (Bluetooth / AirPods AAC headroom)
+    const targetLin = Math.pow(10, -2.5 / 20); // ~0.7499
+    if (useNorm && pk > 1e-5) {
+      const gain = targetLin / pk;
+      for (let ch = 0; ch < nCh; ch++) {
+        const d = rendered.getChannelData(ch);
+        for (let i = 0; i < outLen; i++) d[i] = Math.max(-0.999, Math.min(0.999, d[i] * gain));
+      }
+    }
+
+    prepBuf = rendered;
+    prepWavBlob = encodeWav(rendered, bitDepth);
+
+    // Update diagnostics
+    const origPk = bufferPeak(origBuf);
+    const newPk = bufferPeak(rendered);
+    $('mDur').textContent = origBuf.duration.toFixed(2) + ' s → ' + rendered.duration.toFixed(2) + ' s';
+    $('mDurSub').textContent = rendered.duration > 12 ? 'Long tail (consider 8–12 s cap)' : 'Ideal single-strike length';
+    $('mLead').textContent = startSec >= 1 ? startSec.toFixed(2) + ' s' : Math.round(startSec * 1000) + ' ms';
+    $('mPeak').textContent = toDb(origPk) + ' → ' + toDb(newPk);
+    $('mFormat').textContent = (sr / 1000).toFixed(1).replace(/\.0$/, '') + ' kHz · ' + bitDepth + '-bit ' + (nCh === 1 ? 'Mono' : 'Stereo');
+    const kb = prepWavBlob.size / 1024;
+    $('mSize').textContent = kb >= 1024 ? (kb / 1024).toFixed(2) + ' MB WAV' : Math.round(kb) + ' KB WAV';
+    $('trimStartOut').textContent = startSec.toFixed(3) + ' s';
+    $('trimEndOut').textContent = endSec.toFixed(2) + ' s';
+    $('waveTimeLabel').textContent = startSec.toFixed(2) + ' s → ' + endSec.toFixed(2) + ' s (' + rendered.duration.toFixed(2) + ' s kept)';
+
+    drawWaveform(origBuf, startSec, endSec);
+    setStatus('Ready: ' + origName + '_akaliko.wav — processed locally with zero uploads.', false);
+  }
+
+  function encodeWav(buf, bitDepth) {
+    const nCh = buf.numberOfChannels;
+    const sr = buf.sampleRate;
+    const len = buf.length;
+    const bytesPerSample = bitDepth === 24 ? 3 : 2;
+    const blockAlign = nCh * bytesPerSample;
+    const dataBytes = len * blockAlign;
+    const ab = new ArrayBuffer(44 + dataBytes);
+    const v = new DataView(ab);
+    const str = (off, s) => { for (let i = 0; i < s.length; i++) v.setUint8(off + i, s.charCodeAt(i)); };
+
+    str(0, 'RIFF');
+    v.setUint32(4, 36 + dataBytes, true);
+    str(8, 'WAVE');
+    str(12, 'fmt ');
+    v.setUint32(16, 16, true);
+    v.setUint16(20, 1, true); // PCM
+    v.setUint16(22, nCh, true);
+    v.setUint32(24, sr, true);
+    v.setUint32(28, sr * blockAlign, true);
+    v.setUint16(32, blockAlign, true);
+    v.setUint16(34, bitDepth, true);
+    str(36, 'data');
+    v.setUint32(40, dataBytes, true);
+
+    const channels = [];
+    for (let ch = 0; ch < nCh; ch++) channels.push(buf.getChannelData(ch));
+
+    let off = 44;
+    if (bitDepth === 24) {
+      for (let i = 0; i < len; i++) {
+        for (let ch = 0; ch < nCh; ch++) {
+          const s = Math.max(-1, Math.min(1, channels[ch][i]));
+          const val = Math.round(s < 0 ? s * 0x800000 : s * 0x7FFFFF);
+          v.setUint8(off++, val & 0xFF);
+          v.setUint8(off++, (val >> 8) & 0xFF);
+          v.setUint8(off++, (val >> 16) & 0xFF);
+        }
+      }
+    } else {
+      for (let i = 0; i < len; i++) {
+        for (let ch = 0; ch < nCh; ch++) {
+          const s = Math.max(-1, Math.min(1, channels[ch][i]));
+          v.setInt16(off, s < 0 ? Math.round(s * 0x8000) : Math.round(s * 0x7FFF), true);
+          off += 2;
+        }
+      }
+    }
+    return new Blob([ab], { type: 'audio/wav' });
+  }
+
+  function drawWaveform(buf, startSec, endSec) {
+    const cv = $('waveCanvas');
+    if (!cv || !buf) return;
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const rect = cv.getBoundingClientRect();
+    const w = Math.max(300, Math.round((rect.width || 900) * dpr));
+    const h = Math.round(152 * dpr);
+    if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; }
+    const g = cv.getContext('2d');
+    const cs = getComputedStyle(document.documentElement);
+    const colKept = cs.getPropertyValue('--accent-cool').trim() || '#4A6E67';
+    const colTrim = cs.getPropertyValue('--muted').trim() || '#888';
+    const colMark = cs.getPropertyValue('--accent-warm-deep').trim() || '#B5735B';
+    const colLine = cs.getPropertyValue('--line').trim() || 'rgba(128,128,128,0.25)';
+
+    g.clearRect(0, 0, w, h);
+
+    // Center zero line
+    g.strokeStyle = colLine;
+    g.lineWidth = 1 * dpr;
+    g.beginPath();
+    g.moveTo(0, h / 2);
+    g.lineTo(w, h / 2);
+    g.stroke();
+
+    const sFrac = startSec / buf.duration;
+    const eFrac = endSec / buf.duration;
+    const x1 = Math.round(sFrac * w);
+    const x2 = Math.round(eFrac * w);
+
+    // Shaded kept zone
+    g.fillStyle = colKept;
+    g.globalAlpha = 0.09;
+    g.fillRect(x1, 0, Math.max(2, x2 - x1), h);
+    g.globalAlpha = 1;
+
+    // Peak envelope per pixel column
+    const data = buf.getChannelData(0);
+    const step = Math.max(1, Math.floor(data.length / w));
+    const mid = h / 2;
+    const scale = (h * 0.44);
+
+    for (let x = 0; x < w; x++) {
+      const idx = Math.floor((x / w) * data.length);
+      let lo = 0, hi = 0;
+      const end = Math.min(data.length, idx + step);
+      for (let j = idx; j < end; j++) {
+        const v = data[j];
+        if (v < lo) lo = v;
+        if (v > hi) hi = v;
+      }
+      const inKept = x >= x1 && x <= x2;
+      g.fillStyle = inKept ? colKept : colTrim;
+      g.globalAlpha = inKept ? 0.92 : 0.32;
+      const yTop = mid - hi * scale;
+      const barH = Math.max(1.5 * dpr, (hi - lo) * scale);
+      g.fillRect(x, yTop, 1.2 * dpr, barH);
+    }
+
+    // Start & end marker lines
+    g.globalAlpha = 1;
+    g.strokeStyle = colMark;
+    g.lineWidth = 2 * dpr;
+    [x1, x2].forEach(x => {
+      g.beginPath();
+      g.moveTo(x, 0);
+      g.lineTo(x, h);
+      g.stroke();
+    });
+  }
+  window._redrawWave = () => {
+    if (origBuf) drawWaveform(origBuf, parseFloat($('trimStart').value) || 0, parseFloat($('trimEnd').value) || origBuf.duration);
+  };
+
+  function getHallIR(c) {
+    if (hallIR && hallIR.sampleRate === c.sampleRate) return hallIR;
+    const sr = c.sampleRate, dur = 5, len = Math.floor(sr * dur);
+    const ir = c.createBuffer(2, len, sr);
+    let sumSq = 0;
+    for (let ch = 0; ch < 2; ch++) {
+      const d = ir.getChannelData(ch);
+      let lp = 0;
+      for (let i = 0; i < len; i++) {
+        const t = i / len;
+        const n = (Math.random() * 2 - 1) * Math.pow(1 - t, 2.4);
+        lp += 0.18 * (n - lp);
+        d[i] = lp;
+        sumSq += lp * lp;
+      }
+    }
+    const norm = 0.42 / Math.sqrt(sumSq / 2 + 1e-9);
+    for (let ch = 0; ch < 2; ch++) {
+      const d = ir.getChannelData(ch);
+      for (let i = 0; i < len; i++) d[i] *= norm;
+    }
+    hallIR = ir;
+    return ir;
+  }
+
+  function playBuffer(buf, withHall) {
+    if (!buf) return;
+    stopPlayback();
+    const c = getCtx();
+    const src = c.createBufferSource();
+    src.buffer = buf;
+    const master = c.createGain();
+    master.gain.value = 0.85;
+    master.connect(c.destination);
+
+    if (withHall) {
+      const dry = c.createGain(); dry.gain.value = 0.82;
+      const wet = c.createGain(); wet.gain.value = 0.42;
+      const conv = c.createConvolver();
+      conv.normalize = false;
+      conv.buffer = getHallIR(c);
+      src.connect(dry); dry.connect(master);
+      src.connect(conv); conv.connect(wet); wet.connect(master);
+      activeNodes.push(src, dry, wet, conv, master);
+    } else {
+      src.connect(master);
+      activeNodes.push(src, master);
+    }
+    src.start(0);
+  }
+
+  async function loadAudioBuffer(buf, baseName) {
+    stopPlayback();
+    origBuf = buf;
+    origName = baseName.replace(/\.[^.]+$/, '').replace(/[^a-zA-Z0-9_-]+/g, '_').slice(0, 48) || 'custom_bell';
+    const maxTailSec = parseFloat($('maxTail').value) || 0;
+    const bounds = detectBounds(buf, maxTailSec);
+
+    $('trimStart').min = '0';
+    $('trimStart').max = Math.max(0.05, buf.duration - 0.1).toFixed(3);
+    $('trimStart').value = bounds.startSec.toFixed(3);
+
+    $('trimEnd').min = '0.1';
+    $('trimEnd').max = buf.duration.toFixed(2);
+    $('trimEnd').value = bounds.endSec.toFixed(2);
+
+    $('prepWorkspace').hidden = false;
+    await processBell();
+  }
+
+  async function handleFile(file) {
+    if (!file) return;
+    setStatus('Decoding ' + file.name + ' locally…', false);
+    try {
+      const ab = await file.arrayBuffer();
+      const c = getCtx();
+      const decoded = await c.decodeAudioData(ab.slice(0));
+      await loadAudioBuffer(decoded, file.name);
+    } catch (err) {
+      setStatus('Could not decode this audio file in your browser. Try .wav, .mp3, .m4a, .ogg, or .flac.', true);
+    }
+  }
+
+  // Synthesize a realistic demo "raw phone recording" (1.35 s lead silence + mic rumble + temple rin + trailing room hiss)
+  $('loadDemoBell').addEventListener('click', async () => {
+    setStatus('Generating sample raw bell recording…', false);
+    const sr = 48000, dur = 11.5, len = Math.floor(sr * dur);
+    const c = getCtx();
+    const buf = c.createBuffer(2, len, sr);
+    const leadS = Math.round(sr * 1.35);
+    const partials = [
+      [261.63, 1.0, 5.2],
+      [525.1, 0.42, 3.8],
+      [791.4, 0.28, 2.7],
+      [1184.2, 0.16, 1.9],
+      [1648.0, 0.09, 1.2]
+    ];
+    for (let ch = 0; ch < 2; ch++) {
+      const d = buf.getChannelData(ch);
+      const detune = ch === 0 ? 1 : 1.0007;
+      for (let i = 0; i < len; i++) {
+        // Low mic rumble (18 Hz) + faint room hiss
+        let s = Math.sin(2 * Math.PI * 18 * (i / sr)) * 0.015 + (Math.random() * 2 - 1) * 0.0012;
+        if (i >= leadS) {
+          const t = (i - leadS) / sr;
+          const envAtk = Math.min(1, t / 0.004);
+          let bell = 0;
+          for (const [f, amp, dec] of partials) {
+            bell += Math.sin(2 * Math.PI * f * detune * t) * amp * Math.exp(-t / (dec * 0.48));
+          }
+          // Soft woody mallet click
+          if (t < 0.015) bell += (Math.random() * 2 - 1) * 0.18 * (1 - t / 0.015);
+          s += bell * envAtk * 0.34;
+        }
+        d[i] = s;
+      }
+    }
+    await loadAudioBuffer(buf, 'sample_temple_rin_raw.wav');
+  });
+
+  const drop = $('bellDrop');
+  $('bellFileInput').addEventListener('change', e => handleFile(e.target.files && e.target.files[0]));
+  drop.addEventListener('dragover', e => { e.preventDefault(); drop.classList.add('dragover'); });
+  drop.addEventListener('dragleave', () => drop.classList.remove('dragover'));
+  drop.addEventListener('drop', e => {
+    e.preventDefault(); drop.classList.remove('dragover');
+    const f = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
+    if (f) handleFile(f);
+  });
+
+  $('trimStart').addEventListener('input', () => {
+    if (parseFloat($('trimStart').value) >= parseFloat($('trimEnd').value) - 0.1) {
+      $('trimStart').value = Math.max(0, parseFloat($('trimEnd').value) - 0.1).toFixed(3);
+    }
+    processBell();
+  });
+  $('trimEnd').addEventListener('input', () => {
+    if (parseFloat($('trimEnd').value) <= parseFloat($('trimStart').value) + 0.1) {
+      $('trimEnd').value = Math.min(origBuf.duration, parseFloat($('trimStart').value) + 0.1).toFixed(2);
+    }
+    processBell();
+  });
+  ['fadeMs', 'bitDepth', 'optHpf', 'optNorm'].forEach(id => $(id).addEventListener('change', processBell));
+  $('maxTail').addEventListener('change', () => {
+    if (!origBuf) return;
+    const b = detectBounds(origBuf, parseFloat($('maxTail').value) || 0);
+    $('trimStart').value = b.startSec.toFixed(3);
+    $('trimEnd').value = b.endSec.toFixed(2);
+    processBell();
+  });
+  $('autoDetectBtn').addEventListener('click', () => {
+    if (!origBuf) return;
+    const b = detectBounds(origBuf, parseFloat($('maxTail').value) || 0);
+    $('trimStart').value = b.startSec.toFixed(3);
+    $('trimEnd').value = b.endSec.toFixed(2);
+    processBell();
+  });
+
+  $('btnPrevOrig').addEventListener('click', () => playBuffer(origBuf, false));
+  $('btnPrevPrep').addEventListener('click', () => playBuffer(prepBuf, $('optHallPreview').checked));
+  $('btnStopAudio').addEventListener('click', stopPlayback);
+  $('btnDownloadWav').addEventListener('click', () => {
+    if (!prepWavBlob) return;
+    const url = URL.createObjectURL(prepWavBlob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = origName + '_akaliko.wav';
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 4000);
+  });
+  window.addEventListener('resize', () => { if (window._redrawWave) window._redrawWave(); });
+
+  /* =========================================================================
+     PART 2: INTERACTIVE STANDARD AI PROMPT BUILDER
+     ========================================================================= */
+  let curKind = 'bell';
+  let curMode = 'prep';
+
+  function updateTalkFilename() {
+    const sp = ($('pTalkSpeaker').value || '').trim() || 'Speaker';
+    const dt = ($('pTalkDate').value || '').replace(/[^0-9]/g, '').slice(0, 6);
+    const tl = ($('pTalkTitle').value || '').trim() || 'Talk Title';
+    const name = `${sp} - ${dt ? dt + ' ' : ''}${tl}.m4a`;
+    $('talkFilenameCode').textContent = name;
+    return name;
+  }
+
+  function buildPrompt() {
+    const kindLabels = { bell: 'Bell', wallpaper: 'Wallpaper', talk: 'Dhamma Talk', font: 'Custom Font' };
+    const modeLabels = {
+      bell: { prep: 'Prepare my recording', gen: 'Generate new bell' },
+      wallpaper: { prep: 'Prepare my image', gen: 'Generate new wallpaper' },
+      talk: { prep: 'Prepare talk audio', gen: 'Batch rename & tag talks' },
+      font: { prep: 'Audit / subset my font', gen: 'Recommend a free font' }
+    };
+    $('modePrepBtn').textContent = modeLabels[curKind].prep;
+    $('modeGenBtn').textContent = modeLabels[curKind].gen;
+    $('promptTag').textContent = kindLabels[curKind] + ' · ' + modeLabels[curKind][curMode];
+
+    ['bell', 'wallpaper', 'talk', 'font'].forEach(k => {
+      $('opts-' + k).hidden = k !== curKind;
+    });
+    $('talkFilenamePreview').hidden = curKind !== 'talk';
+
+    let text = '';
+
+    if (curKind === 'bell') {
+      const inst = $('pBellType').value;
+      const dur = $('pBellDur').value;
+      const tool = $('pBellTool').value;
+
+      if (curMode === 'prep') {
+        text = `I am preparing a custom ${inst} recording for the Akaliko Meditation Timer app. Please inspect my attached audio file and either process it directly (e.g., via Python/FFmpeg) or give me exact Audacity / FFmpeg steps to meet these exact app parameters:
+
+1. Isolate a SINGLE clean strike (the app itself triggers multiple overlapping strikes and Fibonacci Rising wake sequences as tight as 0.8 s apart).
+2. Trim leading silence to under 15 ms before the transient (with a 3 ms micro-fade-in so there is zero DC click).
+3. Apply a gentle 35 Hz high-pass filter to remove microphone rumble and DC offset without thinning the fundamental tone.
+4. Keep the recording dry or lightly resonant (do NOT add heavy artificial reverb—the app has its own selectable convolution room reverb).
+5. Trim the tail to ${dur} and apply a smooth natural fade-out to pure silence (< -60 dBFS) so overlapping strikes never stack background hiss or click when playback ends.
+6. Peak-normalize cleanly to -2.5 dBFS (no brickwall compression or soft-clipping saturation, to preserve headroom for Bluetooth / AirPods AAC decoding).
+7. Export as 48 kHz WAV (16-bit or 24-bit PCM) or FLAC.`;
+      } else if (tool === 'audiogen') {
+        text = `Single acoustic strike of a ${inst}, recorded close-mic in a quiet, dry room. Crisp gentle mallet attack starting immediately at 0.0 seconds with zero leading silence. Pure natural resonant harmonics decaying smoothly into complete silence within ${dur}. No second strike, no loop, no background room hiss, no heavy reverb, no music, no voices.`;
+      } else {
+        text = `Help me create or synthesize a clean custom meditation bell sound (${inst}) for the Akaliko Meditation Timer app, using Python or Web Audio / SoX / FFmpeg so it meets these exact specifications:
+
+- Single acoustic-sounding strike only (no repeated strikes, because the app handles multi-strike and Fibonacci Rising envelopes).
+- Attack begins within 10 ms of 0.00 s (zero leading silence, 3 ms click-free onset).
+- Dry or very subtle room resonance (the app adds its own room reverb).
+- Clear natural fundamental (roughly 130–525 Hz) with realistic inharmonic bronze/wood overtones that decay faster than the fundamental.
+- Total length ${dur}, fading smoothly to complete silence (< -60 dBFS) at the end.
+- 35 Hz high-pass filtered, peak normalized to -2.5 dBFS (no clipping or waveshaper saturation, for clean AirPods / Bluetooth AAC playback).
+- Output as 48 kHz 16-bit or 24-bit PCM WAV.`;
+      }
+    } else if (curKind === 'wallpaper') {
+      const theme = $('pWallTheme').value;
+      const aspect = $('pWallAspect').value;
+      const subj = ($('pWallSubject').value || '').trim() || 'quiet contemplative natural texture (e.g., soft stone, distant misty hills, or subtle paper grain)';
+
+      if (curMode === 'prep') {
+        text = `I want to prepare my attached image as a custom background wallpaper for the Akaliko Meditation Timer app. Please edit/crop it (or give me exact steps) to match how the app renders wallpapers:
+
+- Aspect ratio: ${aspect}, composed cleanly for center-cover display.
+- Theme pairing: ${theme}. Note that the app places a heavy 73%–85% translucent theme veil over the wallpaper, so subtle fine noise vanishes while harsh bright spots can still distract.
+- Keep the upper-middle focal area (~38% from the top of the frame) calm, uncluttered, and low-contrast—that is where the timer dial and digits sit.
+- Soften harsh highlights and reduce overall contrast so the image supports dark-room stillness without competing with the numerals.
+- Remove any text, watermarks, or sharp geometric lines.
+- Export as a clean JPG or WebP (around 1080 px on the short edge; the app handles final compression locally).`;
+      } else {
+        text = `Create a quiet, minimalist contemplative background wallpaper for a meditation timer app (${aspect}).
+
+Subject: ${subj}.
+Color palette & tone: Harmonized with ${theme}.
+Composition rules:
+- Leave an open, calm, very low-contrast breathing zone centered around 38% from the top of the image so a circular meditation timer dial and thin numerals remain effortlessly legible.
+- Use broad, gentle tonal gradients and serene organic forms rather than busy fine detail (the app overlays a soft 73%–85% translucent veil).
+- Zero text, zero logos, zero harsh bright highlights, zero neon saturation. Quiet, dark-room friendly, timeless stillness.`;
+      }
+    } else if (curKind === 'talk') {
+      const fn = updateTalkFilename();
+      if (curMode === 'prep') {
+        text = `I am preparing a spoken-word Dhamma talk recording for offline playback in the Akaliko Meditation Timer app. Please process this file (or give me an exact FFmpeg command) with these parameters:
+
+1. Convert to mono spoken-word audio at 64–96 kbps AAC (.m4a) or 96–128 kbps MP3 to keep offline phone storage small.
+2. Apply a gentle 75 Hz high-pass filter and light noise/hum cleanup without making the voice sound robotic.
+3. Loudness-normalize spoken dialogue to -16 to -18 LUFS (true peak <= -2.0 dBTP) so switching between queued talks stays gentle and even.
+4. Trim long dead air (> 3 s) at the very beginning and end, with a soft 200 ms fade-in/out.
+5. Embed clean ID3 / MP4 metadata tags (Artist, Title, Date) and save using Akaliko's smart filename format:
+   "${fn}"
+   (The app automatically parses "Speaker - YYMMDD Title" into By, Title, and a formatted date.)`;
+      } else {
+        text = `Help me write a simple local script (PowerShell / Bash + FFmpeg) to batch-prepare a folder of Dhamma talk audio files for the Akaliko Meditation Timer app:
+
+- Normalize each talk to -16 LUFS mono spoken-word AAC (.m4a, 80 kbps) with true peak <= -2.0 dBTP and a 75 Hz high-pass filter.
+- Preserve or write clean Artist and Title tags.
+- Rename files cleanly into Akaliko's smart format: "Speaker - YYMMDD Title.m4a" (for example: "${fn}") so the app displays By, Title, and formatted date automatically in the offline queue.
+- Keep everything 100% local with no cloud services.`;
+      }
+    } else if (curKind === 'font') {
+      const style = $('pFontStyle').value;
+      const script = ($('pFontScript').value || '').trim() || 'English + Pāli diacritics (ā ī ū ṭ ḍ ṇ ṅ ñ ṁ ḷ)';
+
+      if (curMode === 'prep') {
+        text = `I want to use my attached font file as a custom interface font in the Akaliko Meditation Timer app. Please inspect it (or give me fonttools / pyftsubset commands) and check these exact requirements:
+
+1. Format & size: Must be .woff2 (preferred), .woff, .ttf, or .otf and strictly under 5 MB.
+2. Tabular numerals (tnum): Verify whether digits 0–9 have uniform/tabular advance widths (or can be set as default figures) so the live mm:ss countdown never jitters horizontally every second.
+3. Legibility across scales: Confirm clean counters and stroke weight for both small settings labels (12 px) and large timer digits (55–144 px) on pure OLED black (#000000) and dark inkstone (#161716) screens.
+4. Character coverage: Confirm support for ${script}. If the file is > 5 MB (e.g., a large CJK or multi-script font), help me subset it cleanly to .woff2 under 5 MB while preserving all numerals and punctuation.`;
+      } else {
+        text = `Recommend 5 free, open-source (SIL OFL / Apache) fonts in a ${style} style that work exceptionally well as a custom uploaded font in the Akaliko Meditation Timer app.
+
+Every recommendation MUST meet these criteria:
+1. Includes clean, calm numerals (0–9) with tabular / monospaced figures (tnum) so live countdown timers do not wobble horizontally each second.
+2. Reads gracefully at both tiny settings labels (12 px) and large quiet timer numerals (55–144 px) on low-contrast dark OLED screens.
+3. Supports ${script}.
+4. Single Regular/Book weight .woff2 or .ttf file well under 5 MB (no variable font bloat needed).
+5. Give the direct official download source (e.g., Google Fonts or Fontsource/GitHub) and note which weight file to upload.`;
+      }
+    }
+
+    $('promptOutput').value = text;
+  }
+
+  document.querySelectorAll('[data-kind]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      curKind = btn.dataset.kind;
+      document.querySelectorAll('[data-kind]').forEach(b => {
+        const on = b === btn;
+        b.classList.toggle('active', on);
+        b.setAttribute('aria-selected', String(on));
+      });
+      buildPrompt();
+    });
+  });
+  document.querySelectorAll('[data-mode]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      curMode = btn.dataset.mode;
+      document.querySelectorAll('[data-mode]').forEach(b => b.classList.toggle('active', b === btn));
+      buildPrompt();
+    });
+  });
+
+  ['pBellType', 'pBellDur', 'pBellTool', 'pWallTheme', 'pWallAspect', 'pWallSubject', 'pTalkSpeaker', 'pTalkDate', 'pTalkTitle', 'pFontStyle', 'pFontScript'].forEach(id => {
+    const el = $(id);
+    if (el) {
+      el.addEventListener('input', buildPrompt);
+      el.addEventListener('change', buildPrompt);
+    }
+  });
+
+  async function copyText(str, statusEl, msg) {
+    try {
+      await navigator.clipboard.writeText(str);
+    } catch (e) {
+      const ta = document.createElement('textarea');
+      ta.value = str; ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy'); } catch (err) {}
+      ta.remove();
+    }
+    if (statusEl) {
+      statusEl.textContent = msg;
+      clearTimeout(statusEl._t);
+      statusEl._t = setTimeout(() => { statusEl.textContent = ''; }, 3200);
+    }
+  }
+
+  $('copyPromptBtn').addEventListener('click', () => copyText($('promptOutput').value, $('copyPromptStatus'), 'Copied prompt to clipboard.'));
+  $('copyFilenameBtn').addEventListener('click', () => copyText($('talkFilenameCode').textContent, $('copyPromptStatus'), 'Copied filename to clipboard.'));
+
+  buildPrompt();
+})();
+</script>
+</body>
+</html>

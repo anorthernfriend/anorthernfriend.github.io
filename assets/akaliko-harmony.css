@@ -30,15 +30,15 @@
   --ease-calm: cubic-bezier(0.22, 1, 0.36, 1);
 
   /* Repeating architectural pattern ink */
-  --pattern-dot: rgba(62, 74, 105, 0.065);
-  --band-alt: color-mix(in srgb, var(--surface-alt) 48%, var(--bg));
-  --card-sheen: rgba(255, 255, 255, 0.32);
+  --pattern-dot: rgba(35, 31, 27, 0.055);
+  --band-alt: color-mix(in srgb, var(--surface-alt) 52%, var(--bg));
+  --card-sheen: rgba(255, 255, 255, 0.28);
 }
 
-html[data-theme="starlight"] {
-  --pattern-dot: rgba(242, 242, 242, 0.045);
-  --band-alt: #050506;
-  --card-sheen: rgba(255, 255, 255, 0.05);
+html[data-theme="inkstone"] {
+  --pattern-dot: rgba(221, 215, 202, 0.05);
+  --band-alt: #1B1D1B;
+  --card-sheen: rgba(221, 215, 202, 0.05);
 }
 
 /* 1. Container & Vertical Golden Proportions ------------------------------- */

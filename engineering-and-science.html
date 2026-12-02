@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
   <style>
-/* Akaliko Designs — Unified Stylesheet (Zion & Patagonia + Starlight OLED) */
+/* Akaliko Designs — Unified Stylesheet (Zen Washi + Zen Inkstone) */
 :root {
   --phi: 1.618;
   --s1: 8px;
@@ -19,58 +19,58 @@
   --s4: 34px;
   --s5: 55px;
   --s6: 89px;
-  --bg: #E2DAD3;
-  --surface: #EADCD3;
-  --surface-alt: #EFE8E1;
-  --fg: #3D312A;
-  --ink: #3E4A69;
-  --muted: rgba(61, 49, 42, 0.76);
-  --line: rgba(62, 74, 105, 0.22);
-  --accent-warm: #DAA58D;
-  --accent-warm-deep: #B5735B;
+  --bg: #F2ECE1;
+  --surface: #E8E0D1;
+  --surface-alt: #EDE5D7;
+  --fg: #231F1B;
+  --ink: #171411;
+  --muted: #574E45;
+  --line: rgba(35, 31, 27, 0.22);
+  --accent-warm: #9E3E2E;
+  --accent-warm-deep: #7B2E21;
   --accent-cool: #4A6E67;
   --accent-cool-soft: #8BC7BD;
-  --btn-bg: #3D312A;
-  --btn-fg: #F4EFEA;
-  --shadow: 0 10px 30px rgba(61, 49, 42, 0.06);
-  --code-bg: rgba(61, 49, 42, 0.075);
+  --btn-bg: #231F1B;
+  --btn-fg: #F2ECE1;
+  --shadow: 0 10px 30px rgba(35, 31, 27, 0.10);
+  --code-bg: rgba(35, 31, 27, 0.075);
   --layer-up-bg: rgba(74, 110, 103, 0.12);
   --layer-up-fg: #2E524B;
-  --layer-ak-bg: rgba(181, 115, 91, 0.14);
-  --layer-ak-fg: #7D442F;
+  --layer-ak-bg: rgba(158, 62, 46, 0.13);
+  --layer-ak-fg: #7B2E21;
   --layer-dn-bg: rgba(62, 74, 105, 0.12);
   --layer-dn-fg: #2D3856;
-  --layer-adj-bg: rgba(61, 49, 42, 0.08);
-  --layer-adj-fg: #54443B;
+  --layer-adj-bg: rgba(35, 31, 27, 0.08);
+  --layer-adj-fg: #38322B;
   --font-sans: "Outfit", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   --font-serif: "EB Garamond", Georgia, serif;
   --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 }
 
-html[data-theme="starlight"] {
-  --bg: #000000;
-  --surface: #0A0A0A;
-  --surface-alt: #121212;
-  --fg: #D8D8D8;
-  --ink: #F2F2F2;
-  --muted: #9A9A9A;
-  --line: #262626;
-  --accent-warm: #DAA58D;
-  --accent-warm-deep: #E6B5A0;
+html[data-theme="inkstone"] {
+  --bg: #161716;
+  --surface: #1F211F;
+  --surface-alt: #252725;
+  --fg: #D8D2C6;
+  --ink: #EDE8DE;
+  --muted: #ABA59A;
+  --line: rgba(216, 210, 198, 0.22);
+  --accent-warm: #B85443;
+  --accent-warm-deep: #C46453;
   --accent-cool: #8BC7BD;
   --accent-cool-soft: #8BC7BD;
-  --btn-bg: #F2F2F2;
-  --btn-fg: #000000;
-  --shadow: 0 10px 30px rgba(0, 0, 0, 0.65);
-  --code-bg: rgba(255, 255, 255, 0.07);
+  --btn-bg: #DDD7CA;
+  --btn-fg: #161716;
+  --shadow: 0 10px 30px rgba(0, 0, 0, 0.42);
+  --code-bg: rgba(221, 215, 202, 0.08);
   --layer-up-bg: rgba(139, 199, 189, 0.14);
   --layer-up-fg: #9DD6CC;
-  --layer-ak-bg: rgba(218, 165, 141, 0.15);
-  --layer-ak-fg: #E6B5A0;
+  --layer-ak-bg: rgba(196, 100, 83, 0.16);
+  --layer-ak-fg: #D98C7E;
   --layer-dn-bg: rgba(155, 178, 224, 0.15);
   --layer-dn-fg: #BCCDF0;
-  --layer-adj-bg: rgba(255, 255, 255, 0.08);
-  --layer-adj-fg: #BDBDBD;
+  --layer-adj-bg: rgba(221, 215, 202, 0.09);
+  --layer-adj-fg: #D8D2C6;
 }
 
 * { box-sizing: border-box; }
@@ -1015,14 +1015,14 @@ footer.site-footer { padding: var(--s4) 0; color: var(--muted); font-size: 0.84r
   const root = document.documentElement;
   const btn = document.getElementById('themeBtn');
   function applyTheme(t){
-    if(t === 'starlight'){ root.dataset.theme = 'starlight'; btn.textContent = 'Daylight'; }
-    else { delete root.dataset.theme; btn.textContent = 'Starlight'; }
+    if(t === 'inkstone'){ root.dataset.theme = 'inkstone'; btn.textContent = '☀ Zen Washi'; }
+    else { delete root.dataset.theme; btn.textContent = '✦ Zen Inkstone'; }
   }
-  const saved = localStorage.getItem('akaliko-theme');
-  applyTheme(saved === 'starlight' ? 'starlight' : 'day');
+  const saved = localStorage.getItem('akaliko_site_theme') || localStorage.getItem('akaliko-theme');
+  applyTheme((saved === 'inkstone' || saved === 'starlight') ? 'inkstone' : 'washi');
   btn.onclick = () => {
-    const next = root.dataset.theme === 'starlight' ? 'day' : 'starlight';
-    localStorage.setItem('akaliko-theme', next);
+    const next = root.dataset.theme === 'inkstone' ? 'washi' : 'inkstone';
+    localStorage.setItem('akaliko_site_theme', next);
     applyTheme(next);
   };
 

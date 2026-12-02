@@ -28,10 +28,10 @@
   --font-sans: 'Outfit', system-ui, -apple-system, sans-serif;
 }
 
-html[data-theme="starlight"] {
-  --scrim-top: rgba(0, 0, 0, 0.62);
-  --scrim-mid: rgba(0, 0, 0, 0.74);
-  --scrim-bot: rgba(0, 0, 0, 0.94);
+html[data-theme="inkstone"] {
+  --scrim-top: rgba(22, 23, 22, 0.62);
+  --scrim-mid: rgba(22, 23, 22, 0.76);
+  --scrim-bot: rgba(22, 23, 22, 0.94);
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -250,19 +250,20 @@ h1 {
   <script>
 (function () {
   const root = document.documentElement;
-  if (localStorage.getItem('akaliko_site_theme') === 'starlight') root.setAttribute('data-theme', 'starlight');
+  const saved = localStorage.getItem('akaliko_site_theme');
+  if (saved === 'inkstone' || saved === 'starlight') root.setAttribute('data-theme', 'inkstone');
   window.addEventListener('DOMContentLoaded', () => {
     const btn = document.getElementById('themeToggle');
     if (!btn) return;
     const sync = () => {
-      const dark = root.getAttribute('data-theme') === 'starlight';
-      btn.textContent = dark ? '☀ Twilight Vista' : '✦ Starlight OLED';
+      const dark = root.getAttribute('data-theme') === 'inkstone';
+      btn.textContent = dark ? '☀ Zen Washi' : '✦ Zen Inkstone';
       btn.setAttribute('aria-pressed', dark ? 'true' : 'false');
     };
     sync();
     btn.addEventListener('click', () => {
-      const next = root.getAttribute('data-theme') === 'starlight' ? 'zion' : 'starlight';
-      if (next === 'starlight') root.setAttribute('data-theme', 'starlight');
+      const next = root.getAttribute('data-theme') === 'inkstone' ? 'washi' : 'inkstone';
+      if (next === 'inkstone') root.setAttribute('data-theme', 'inkstone');
       else root.removeAttribute('data-theme');
       localStorage.setItem('akaliko_site_theme', next);
       sync();
@@ -274,7 +275,7 @@ h1 {
 <body>
   <div class="top-bar">
     <span>Independent Practice</span>
-    <button type="button" id="themeToggle" class="mode-btn">✦ Starlight OLED</button>
+    <button type="button" id="themeToggle" class="mode-btn">✦ Zen Inkstone</button>
   </div>
 
   <main class="threshold" aria-label="Akaliko Designs welcome">

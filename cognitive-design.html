@@ -67,12 +67,15 @@ html[data-theme="inkstone"] {
 }
 
 * { box-sizing: border-box; }
-html { scroll-behavior: smooth; }
+html { scroll-behavior: smooth; overflow-x: clip; max-width: 100%; }
 body {
   margin: 0;
   background: var(--bg);
   color: var(--fg);
   font-family: var(--font-sans);
+  overflow-x: clip;
+  max-width: 100%;
+  overflow-wrap: break-word;
   line-height: 1.618;
   transition: background-color 0.35s ease, color 0.35s ease;
   -webkit-font-smoothing: antialiased;
@@ -132,6 +135,8 @@ h3 { margin: 0 0 6px; font-size: 1rem; font-weight: 500; color: var(--ink); }
 
 /* Lens Grid */
 .lens-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: var(--s3); }
+.lens-grid > *, .road-grid > *, .audit-item > * { min-width: 0; }
+@media (max-width: 480px) { .lens-grid, .road-grid { grid-template-columns: 1fr; } }
 .lens-card {
   background: var(--surface); border: 1px solid var(--line); border-radius: 16px;
   padding: var(--s3); box-shadow: var(--shadow); display: flex; flex-direction: column; gap: 8px;

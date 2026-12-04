@@ -26,13 +26,14 @@
 }
 
 *, *::before, *::after { box-sizing: border-box; }
-html, body { margin: 0; padding: 0; background: #000000; color: var(--fg); }
+html, body { margin: 0; padding: 0; background: #000000; color: var(--fg); overflow-x: clip; max-width: 100%; }
 
 body {
   min-height: 100svh;
   font-family: var(--font-sans);
   display: flex;
   flex-direction: column;
+  overflow-wrap: break-word;
   -webkit-font-smoothing: antialiased;
 }
 

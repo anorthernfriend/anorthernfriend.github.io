@@ -42,6 +42,11 @@ html[data-theme="inkstone"] {
 }
 
 /* 1. Container & Vertical Golden Proportions ------------------------------- */
+html, body {
+  overflow-x: clip;
+  max-width: 100%;
+}
+
 .container {
   max-width: 1100px;
   padding: 0 var(--s3);
@@ -50,6 +55,26 @@ html[data-theme="inkstone"] {
 body {
   font-size: var(--t-base);
   line-height: 1.618;
+  overflow-wrap: break-word;
+}
+
+img, video, canvas, iframe {
+  max-width: 100%;
+}
+
+code {
+  overflow-wrap: anywhere;
+}
+
+.grid-2 > *,
+.grid-3 > *,
+.grid-4 > *,
+.founder-card > *,
+.pf-card > *,
+.golden-split > *,
+.client-card > *,
+.studio-bio-panel > * {
+  min-width: 0;
 }
 
 /* Header precision & symmetry */
@@ -395,6 +420,14 @@ footer.site-footer {
   .cred-card,
   .pf-card {
     padding: var(--s3);
+  }
+}
+
+@media (max-width: 480px) {
+  .grid-2,
+  .grid-3,
+  .grid-4 {
+    grid-template-columns: 1fr;
   }
 }
 

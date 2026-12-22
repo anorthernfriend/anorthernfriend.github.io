@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/png" href="assets/akaliko-mark-gold.png">
+  <title>Speech &amp; Voice Accessibility Guide — Akaliko Meditation Timer</title>
+  <meta name="description" content="How Akaliko's offline, privacy-first Tap-to-Speak, optional foreground wake word, and Siri / Gemini shortcuts work—plus recommended practices and what to avoid.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+:root {
+  --phi: 1.618;
+  --s1: 8px;
+  --s2: 13px;
+  --s3: 21px;
+  --s4: 34px;
+  --s5: 55px;
+  --bg: #F2ECE1;
+  --surface: #E8E0D1;
+  --surface-alt: #EDE5D7;
+  --fg: #231F1B;
+  --ink: #171411;
+  --muted: #574E45;
+  --line: rgba(35, 31, 27, 0.22);
+  --accent-warm: #9E3E2E;
+  --accent-cool: #4A6E67;
+  --font-sans: "Outfit", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-serif: "EB Garamond", Georgia, serif;
+}
+html[data-theme="inkstone"] {
+  --bg: #161716;
+  --surface: #1F211F;
+  --surface-alt: #252725;
+  --fg: #D8D2C6;
+  --ink: #EDE8DE;
+  --muted: #ABA59A;
+  --line: rgba(216, 210, 198, 0.22);
+  --accent-warm: #C46453;
+  --accent-cool: #8BC7BD;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-sans);
+  line-height: 1.65;
+  transition: background .25s ease, color .25s ease;
+}
+.wrap {
+  max-width: 820px;
+  margin: 0 auto;
+  padding: var(--s4) var(--s3) var(--s5);
+}
+header.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s2);
+  padding-bottom: var(--s3);
+  border-bottom: 1px solid var(--line);
+  margin-bottom: var(--s4);
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  color: var(--ink);
+  font-size: 0.9rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.brand img { width: 28px; height: 28px; border-radius: 6px; }
+.nav-actions { display: flex; align-items: center; gap: 12px; }
+.nav-link {
+  color: var(--muted);
+  text-decoration: none;
+  font-size: 0.85rem;
+}
+.nav-link:hover { color: var(--ink); }
+.theme-btn {
+  background: none;
+  border: 1px solid var(--line);
+  color: var(--fg);
+  border-radius: 99px;
+  padding: 6px 14px;
+  font: inherit;
+  font-size: 0.8rem;
+  cursor: pointer;
+}
+.kicker {
+  font-size: 0.78rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent-cool);
+  margin-bottom: var(--s1);
+}
+h1 {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-size: clamp(1.9rem, 4vw, 2.5rem);
+  color: var(--ink);
+  margin: 0 0 var(--s2);
+  line-height: 1.2;
+}
+.lead {
+  font-size: 1.05rem;
+  color: var(--muted);
+  margin: 0 0 var(--s4);
+}
+h2 {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-size: 1.45rem;
+  color: var(--ink);
+  margin: var(--s4) 0 var(--s2);
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: var(--s2);
+  margin: var(--s2) 0 var(--s3);
+}
+.card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: var(--s3);
+}
+.card-tag {
+  display: inline-block;
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent-cool);
+  margin-bottom: 6px;
+}
+.card-tag.opt { color: var(--accent-warm); }
+.card h3 {
+  margin: 0 0 8px;
+  font-size: 1rem;
+  font-weight: 500;
+  color: var(--ink);
+}
+.card p { margin: 0; font-size: 0.92rem; color: var(--fg); }
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  overflow: hidden;
+  font-size: 0.92rem;
+  margin: var(--s2) 0 var(--s3);
+}
+th, td {
+  text-align: left;
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--line);
+  vertical-align: top;
+}
+th {
+  background: var(--surface-alt);
+  color: var(--ink);
+  font-weight: 500;
+  font-size: 0.82rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+tr:last-child td { border-bottom: none; }
+code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.84em;
+  background: var(--surface-alt);
+  padding: 2px 6px;
+  border-radius: 5px;
+}
+.two-col {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: var(--s3);
+  margin-top: var(--s2);
+}
+.do-box, .avoid-box {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: var(--s3);
+}
+.do-box { border-top: 3px solid var(--accent-cool); }
+.avoid-box { border-top: 3px solid var(--accent-warm); }
+.do-box h3, .avoid-box h3 { margin: 0 0 10px; font-size: 1rem; color: var(--ink); }
+ul { margin: 0; padding-left: 18px; }
+li { margin-bottom: 8px; font-size: 0.93rem; }
+footer {
+  margin-top: var(--s5);
+  padding-top: var(--s3);
+  border-top: 1px solid var(--line);
+  font-size: 0.85rem;
+  color: var(--muted);
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--s2);
+}
+footer a { color: var(--fg); }
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <header class="topbar">
+    <a class="brand" href="index.html">
+      <img src="assets/akaliko-mark-gold.png" alt="Akaliko">
+      <span>Akaliko</span>
+    </a>
+    <div class="nav-actions">
+      <a class="nav-link" href="meditation-timer.html">Meditation Timer</a>
+      <a class="nav-link" href="custom-files.html">Bell Prep</a>
+      <button class="theme-btn" id="themeBtn" type="button">Inkstone</button>
+    </div>
+  </header>
+
+  <div class="kicker">Voice &amp; Motor Accessibility</div>
+  <h1>Speech Accessibility Guide</h1>
+  <p class="lead">Set up a meditation session hands-free without cloud logging or press-and-hold strain. Everything runs privately on your device by default.</p>
+
+  <h2>How Akaliko Speech Works</h2>
+  <div class="grid">
+    <div class="card">
+      <span class="card-tag">Default: On · Setting 7.4.1</span>
+      <h3>Tap-to-Speak</h3>
+      <p>Tap the microphone icon next to the Bell button while the timer is idle. Speak naturally and pause—recognition stops automatically on silence and parses your words in RAM with zero OS or cloud logging.</p>
+    </div>
+    <div class="card">
+      <span class="card-tag opt">Optional · Setting 7.4.1b</span>
+      <h3>&ldquo;Akaliko&rdquo; Wake Word</h3>
+      <p>For totally hands-free setup, turn this on in Settings. Akaliko listens on-device only while the app is open and idle, responding when you begin with <em>&ldquo;Akaliko&hellip;&rdquo;</em>.</p>
+    </div>
+    <div class="card">
+      <span class="card-tag opt">Optional · Setting 7.4.2</span>
+      <h3>Siri &amp; Gemini Shortcuts</h3>
+      <p>Off by default for privacy. When turned on, OS assistants can open <code>akaliko://sit?duration=20</code> using Apple App Intents or Android App Shortcuts.</p>
+    </div>
+  </div>
+
+  <h2>What You Can Say</h2>
+  <p>You only need to say what you want to change—any omitted setting keeps your saved default. Voice setup works while the timer is idle.</p>
+  <table>
+    <thead>
+      <tr>
+        <th>Setting</th>
+        <th>Example Phrases</th>
+        <th>Supported Values</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Length</strong></td>
+        <td><code>20 minutes</code>, <code>1 hour 30 min</code></td>
+        <td>1 minute to 12 hours</td>
+      </tr>
+      <tr>
+        <td><strong>Bell</strong></td>
+        <td><code>singing bowl</code>, <code>temple bell</code>, <code>wooden fish</code>, <code>gong</code></td>
+        <td>Singing bowl, Temple bell / Rin, Wooden fish, Gong, Chime, Glass, Hand bell</td>
+      </tr>
+      <tr>
+        <td><strong>Pitch &amp; Reverb</strong></td>
+        <td><code>C4</code>, <code>F#3</code>, <code>8 seconds decay</code></td>
+        <td>Pitch <code>A1</code>–<code>G#6</code> · Decay <code>0–34 s</code></td>
+      </tr>
+      <tr>
+        <td><strong>Room &amp; Rhythm</strong></td>
+        <td><code>hall</code>, <code>temple room</code>, <code>subtle</code>, <code>long breath</code></td>
+        <td>Small room, Hall, Temple room, Cave · Exact, Subtle, Long breath</td>
+      </tr>
+      <tr>
+        <td><strong>Start right away</strong></td>
+        <td><code>30 minutes singing bowl begin</code></td>
+        <td>Add <code>begin</code> or <code>start</code> to begin immediately</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2>Recommended Practices &amp; What to Avoid</h2>
+  <div class="two-col">
+    <div class="do-box">
+      <h3>Recommended Practices</h3>
+      <ul>
+        <li><strong>Keep Tap-to-Speak On &amp; Siri/Gemini Off</strong> if you want all sit timing and spoken phrases to stay strictly on your device.</li>
+        <li><strong>Speak short, natural phrases while idle</strong>—for example: <em>&ldquo;45 minutes temple bell C4&rdquo;</em>.</li>
+        <li><strong>Download your device&rsquo;s offline speech pack</strong> (Android/iOS system settings) so recognition works reliably in airplane mode.</li>
+        <li><strong>Use the Wake Word only in quiet solo spaces</strong> when hands-free start is helpful.</li>
+      </ul>
+    </div>
+    <div class="avoid-box">
+      <h3>What to Avoid</h3>
+      <ul>
+        <li><strong>Don&rsquo;t expect voice commands during an active sit:</strong> Akaliko intentionally ignores voice setup once a sit is running so stray noise never alters your session.</li>
+        <li><strong>Don&rsquo;t press and hold the mic button:</strong> A single tap starts listening, and silence stops it automatically.</li>
+        <li><strong>Don&rsquo;t enable Siri / Gemini on retreat devices</strong> if you don&rsquo;t want your OS assistant logging when you start sits.</li>
+        <li><strong>Avoid using the wake word in group halls</strong> where others&rsquo; voices might trigger listening while idle.</li>
+      </ul>
+    </div>
+  </div>
+
+  <footer>
+    <span>Akaliko Designs · Offline-first, zero telemetry</span>
+    <span><a href="index.html">Home</a> · <a href="feedback.html">Send Feedback &amp; Questions</a></span>
+  </footer>
+</div>
+<script>
+(function () {
+  var btn = document.getElementById('themeBtn');
+  var root = document.documentElement;
+  function sync() {
+    var dark = root.getAttribute('data-theme') === 'inkstone';
+    btn.textContent = dark ? 'Washi' : 'Inkstone';
+  }
+  btn.addEventListener('click', function () {
+    if (root.getAttribute('data-theme') === 'inkstone') {
+      root.removeAttribute('data-theme');
+    } else {
+      root.setAttribute('data-theme', 'inkstone');
+    }
+    sync();
+  });
+  sync();
+})();
+</script>
+</body>
+</html>

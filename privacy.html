@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/png" href="assets/akaliko-mark-gold.png">
+  <title>Privacy Policy — Akaliko Meditation Timer</title>
+  <meta name="description" content="Akaliko Meditation Timer is 100% offline-first: zero accounts, zero analytics, zero ads, and zero cloud tracking.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+:root {
+  --phi: 1.618;
+  --s1: 8px;
+  --s2: 13px;
+  --s3: 21px;
+  --s4: 34px;
+  --s5: 55px;
+  --bg: #F2ECE1;
+  --surface: #E8E0D1;
+  --surface-alt: #EDE5D7;
+  --fg: #231F1B;
+  --ink: #171411;
+  --muted: #574E45;
+  --line: rgba(35, 31, 27, 0.22);
+  --accent-warm: #9E3E2E;
+  --accent-cool: #4A6E67;
+  --font-sans: "Outfit", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-serif: "EB Garamond", Georgia, serif;
+}
+html[data-theme="inkstone"] {
+  --bg: #161716;
+  --surface: #1F211F;
+  --surface-alt: #252725;
+  --fg: #D8D2C6;
+  --ink: #EDE8DE;
+  --muted: #ABA59A;
+  --line: rgba(216, 210, 198, 0.22);
+  --accent-warm: #C46453;
+  --accent-cool: #8BC7BD;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-sans);
+  line-height: 1.65;
+  transition: background .25s ease, color .25s ease;
+}
+.wrap {
+  max-width: 820px;
+  margin: 0 auto;
+  padding: var(--s4) var(--s3) var(--s5);
+}
+header.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s2);
+  padding-bottom: var(--s3);
+  border-bottom: 1px solid var(--line);
+  margin-bottom: var(--s4);
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: var(--s2);
+  color: var(--ink);
+  text-decoration: none;
+  font-family: var(--font-serif);
+  font-size: 1.15rem;
+  letter-spacing: 0.04em;
+}
+.brand img { width: 28px; height: 28px; }
+.nav-right { display: flex; align-items: center; gap: var(--s2); }
+.back-link {
+  color: var(--muted);
+  text-decoration: none;
+  font-size: 0.88rem;
+}
+.back-link:hover { color: var(--accent-warm); }
+.theme-btn {
+  background: var(--surface);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 5px 13px;
+  font: inherit;
+  font-size: 0.8rem;
+  cursor: pointer;
+}
+.theme-btn:hover { border-color: var(--accent-warm); }
+.kicker {
+  font-size: 0.72rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--accent-warm);
+  margin-bottom: var(--s1);
+  font-weight: 500;
+}
+h1 {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-size: clamp(1.9rem, 4vw, 2.55rem);
+  color: var(--ink);
+  margin: 0 0 var(--s2);
+  line-height: 1.2;
+}
+.lead {
+  font-size: 1.04rem;
+  color: var(--fg);
+  margin: 0 0 var(--s3);
+}
+.summary-box {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--accent-cool);
+  border-radius: 10px;
+  padding: var(--s3);
+  margin-bottom: var(--s4);
+}
+.summary-box strong { color: var(--ink); }
+h2 {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-size: 1.4rem;
+  color: var(--ink);
+  margin: var(--s4) 0 var(--s2);
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--line);
+}
+p { margin: 0 0 var(--s2); }
+ul {
+  margin: 0 0 var(--s3);
+  padding-left: 1.25rem;
+}
+li { margin-bottom: 8px; }
+li strong { color: var(--ink); }
+.meta {
+  font-size: 0.84rem;
+  color: var(--muted);
+  margin-bottom: var(--s3);
+}
+a { color: var(--accent-warm); }
+footer {
+  margin-top: var(--s5);
+  padding-top: var(--s3);
+  border-top: 1px solid var(--line);
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--s2);
+  font-size: 0.84rem;
+  color: var(--muted);
+}
+footer a { color: var(--muted); text-decoration: none; }
+footer a:hover { color: var(--accent-warm); }
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <header class="topbar">
+    <a class="brand" href="index.html">
+      <img src="assets/akaliko-mark-gold.png" alt="Akaliko mark">
+      <span>Akaliko</span>
+    </a>
+    <div class="nav-right">
+      <a class="back-link" href="index.html">&larr; Home</a>
+      <button type="button" id="themeBtn" class="theme-btn">Inkstone</button>
+    </div>
+  </header>
+
+  <div class="kicker">Privacy Policy &middot; Akaliko Meditation Timer</div>
+  <h1>Your Practice Stays With You</h1>
+  <p class="lead">
+    Akaliko Meditation Timer is designed to be quiet, offline-first, and completely private.
+    We do not collect, store, sell, or transmit your personal data.
+  </p>
+  <p class="meta">Effective date: December 29, 2026 &middot; Applies to Akaliko Meditation Timer (iOS, Android &amp; Web)</p>
+
+  <div class="summary-box">
+    <strong>Plain-language summary:</strong> Akaliko has no accounts, no analytics, no advertising SDKs,
+    no third-party crash trackers, and no cloud servers. Everything you configure or log stays solely on your device.
+  </div>
+
+  <h2>1. Information We Do Not Collect</h2>
+  <ul>
+    <li><strong>No account or identity data:</strong> You never sign in, register an email, or create a profile.</li>
+    <li><strong>No usage analytics or telemetry:</strong> We do not track when you open the app, how long you sit, or which buttons you tap.</li>
+    <li><strong>No advertising or cross-app tracking:</strong> Akaliko contains zero ads, trackers, or third-party marketing SDKs.</li>
+    <li><strong>No cloud sync or remote servers:</strong> Akaliko operates 100% locally after download.</li>
+  </ul>
+
+  <h2>2. Data Stored Strictly on Your Device</h2>
+  <p>
+    To function as a calm daily practice tool, Akaliko stores the following preferences locally in your device&rsquo;s
+    app storage. This data never leaves your device unless you manually back up your phone via your OS:
+  </p>
+  <ul>
+    <li>Timer settings, bell preferences, light signal settings, theme choice, and language selection.</li>
+    <li>Saved practice presets, waking bell schedules, and activity timers.</li>
+    <li>Your optional local Practice Log (which you can clear at any time inside <em>Prepare &rarr; Practice Log</em>).</li>
+    <li>Optional custom Uposatha calendar dates you choose to import from a local <code>.ics</code>, <code>.csv</code>, or <code>.txt</code> file.</li>
+  </ul>
+
+  <h2>3. Optional User-Chosen Files &amp; Media</h2>
+  <p>
+    Akaliko only accesses photos or audio files when you explicitly pick them through your device&rsquo;s system file picker—for example,
+    to select a calm background wallpaper, a local Dhamma talk audio file, a custom bell sound, or a custom font file.
+    These files remain local on your device and are never uploaded anywhere.
+  </p>
+
+  <h2>4. Optional Coordinates (Four Watches &amp; Solar Noon)</h2>
+  <p>
+    If you manually enter latitude and longitude in <em>Prepare &rarr; System</em> to calculate Solar Noon or the Four Watches
+    of the night, those coordinates are stored only on your device and computed locally using astronomical formulas.
+    Akaliko does not request background GPS tracking or send your location over the network.
+  </p>
+
+  <h2>5. Optional Voice Features</h2>
+  <p>
+    Where supported (currently Android), on-device tap-to-speak and optional wake-word listening are off or processed
+    locally in memory without cloud logging by Akaliko. If you explicitly opt in to an external OS assistant shortcut
+    (such as Siri or Gemini deep links), that assistant is governed by your device vendor&rsquo;s own privacy policy.
+    See our <a href="speech-accessibility.html">Speech &amp; Voice Accessibility Guide</a> for details.
+  </p>
+
+  <h2>6. Notifications</h2>
+  <p>
+    Scheduled meditation end bells, waking bells, and activity timers use local device notifications
+    (<code>UNUserNotificationCenter</code> on iOS and <code>AlarmManager</code> on Android).
+    No remote push notification servers are used.
+  </p>
+
+  <h2>7. Children&rsquo;s Privacy &amp; Policy Updates</h2>
+  <p>
+    Because Akaliko collects no personal information from anyone, it collects no personal data from children.
+    If a future update introduces any optional feature that changes how data is handled, this policy will be updated
+    clearly before that release takes effect.
+  </p>
+
+  <h2>8. Contact</h2>
+  <p>
+    Questions or privacy requests can be sent through our <a href="contact.html">Contact page</a>.
+  </p>
+
+  <footer>
+    <span>Akaliko Designs &middot; Offline-first, zero telemetry</span>
+    <span><a href="index.html">Home</a> &middot; <a href="speech-accessibility.html">Speech Guide</a> &middot; <a href="contact.html">Contact</a></span>
+  </footer>
+</div>
+<script>
+(function () {
+  var btn = document.getElementById('themeBtn');
+  var root = document.documentElement;
+  var saved = localStorage.getItem('akaliko_site_theme');
+  if (saved === 'inkstone' || saved === 'starlight') root.setAttribute('data-theme', 'inkstone');
+  function sync() {
+    var dark = root.getAttribute('data-theme') === 'inkstone';
+    btn.textContent = dark ? 'Washi' : 'Inkstone';
+  }
+  btn.addEventListener('click', function () {
+    if (root.getAttribute('data-theme') === 'inkstone') {
+      root.removeAttribute('data-theme');
+      localStorage.setItem('akaliko_site_theme', 'washi');
+    } else {
+      root.setAttribute('data-theme', 'inkstone');
+      localStorage.setItem('akaliko_site_theme', 'inkstone');
+    }
+    sync();
+  });
+  sync();
+})();
+</script>
+</body>
+</html>

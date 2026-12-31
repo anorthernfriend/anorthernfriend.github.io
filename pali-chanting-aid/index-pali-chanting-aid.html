@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="zenSuzuri">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#161716" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self'; script-src 'self'; media-src blob:; connect-src 'none'; img-src 'self' data:; worker-src 'self'; manifest-src 'self';" />
+  <title>Akaliko — Pāli Chanting Aid</title>
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="icon" type="image/svg+xml" href="icon.svg" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app">
+    <!-- Top Bar -->
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-title">Akaliko · Pāli Chanting Aid</div>
+        <div class="brand-sub">OFFLINE · ZERO TELEMETRY · P4.3 MIND-FIRST</div>
+      </div>
+      <div class="top-actions">
+        <button id="btnInfo" class="icon-btn" aria-expanded="false" title="Chanting & Pitch Guide">ⓘ</button>
+        <button id="btnTheme" class="quiet-pill" title="Cycle Theme">Zen Inkstone</button>
+      </div>
+    </header>
+
+    <!-- Collapsible Guide Card (Lens 2: Progressive Disclosure) -->
+    <section id="infoCard" class="info-card" aria-label="Pitch and Chanting Guide">
+      <h3>A Chanting Guide · Notation Rules</h3>
+      <p>
+        <strong>Line above a vowel (Macron: ā, ī, ū):</strong> Hold that vowel for <strong>full length</strong> (roughly twice as long as a short vowel <em>a, i, u</em>; the sound quality stays the same). Syllables ending in <strong>ṁ</strong> or a double consonant (e.g., <em>Bud-dho</em>) are also full length.
+      </p>
+      <p>
+        <strong>Underline under letters (e.g. sa<span class="p-high">khā</span>:):</strong> Go <strong>up</strong> a note above your baseline pitch <em>only on the underlined syllable(s)</em>—not the whole word.
+      </p>
+      <p>
+        <strong>Dotted lower mark (<span class="p-low">like this</span>):</strong> Drop <strong>down</strong> a note below your baseline pitch.
+      </p>
+      <p>
+        <strong>Brackets <code>[ ... ]</code>:</strong> Leader chants first; the group joins on the continuation.
+      </p>
+      <p>
+        <strong>Calm Pitch Horizon:</strong> Baseline is traditionally <strong>A2 (110 Hz)</strong> for male voices and <strong>A3 (220 Hz)</strong> for female voices (or a step lower). Mic pitch estimation runs strictly in RAM.
+      </p>
+      <p style="display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap; margin-top:10px;">
+        <span>Familiarity marks (<code>◦ / ◐ / ●</code>) stay strictly on this device.</span>
+        <button id="btnResetProgress" class="quiet-pill">Clear local marks</button>
+      </p>
+    </section>
+
+    <!-- Mode & Translation Controls -->
+    <div class="controls-row">
+      <div class="segmented" role="tablist" aria-label="Chanting Mode">
+        <button id="modePractice" class="active" role="tab" aria-selected="true">
+          <span class="dot-ind" id="practiceDot"></span>Solo Practice
+        </button>
+        <button id="modeHall" role="tab" aria-selected="false">Hall Mode (Muted)</button>
+      </div>
+      <div style="display:flex; gap:8px; align-items:center;">
+        <button id="btnEnglish" class="quiet-pill active">Pāli + English</button>
+        <button id="btnSilence" class="quiet-pill" title="Fade out active tone (1.4s)">Fade Out</button>
+      </div>
+    </div>
+
+    <!-- Pitch Anchor & Calm Horizon -->
+    <section id="pitchPanel" class="pitch-panel" aria-label="Baseline Pitch & Voice Horizon">
+      <!-- 3-Note Reference Triad -->
+      <div class="triad-buttons">
+        <button class="tone-btn" data-level="-1">
+          <span class="tone-label">↓ Lower</span>
+          <span class="tone-note" id="noteLow">G2</span>
+        </button>
+        <button class="tone-btn" data-level="0">
+          <span class="tone-label">— Baseline</span>
+          <span class="tone-note" id="noteBase">A2</span>
+        </button>
+        <button class="tone-btn" data-level="1">
+          <span class="tone-label">↑ Higher</span>
+          <span class="tone-note" id="noteHigh">B2</span>
+        </button>
+      </div>
+
+      <!-- Calm 5-Band Horizon (±2 pitches around nominal) -->
+      <div class="horizon-wrap">
+        <div class="horizon-box" aria-label="Calm pitch horizon">
+          <div class="h-target-glow" id="targetGlow"></div>
+          <canvas class="wave-canvas" id="waveCanvas" aria-hidden="true"></canvas>
+          <div class="h-band p2"><span>↑↑ +2</span><span id="bandNoteP2"></span></div>
+          <div class="h-band p1"><span>↑ +1</span><span id="bandNoteP1"></span></div>
+          <div class="h-band base"><span>— BASE</span><span id="bandNote0"></span></div>
+          <div class="h-band m1"><span>↓ -1</span><span id="bandNoteM1"></span></div>
+          <div class="h-band m2"><span>↓↓ -2</span><span id="bandNoteM2"></span></div>
+          <div class="voice-bead" id="voiceBead"></div>
+        </div>
+        <div class="mic-col">
+          <button id="btnMic" class="quiet-pill">Listen (Mic)</button>
+          <button id="btnFollowVoice" class="quiet-pill" title="Auto-scroll to next stanza after your voiced breath">Follow: Off</button>
+          <button id="btnAnchorRoom" class="quiet-pill" title="Lock BASE to current heard room/leader pitch">Lock Room</button>
+          <span id="micStatus" style="font-size:11px; color:var(--dim);">In-RAM only</span>
+          <div class="db-meter" aria-label="Voice level meter (dBFS)">
+            <div class="db-track" title="Hall projection mark (~−22 dBFS at ~1 ft): steady resonant voice to carry to the back of a full dining hall without a mic">
+              <div class="db-fill-clip"><div class="db-fill" id="dbFill"></div></div>
+              <div class="db-hall-mark" id="dbHallMark" aria-hidden="true"></div>
+            </div>
+            <span class="db-val" id="dbVal">— dB</span>
+          </div>
+          <span class="db-hint">│ Hall mark (−22 dBFS · no mic)</span>
+        </div>
+      </div>
+
+      <!-- Optional Vocal Technique Feedback -->
+      <div id="voiceCoachBanner" class="voice-coach-banner" aria-live="polite"></div>
+
+      <!-- Progressive Disclosure Toggle for Practice Tools -->
+      <div class="tools-toggle-row" style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
+        <div class="stanza-nav" aria-label="Stanza navigation">
+          <button id="btnPrevStanza" class="quiet-pill" title="Go back to previous line (Left Arrow)">‹ Prev</button>
+          <button id="btnRepeatStanza" class="quiet-pill" title="Restart current line from first syllable">↻</button>
+          <span id="stanzaCounter" class="stanza-counter">1 / 1</span>
+          <button id="btnNextStanza" class="quiet-pill" title="Next line (Right Arrow)">Next ›</button>
+        </div>
+        <div style="display:flex; gap:6px; align-items:center; flex-wrap:wrap;">
+          <span id="practiceSummary" style="font-size:11.5px; color:var(--dim);">A2 · ±2 st · Wide (±55¢)</span>
+          <button id="btnHorizon" class="quiet-pill active" aria-pressed="true" title="Show or hide the top 5-band pitch graph">Graph: On</button>
+          <button id="btnLineStaff" class="quiet-pill active" aria-pressed="true" title="Show minimal relative pitch staff above each line">Staff: On</button>
+          <button id="btnVoiceCoach" class="quiet-pill active" aria-pressed="true" title="Show gentle vocal technique tips when sharp, flat, or steady">Tips: On</button>
+          <button id="btnToolsToggle" class="quiet-pill" aria-expanded="false">Practice Tools ▾</button>
+        </div>
+      </div>
+
+      <!-- Collapsible Practice Tools Drawer (Tuning, Tolerance, Drills, Drone) -->
+      <div id="toolsDrawer" class="tools-drawer">
+        <div class="pitch-header">
+          <div class="pitch-select-group">
+            <label for="basePitchSelect" style="font-size:12px; color:var(--dim);">Baseline:</label>
+            <select id="basePitchSelect" aria-label="Baseline chanting pitch">
+              <optgroup label="Male Baseline (B2 to F2)">
+                <option value="123.47">B2 · 123.5 Hz (Higher Male)</option>
+                <option value="116.54">A♯2 · 116.5 Hz</option>
+                <option value="110.00" selected>A2 · 110 Hz (Standard Male)</option>
+                <option value="103.83">G♯2 · 104 Hz</option>
+                <option value="98.00">G2 · 98 Hz</option>
+                <option value="92.50">F♯2 · 92.5 Hz</option>
+                <option value="87.31">F2 · 87 Hz</option>
+              </optgroup>
+              <optgroup label="Female Baseline (A3 &amp; Lower)">
+                <option value="220.00">A3 · 220 Hz (Standard Female)</option>
+                <option value="207.65">G♯3 · 208 Hz</option>
+                <option value="196.00">G3 · 196 Hz</option>
+                <option value="185.00">F♯3 · 185 Hz</option>
+                <option value="174.61">F3 · 175 Hz</option>
+              </optgroup>
+            </select>
+
+            <select id="intervalSelect" aria-label="Pitch inflection interval">
+              <option value="2" selected>± Whole Tone (2 st)</option>
+              <option value="3">± Minor Third (3 st)</option>
+            </select>
+
+            <select id="toleranceSelect" aria-label="Pitch tolerance width">
+              <option value="0.55" selected>Tolerance: Wide (±55¢)</option>
+              <option value="0.40">Tolerance: Standard (±40¢)</option>
+              <option value="0.25">Tolerance: Focused (±25¢)</option>
+            </select>
+          </div>
+
+          <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+            <label for="toneVolSlider" style="font-size:12px; color:var(--dim); display:inline-flex; align-items:center; gap:6px;">
+              Vol
+              <input id="toneVolSlider" type="range" min="5" max="100" value="55" style="width:76px; accent-color:var(--accent); cursor:pointer;" aria-label="Reference pitch volume" />
+              <span id="toneVolVal" style="font-size:11px; min-width:30px; font-variant-numeric:tabular-nums;">55%</span>
+            </label>
+            <button id="btnAutoFade" class="quiet-pill active" title="Automatically fade reference tone after a few seconds">
+              Auto-fade: On
+            </button>
+          </div>
+        </div>
+
+        <div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center; justify-content:space-between;">
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button id="btnStepUp" class="quiet-pill" title="Hear 0 → +1 → 0 then echo">Step ↑ (0→+1→0)</button>
+            <button id="btnStepDown" class="quiet-pill" title="Hear 0 → -1 → 0 then echo">Step ↓ (0→-1→0)</button>
+            <button id="btnCatchLeader" class="quiet-pill" title="Hear a varied leader pitch, then match it">Catch Leader</button>
+          </div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button id="btnOctaveFold" class="quiet-pill active" title="Match pitch across octaves (e.g. A2 ↔ A3)">Octave: Fold</button>
+            <button id="btnDrone" class="quiet-pill" title="Quiet continuous baseline hum for earbud practice">Drone: Off</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Chant Selector (Section-Organized for Low Choice Load) -->
+    <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap;">
+      <select id="chantSelect" aria-label="Select chant" style="flex:1; min-width:220px; padding:8px 14px; font-size:13px;">
+        <optgroup label="Morning Chanting">
+          <option value="morning_opening" selected>◦ Morning · Opening &amp; Homage (pp. 6–7)</option>
+        </optgroup>
+        <optgroup label="Reflections (Full Section)">
+          <option value="refl_body">◦ Contemplation of the Body (pp. 28–30)</option>
+          <option value="refl_five">◦ Five Subjects for Frequent Recollection (p. 31)</option>
+          <option value="refl_friends">◦ The Verses on Friends (pp. 32–33)</option>
+          <option value="refl_respect">◦ The Verses on Respect (p. 34)</option>
+          <option value="refl_truths">◦ The Verses on the Noble Truths (pp. 35–36)</option>
+          <option value="refl_summaries">◦ The Four Dhamma Summaries (p. 41)</option>
+          <option value="refl_ovada">◦ Ovāda-pāṭimokkha Gāthā (pp. 42–43)</option>
+          <option value="refl_sublimes">◦ The Sublime Attitudes &amp; Blessings (pp. 44–46)</option>
+        </optgroup>
+      </select>
+    </div>
+
+    <!-- Chant Reader -->
+    <main class="chant-card" id="chantCard">
+      <div class="chant-head">
+        <div>
+          <h1 class="chant-title" id="chantTitle">Homage to the Blessed One</h1>
+          <span class="chant-meta" id="chantMeta">▬ <strong>Full</strong> · ○ Half · <span class="legend-retro">ṭ ḍ ṇ ḷ Retroflex</span> · <span class="legend-unasp">k p t Unaspirated</span></span>
+        </div>
+        <button id="btnFamiliarity" class="quiet-pill" title="Mark your own comfort level (saved locally)">◦ New</button>
+      </div>
+      <div id="stanzaList"></div>
+    </main>
+
+    <div class="footer-note">
+      Tap any stanza to hear its starting pitch · Tap <strong>Fade Out</strong> (or active tone) to silence gently over 1.4 s.<br />
+      Sample text &amp; pitch contours for offline prototype testing.
+    </div>
+  </div>
+
+  <div id="whisper" class="whisper" role="status" aria-live="polite"></div>
+
+  <script src="chants-data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

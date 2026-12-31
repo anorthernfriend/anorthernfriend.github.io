@@ -1,0 +1,18 @@
+{
+  "name": "Akaliko — Pāli Chanting Aid",
+  "short_name": "Pāli Chanting",
+  "description": "Offline-first Pāli reading and pitch-confidence chanting companion.",
+  "start_url": "./index-pali-chanting-aid.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#161716",
+  "theme_color": "#161716",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

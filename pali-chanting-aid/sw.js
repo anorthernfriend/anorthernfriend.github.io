@@ -1,6 +1,6 @@
 'use strict';
 
-const CACHE_NAME = 'akaliko-pali-chanting-v15';
+const CACHE_NAME = 'akaliko-pali-chanting-v16';
 const ASSETS = [
   './',
   './index.html',

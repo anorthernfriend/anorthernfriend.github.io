@@ -1,6 +1,6 @@
 'use strict';
 
-const CACHE_NAME = 'akaliko-pali-chanting-v26';
+const CACHE_NAME = 'akaliko-pali-chanting-v27';
 const ASSETS = [
   './',
   './index-pali-chanting-aid.html',
@@ -8,6 +8,9 @@ const ASSETS = [
   './chants-data.js',
   './app.js',
   './manifest.webmanifest',
+  './icon-192.png',
+  './icon-512.png',
+  './apple-touch-icon.png',
   './icon.svg',
 ];
 
